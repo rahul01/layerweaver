@@ -1942,5 +1942,29 @@
         <g:max_transit_time>7</g:max_transit_time>
       </g:shipping>
     </item>
+    <item>
+      <g:id>9451434148062</g:id>
+      <g:title>Wobble Cat: Lazy Black Cat On A Ball</g:title>
+      <g:description>Too Lazy to Fall. Nudge this grumpy black cat and it wobbles, rocks and always rolls back upright. It sleeps draped over a sunny yellow ball, half-asleep and fully unbothered. It's a small desk buddy for anyone who'd rather nap too. Includes: 1 wobble catSize: 9 cm tall, fits in your palmFinish: Glossy black cat, bright yellow ball</g:description>
+      <g:link>https://www.layerweaver.com/shop/products/wobble-cat-lazy-black-cat-on-a-ball/</g:link>
+      <g:image_link>https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749</g:image_link>
+      <g:additional_image_link>https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cat_Figurine_Draped_Over_Yellow_Ball.png?v=1795975749</g:additional_image_link>
+      <g:additional_image_link>https://cdn.shopify.com/s/files/1/0784/9404/0286/files/shopify_first_2_seconds.gif?v=1795975749</g:additional_image_link>
+      <g:additional_image_link>https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20261127_170108147.MACRO_FOCUS.jpg?v=1795975750</g:additional_image_link>
+      <g:additional_image_link>https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wobble_cat_9cm_dimensions.png?v=1795975860</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>499.00 INR</g:price>
+      <g:brand>LayerWeaver</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:shipping>
+        <g:country>IN</g:country>
+        <g:price>0.00 INR</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>2</g:max_handling_time>
+        <g:min_transit_time>3</g:min_transit_time>
+        <g:max_transit_time>7</g:max_transit_time>
+      </g:shipping>
+    </item>
   </channel>
 </rss>
