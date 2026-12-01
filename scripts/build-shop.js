@@ -852,13 +852,14 @@ function footerHtml(base) {
                     <a href="${base}return-and-exchange-policy/">Return and Exchange Policy</a>
                     <a href="${base}shipping-policy/">Shipping Policy</a>
                     <a href="${base}privacy-policy/">Privacy Policy</a>
+                    <a href="${base}terms-of-service/">Terms of Service</a>
                 </nav>
                 <div class="footer-right">
                     <div class="footer-social">
                         <a href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                         <a href="https://wa.me/917558783018" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
-                    <p>&copy; 2026 <span class="brand-text-small">LayerWeaver</span>. All rights reserved.</p>
+                    <p>&copy; 2026 <span class="brand-text-small">LayerWeaver</span>, a brand of Sidequest Ventures. All rights reserved.</p>
                 </div>
             </div>
         </div>
@@ -2674,6 +2675,7 @@ async function main() {
     { loc: `${SITE_URL}/services/on-demand/`, priority: '0.6', changefreq: 'monthly' },
     { loc: `${SITE_URL}/services/3d-design/`, priority: '0.6', changefreq: 'monthly' },
     { loc: `${SITE_URL}/privacy-policy/`, priority: '0.3', changefreq: 'yearly' },
+    { loc: `${SITE_URL}/terms-of-service/`, priority: '0.3', changefreq: 'yearly' },
     { loc: `${SITE_URL}/shipping-policy/`, priority: '0.3', changefreq: 'yearly' },
     { loc: `${SITE_URL}/return-and-exchange-policy/`, priority: '0.3', changefreq: 'yearly' },
   ];
