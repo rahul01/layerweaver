@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -153,6 +153,65 @@ describe('pageTitle', () => {
     for (const n of ['FAQ', 'Keychains & Pocket Charms', 'Personalized & Name Gifts', 'x'.repeat(48)]) {
       expect(pageTitle(n).length).toBeLessThanOrEqual(60);
     }
+  });
+});
+
+// ── seoPageTitle / seoMetaDescription (Shopify "Search engine listing") ───────
+
+describe('seoPageTitle', () => {
+  it('falls back to the page name when Shopify has no SEO title', () => {
+    expect(seoPageTitle(null, 'Octopus Table Lamp')).toBe(pageTitle('Octopus Table Lamp'));
+    expect(seoPageTitle('', 'Octopus Table Lamp')).toBe(pageTitle('Octopus Table Lamp'));
+    expect(seoPageTitle('   ', 'Octopus Table Lamp')).toBe(pageTitle('Octopus Table Lamp'));
+  });
+
+  it('uses the SEO title in place of the page name, with the site pattern', () => {
+    expect(seoPageTitle('Octopus Lamp - 3D Printed', 'Octopus Table Lamp')).toBe('Octopus Lamp - 3D Printed | LayerWeaver | Pune, India');
+  });
+
+  it('drops a brand typed at the end so it is not repeated', () => {
+    for (const t of ['Kumiko Lantern | LayerWeaver', 'Kumiko Lantern - LayerWeaver.com', 'Kumiko Lantern – Layer Weaver', 'Kumiko Lantern: layerweaver']) {
+      expect(seoPageTitle(t, 'x')).toBe('Kumiko Lantern | LayerWeaver | Pune, India');
+    }
+  });
+
+  it('keeps the 60-character limit: a long SEO title stands alone', () => {
+    const t = seoPageTitle('Peacock LED Decor Lamp - 3D Printed Tea Light Holder | LayerWeaver', 'x');
+    expect(t).toBe('Peacock LED Decor Lamp - 3D Printed Tea Light Holder');
+    expect(t.length).toBeLessThanOrEqual(60);
+  });
+
+  it('keeps the brand when it is not at the end', () => {
+    expect(seoPageTitle('LayerWeaver Gift Card', 'x')).toBe('LayerWeaver Gift Card | LayerWeaver | Pune, India');
+  });
+
+  it('collapses whitespace', () => {
+    expect(seoPageTitle('  Octopus\n  Lamp  ', 'x')).toBe(pageTitle('Octopus Lamp'));
+  });
+});
+
+describe('seoMetaDescription', () => {
+  it('returns null when Shopify has no SEO description, so the caller falls back', () => {
+    expect(seoMetaDescription(null)).toBeNull();
+    expect(seoMetaDescription('')).toBeNull();
+    expect(seoMetaDescription('  ')).toBeNull();
+  });
+
+  it('uses the SEO description as written when it is 70-155 characters', () => {
+    const d = '3D printed lotus that floats on water. 8 cm wide, in pink, white or purple. Perfect for urli bowls and festive decor.';
+    expect(seoMetaDescription(d, 'Fallback sentence.')).toBe(d);
+  });
+
+  it('tops a short SEO description up with the fallback', () => {
+    expect(seoMetaDescription('Browse all our products.', 'Order from LayerWeaver, with delivery across India.'))
+      .toBe('Browse all our products. Order from LayerWeaver, with delivery across India.');
+  });
+
+  it('applies the whole-sentence and 155-character rules', () => {
+    const d = seoMetaDescription('A lamp shaped like an octopus. ' + 'It glows warmly at night and makes a lovely gift for anyone. '.repeat(4));
+    expect(d.length).toBeLessThanOrEqual(155);
+    expect(d.endsWith('.')).toBe(true);
+    expect(d).not.toContain('…');
   });
 });
 

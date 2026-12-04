@@ -90,6 +90,26 @@ function pageTitle(name, max = TITLE_MAX) {
   return options.find(t => t.length <= max) || n;
 }
 
+// Shopify's own "Search engine listing" title (seo.title), when set, replaces
+// the page name in the title. A brand typed at the end ("| LayerWeaver",
+// "- LayerWeaver.com") is dropped first, so pageTitle() applies the same
+// pattern and 60-character limit as on every other page.
+function seoPageTitle(seoTitle, name) {
+  const t = String(seoTitle || '').replace(/\s+/g, ' ').trim()
+    .replace(/\s*[|:\-–—]\s*layer\s?weaver(\.com)?$/i, '').trim();
+  return pageTitle(t || name);
+}
+
+// Shopify's "Search engine listing" description (seo.description), when set,
+// is used instead of the product or collection text. It still goes through
+// metaDescription() (whole sentences, 70-155 characters) and is topped up
+// with `fallback` when short. Returns null when unset, so the caller builds
+// its own description.
+function seoMetaDescription(seoDescription, fallback = '') {
+  const t = String(seoDescription || '').replace(/\s+/g, ' ').trim();
+  return t ? metaDescription(t, { fallback }) : null;
+}
+
 // Related-product suggestions, scored from listing text alone (title + description) -
 // no productType/collection/tag signal involved. Uses TF-IDF weighted cosine similarity:
 // title words count 3x a description word, and words that are rare across the catalog
@@ -577,4 +597,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

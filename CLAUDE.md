@@ -37,6 +37,13 @@ What this means when working here:
 - **Pull before you push.** The robot's commits land on `main` at any time.
 - **Use the workflow to publish data-only changes** (new product, photos, price, reviews in
   Shopify / Judge.me): no local build or commit needed - press Rebuild site.
+- **Search snippets are edited in Shopify, not code.** A product's or collection's "Search engine
+  listing" (Shopify admin -> the product/collection -> Search engine listing -> Edit) sets its
+  `<title>`/`og:title` and meta description; then press Rebuild site. The build still applies
+  the site rules (`seoPageTitle` / `seoMetaDescription` in `build-shop-utils.js`): a trailing
+  "| LayerWeaver" is dropped and the brand re-added only if the title stays within 60
+  characters; descriptions are whole sentences, 70-155 characters. When the fields are empty the
+  build writes titles and descriptions from the product/collection name and text as before.
 - **Template or code changes to `build-shop.js`** still need a local build to check the output;
   commit the script and the output together (or commit the script and run the workflow).
 - The build needs only Node built-ins (no `npm install`), so keep it that way or add an

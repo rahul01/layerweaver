@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -58,6 +58,7 @@ async function fetchCollectionsUnfiltered() {
       edges {
         node {
           handle title description descriptionHtml updatedAt
+          seo { title description }
           image { url }
           products(first: 50) {
             edges {
@@ -159,6 +160,7 @@ async function fetchProducts() {
         edges {
           node {
             id title handle tags productType description descriptionHtml updatedAt isGiftCard
+            seo { title description }
             sizeField: metafield(namespace: "custom", key: "size") { value }
             priceRange {
               minVariantPrice { amount currencyCode }
@@ -827,9 +829,12 @@ function toTitleCase(str) {
 // structured data and the feed.
 // Products end on where they are made, unless the Shopify text already says
 // "3D printed"; a short or empty text is topped up with a plain sentence.
+// A description set in Shopify's "Search engine listing" comes first.
 function productMetaDescription(product, giftCard) {
   const name = toTitleCase(product.title);
   const text = descriptionText(product.descriptionHtml, product.description);
+  const fromSeo = seoMetaDescription(product.seo?.description, giftCard ? 'Spend it on any lamp, toy or gift in the LayerWeaver store.' : `Order the ${name} from LayerWeaver, with delivery across India.`);
+  if (fromSeo) return fromSeo;
   if (giftCard) return metaDescription(text, { fallback: 'Spend it on any lamp, toy or gift in the LayerWeaver store.' });
   const suffix = /3d[- ]?print/i.test(text) ? 'Made in Pune, India.' : '3D printed in Pune, India.';
   return metaDescription(text, { suffix, fallback: `Order the ${name} from LayerWeaver, with delivery across India.` });
@@ -837,7 +842,10 @@ function productMetaDescription(product, giftCard) {
 
 // Collections: the Shopify (or seasonal) text, else a sentence naming a few
 // of the collection's products; topped up with where they are made.
+// A description set in Shopify's "Search engine listing" comes first.
 function collectionMetaDescription(collection, text) {
+  const fromSeo = seoMetaDescription(collection.seo?.description, '3D printed to order in Pune, India, and shipped across India.');
+  if (fromSeo) return fromSeo;
   const names = collection.products.slice(0, 3).map(p => toTitleCase(p.title));
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
   const listed = list ? `${collection.title} from LayerWeaver: ${list}${collection.products.length > names.length ? ' and more' : ''}.` : '';
@@ -1477,7 +1485,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
 <html lang="en">
 <head>
     ${headHtml(base, shopBase, {
-      title: escAttr(pageTitle(toTitleCase(product.title))),
+      title: escAttr(seoPageTitle(product.seo?.title, toTitleCase(product.title))),
       description: escAttr(productMetaDescription(product, giftCard)),
       ogImage: resizedImageUrl(mainImage?.url, IMG_WIDTH_OG),
       ogUrl: `${SITE_URL}/shop/products/${product.handle}/`,
@@ -2157,7 +2165,7 @@ function generateCollectionPage(collection, collections, reviewsMap = {}) {
 <html lang="en">
 <head>
     ${headHtml(base, shopBase, {
-      title: escAttr(pageTitle(collection.title)),
+      title: escAttr(seoPageTitle(collection.seo?.title, collection.title)),
       description: escAttr(collectionMetaDescription(collection, seasonal?.description || descriptionText(collection.descriptionHtml, collection.description))),
       ogImage: resizedImageUrl(collection.image?.url, IMG_WIDTH_OG),
       ogUrl: `${SITE_URL}/shop/collections/${collection.handle}/`,
