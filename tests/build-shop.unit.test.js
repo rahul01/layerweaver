@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { descriptionText, productJsonLd, resizedImageUrl, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -508,5 +508,52 @@ describe('productJsonLd', () => {
     const rated = productJsonLd({ ...base, hasVariants: false, variants, withOffers: false, aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '3' } });
     expect(rated.offers).toBeUndefined();
     expect(rated.aggregateRating).toBeDefined();
+  });
+});
+
+// ── listingPageGraph / jsonLdScriptContent ────────────────────────────────────
+
+describe('listingPageGraph', () => {
+  const S = 'https://www.layerweaver.com';
+  const url = `${S}/shop/collections/christmas/`;
+  const crumbs = [{ name: 'Home', url: `${S}/` }, { name: 'Shop', url: `${S}/shop/` }, { name: 'Christmas', url }];
+  const productUrls = [`${S}/shop/products/a/`, `${S}/shop/products/b/`];
+  const byType = (g, t) => g['@graph'].find(n => n['@type'] === t);
+
+  it('builds a CollectionPage that is part of the homepage WebSite node', () => {
+    const page = byType(listingPageGraph({ siteUrl: S, url, name: 'Christmas', description: 'Gifts', crumbs, productUrls }), 'CollectionPage');
+    expect(page).toMatchObject({ '@id': `${url}#webpage`, url, name: 'Christmas', description: 'Gifts',
+      isPartOf: { '@id': `${S}/#website` }, breadcrumb: { '@id': `${url}#breadcrumb` }, mainEntity: { '@id': `${url}#products` } });
+  });
+
+  it('numbers the breadcrumb from 1, Home first', () => {
+    const bc = byType(listingPageGraph({ siteUrl: S, url, name: 'Christmas', crumbs, productUrls }), 'BreadcrumbList');
+    expect(bc.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${S}/` },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${S}/shop/` },
+      { '@type': 'ListItem', position: 3, name: 'Christmas', item: url },
+    ]);
+  });
+
+  it('lists the product URLs in grid order', () => {
+    const list = byType(listingPageGraph({ siteUrl: S, url, name: 'Christmas', crumbs, productUrls }), 'ItemList');
+    expect(list.numberOfItems).toBe(2);
+    expect(list.itemListElement.map(i => [i.position, i.url])).toEqual([[1, productUrls[0]], [2, productUrls[1]]]);
+  });
+
+  it('leaves out the ItemList and description when there are none', () => {
+    const g = listingPageGraph({ siteUrl: S, url, name: 'Empty', crumbs, productUrls: [] });
+    expect(byType(g, 'ItemList')).toBeUndefined();
+    const page = byType(g, 'CollectionPage');
+    expect(page.mainEntity).toBeUndefined();
+    expect('description' in page).toBe(false);
+  });
+});
+
+describe('jsonLdScriptContent', () => {
+  it('escapes "<" so text cannot close the script block', () => {
+    const out = jsonLdScriptContent({ name: 'Bad </script><b>' });
+    expect(out).not.toContain('<');
+    expect(JSON.parse(out).name).toBe('Bad </script><b>');
   });
 });
