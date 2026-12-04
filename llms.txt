@@ -1,0 +1,41 @@
+# LayerWeaver
+
+> LayerWeaver is a 3D printing studio in Pune, Maharashtra, India. It sells 3D printed gifts, lamps, home decor, toys, keychains and desk accessories online and ships them across India. Every piece is printed to order. It also takes custom 3D printing requests (priced by quote) and 3D design requests. LayerWeaver is a brand of Sidequest Ventures.
+
+Orders are placed on the website. Questions and custom requests go through WhatsApp or Instagram (see Contact).
+
+## Shop
+
+- [All products](https://www.layerweaver.com/shop/): every product and collection
+- [Lamps & Lighting](https://www.layerweaver.com/shop/collections/lamps-and-lighting/)
+- [Home Decor](https://www.layerweaver.com/shop/collections/lamps-and-decor/)
+- [Personalized & Name Gifts](https://www.layerweaver.com/shop/collections/made-for-you/): made with a name or text you choose
+- [Fidgets & Clickers](https://www.layerweaver.com/shop/collections/articulated-fidgets/)
+- [Dinosaurs & Prehistoric](https://www.layerweaver.com/shop/collections/dino-skeletons/): articulated dinosaur skeletons
+- [Cute Animals & Desk Buddies](https://www.layerweaver.com/shop/collections/toys-games-and-desk-buddies/)
+- [Keychains & Pocket Charms](https://www.layerweaver.com/shop/collections/keychains-pocket-charms/)
+- [Gamers & Geek Gifts](https://www.layerweaver.com/shop/collections/gamers-and-geek-gifts/)
+- [Gifts for Her](https://www.layerweaver.com/shop/collections/gifts-for-her/)
+- [Desk & Stationery](https://www.layerweaver.com/shop/collections/page-pals/)
+- [Plants & Nature](https://www.layerweaver.com/shop/collections/plants-and-nature/)
+- [Aquarium Tech and Accessories](https://www.layerweaver.com/shop/collections/aquarium-tech-and-accessories/)
+- [Yarn and Threads](https://www.layerweaver.com/shop/collections/yarn-and-threads/): yarn spinners and winders
+- [Bundles](https://www.layerweaver.com/shop/collections/bundles/): gift sets
+
+## Services
+
+- [Custom 3D printing](https://www.layerweaver.com/services/on-demand/): send an STL file or describe the idea; quote and timeline by WhatsApp, no fixed prices
+- [3D design](https://www.layerweaver.com/services/3d-design/): a print-ready 3D model from an idea, sketch or reference images; details agreed on WhatsApp
+
+## Policies and help
+
+- [Shipping policy](https://www.layerweaver.com/shipping-policy/): ships from Pune to all of India; rates and delivery times by region
+- [Return and exchange policy](https://www.layerweaver.com/return-and-exchange-policy/): damaged or wrong items reported within 7 days of delivery get a replacement or a full refund; personalised items can't be returned for a change of mind
+- [FAQ](https://www.layerweaver.com/faq/)
+- [Contact](https://www.layerweaver.com/connect/): WhatsApp and Instagram
+
+## Optional
+
+- [Gallery](https://www.layerweaver.com/gallery/): photos of past prints
+- [Terms of service](https://www.layerweaver.com/terms-of-service/)
+- [Privacy policy](https://www.layerweaver.com/privacy-policy/)
