@@ -2672,7 +2672,8 @@ async function main() {
   // Generate sitemap.xml
   // Hand-written pages: path in the repo (its index.html dates the <lastmod>).
   const STATIC_PATHS = [
-    '', 'shop/', 'gallery/', 'workshop/', 'enroll/', 'enroll-adult/', 'connect/', 'faq/',
+    // No workshops are running, so /workshop/ and the /enroll pages stay out.
+    '', 'shop/', 'gallery/', 'connect/', 'faq/',
     'services/on-demand/', 'services/3d-design/',
     'privacy-policy/', 'terms-of-service/', 'shipping-policy/', 'return-and-exchange-policy/',
   ];
