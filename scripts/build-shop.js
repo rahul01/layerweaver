@@ -487,7 +487,7 @@ function reviewCardHtml(review, index = 0) {
     ${review.title ? `<p class="review-title">${escAttr(review.title)}</p>` : ''}
     ${review.body ? `<p class="review-body">${escAttr(review.body)}</p>` : ''}
     ${pictures.length ? `<div class="review-pictures">
-      ${pictures.map(p => `<img src="${escAttr(p.urls.compact)}" data-full="${escAttr(p.urls.original || p.urls.huge || p.urls.compact)}" data-rating="${review.rating}" data-name="${name}" data-body="${escAttr(review.body || '')}" alt="Customer photo from ${name}" loading="lazy">`).join('\n      ')}
+      ${pictures.map(p => `<button type="button" class="review-picture" data-full="${escAttr(p.urls.original || p.urls.huge || p.urls.compact)}" data-rating="${review.rating}" data-name="${name}" data-body="${escAttr(review.body || '')}" aria-label="Open customer photo from ${name}"><img src="${escAttr(p.urls.compact)}" alt="Customer photo from ${name}" loading="lazy"></button>`).join('\n      ')}
     </div>` : ''}
     ${review.reply ? `<div class="review-reply">
       <span class="review-reply-label">LayerWeaver replied</span>
@@ -759,7 +759,7 @@ ${LWHoliday.HOLIDAY.off ? '' : `${holidayBarHtml(`${base}shipping-policy/`)}
             <div class="search-container" data-index-url="${shopBase}search-index.json" data-products-url="${shopBase}products/">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" spellcheck="false">
+                    <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off" spellcheck="false">
                     <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="search-dropdown" role="listbox"></div>
@@ -1218,7 +1218,7 @@ function collectionNavHtml(collections, shopBase, activeHandle = null, basePath 
           <div class="mobile-inline-search" data-index-url="${shopBase}search-index.json" data-products-url="${shopBase}products/">
               <div class="search-bar">
                   <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                  <input type="search" class="search-input" placeholder="Search…" autocomplete="off" spellcheck="false">
+                  <input type="search" class="search-input" placeholder="Search…" aria-label="Search products" autocomplete="off" spellcheck="false">
                   <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
               </div>
               <div class="search-dropdown" role="listbox"></div>
@@ -1693,8 +1693,8 @@ ${relatedProducts.map(p => productCardHtml(p, `${shopBase}products/`, reviewsMap
         </div>
         </div>` : ''}
 
-        <div id="review-lightbox" class="review-lightbox" onclick="closeReviewLightbox()">
-            <div class="review-lightbox-content" onclick="event.stopPropagation()">
+        <div id="review-lightbox" class="review-lightbox">
+            <div class="review-lightbox-content">
                 <button type="button" class="review-lightbox-close" aria-label="Close" onclick="closeReviewLightbox()">&times;</button>
                 <img id="review-lightbox-img" src="" alt="Customer review photo">
                 <div id="review-lightbox-caption" class="review-lightbox-caption">
@@ -1737,6 +1737,10 @@ ${relatedProducts.map(p => productCardHtml(p, `${shopBase}products/`, reviewsMap
             const lightbox = document.getElementById('review-lightbox');
             if (lightbox) lightbox.classList.remove('review-lightbox--open');
         }
+        // a click on the dark backdrop (not on the photo or caption) closes it
+        document.getElementById('review-lightbox')?.addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeReviewLightbox();
+        });
 
         // "See all reviews" in the photos row: show the whole list (what the Show all button does), then
         // scroll to the section (the href stays as a no-script fallback).
@@ -1749,7 +1753,7 @@ ${relatedProducts.map(p => productCardHtml(p, `${shopBase}products/`, reviewsMap
             section.scrollIntoView({ behavior: 'smooth', block: 'start' });   // keeps scroll-margin-top (header offset)
         }));
 
-        document.querySelectorAll('.review-pictures img, .review-strip-photo').forEach(el => {
+        document.querySelectorAll('.review-picture, .review-strip-photo').forEach(el => {
             el.addEventListener('click', () => {
                 const d = el.dataset;
                 openReviewLightbox(d.full, parseInt(d.rating, 10), d.name, d.body);
@@ -2155,7 +2159,7 @@ function heroCarouselSlidesHtml(collections) {
   }).join('');
 
   const dots = collections.map((_, i) =>
-    `\n                        <span class="hero-dot${i === 0 ? ' active' : ''}"></span>`
+    `\n                        <button type="button" class="hero-dot${i === 0 ? ' active' : ''}" aria-label="Show slide ${i + 1}"></button>`
   ).join('');
 
   return { slides, dots };
@@ -2208,7 +2212,7 @@ function testimonialSlidesHtml(storeReviews) {
   }).join('');
 
   const dots = reviews.map((_, i) =>
-    `\n                <span class="dot${i === 0 ? ' active' : ''}"></span>`
+    `\n                <button type="button" class="dot${i === 0 ? ' active' : ''}" aria-label="Show review ${i + 1}"></button>`
   ).join('');
 
   return { slides, dots };
