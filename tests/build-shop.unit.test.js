@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resizedImageUrl, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { resizedImageUrl, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -140,7 +140,7 @@ describe('buildSitemapXml', () => {
     const xml = buildSitemapXml([
       { loc: 'https://www.layerweaver.com/', priority: '1.0', changefreq: 'weekly', lastmod: null },
     ]);
-    expect(xml).toContain('<loc>https://www.layerweaver.com/</loc><changefreq>weekly</changefreq>');
+    expect(xml).toContain('<url><loc>https://www.layerweaver.com/</loc></url>');
     expect(xml).not.toContain('<lastmod>');
   });
 
@@ -155,11 +155,60 @@ describe('buildSitemapXml', () => {
     expect(xml.trim().endsWith('</urlset>')).toBe(true);
   });
 
-  it('carries priority and changefreq through unchanged', () => {
+  it('drops priority and changefreq (Google ignores both)', () => {
     const xml = buildSitemapXml([
       { loc: 'https://www.layerweaver.com/shop/collections/lamps-and-decor/', priority: '0.8', changefreq: 'weekly', lastmod: '2026-07-19' },
     ]);
-    expect(xml).toContain('<changefreq>weekly</changefreq><priority>0.8</priority>');
+    expect(xml).not.toContain('<priority>');
+    expect(xml).not.toContain('<changefreq>');
+  });
+});
+
+// ── gitLastModified ───────────────────────────────────────────────────────────
+
+describe('gitLastModified', () => {
+  it('returns the date git prints for the file', () => {
+    let cmd;
+    expect(gitLastModified('faq/index.html', c => { cmd = c; return '2026-11-30\n'; })).toBe('2026-11-30');
+    expect(cmd).toContain('-- "faq/index.html"');
+  });
+
+  it('returns null when the file has no history or git fails', () => {
+    expect(gitLastModified('new/index.html', () => '')).toBeNull();
+    expect(gitLastModified('x/index.html', () => { throw new Error('not a git repo'); })).toBeNull();
+  });
+
+  it('dates a real page of this repo', () => {
+    expect(gitLastModified('faq/index.html')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+// ── sitemapCollections ───────────────────────────────────────────────────────
+
+describe('sitemapCollections', () => {
+  const c = (handle, n) => ({ handle, products: Array(n).fill({}) });
+
+  it('keeps collections with products', () => {
+    expect(sitemapCollections([c('lamps-and-decor', 3)]).map(x => x.handle)).toEqual(['lamps-and-decor']);
+  });
+
+  it('drops empty collections and off-season ones', () => {
+    const out = sitemapCollections([c('christmas', 5), c('halloween', 5), c('diwali', 2), c('empty', 0), { handle: 'no-list' }], ['halloween', 'diwali']);
+    expect(out.map(x => x.handle)).toEqual(['christmas']);
+  });
+});
+
+// ── productCardHref ──────────────────────────────────────────────────────────
+
+describe('productCardHref', () => {
+  it('links the clean product URL with a trailing slash', () => {
+    expect(productCardHref('../../products/', 'aquarium-cave')).toBe('../../products/aquarium-cave/');
+  });
+
+  it('passes an add-on variant in the fragment, never the query', () => {
+    const href = productCardHref('../../products/', 'ghost-balloon-lamp', '49460901314782');
+    expect(href).toBe('../../products/ghost-balloon-lamp/#variant=49460901314782');
+    expect(href).not.toContain('?');
   });
 });
 

@@ -34,6 +34,11 @@ jobs:
     steps:
       - name: Check out main
         uses: actions/checkout@v4
+        with:
+          # Full history (without file contents) so the sitemap can date
+          # hand-written pages by their last commit (gitLastModified).
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Set up Node
         uses: actions/setup-node@v4
