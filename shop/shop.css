@@ -685,6 +685,7 @@
 .bundle-includes-item img,
 .bundle-includes-item .no-image {
     width: 100%;
+    height: auto;   /* the img's height attribute would otherwise win over aspect-ratio */
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 8px;
