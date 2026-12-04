@@ -57,7 +57,7 @@ async function fetchCollectionsUnfiltered() {
     collections(first: 50, sortKey: TITLE) {
       edges {
         node {
-          handle title description updatedAt
+          handle title description descriptionHtml updatedAt
           image { url }
           products(first: 50) {
             edges {
@@ -822,14 +822,17 @@ function toTitleCase(str) {
   ).join(' ');
 }
 
-// Meta descriptions: whole sentences, 70-155 characters (see metaDescription).
+// Meta descriptions: whole sentences, 70-155 characters (see metaDescription),
+// from the description HTML read by descriptionText() - the same text as the
+// structured data and the feed.
 // Products end on where they are made, unless the Shopify text already says
 // "3D printed"; a short or empty text is topped up with a plain sentence.
 function productMetaDescription(product, giftCard) {
   const name = toTitleCase(product.title);
-  if (giftCard) return metaDescription(product.description, { fallback: 'Spend it on any lamp, toy or gift in the LayerWeaver store.' });
-  const suffix = /3d[- ]?print/i.test(product.description) ? 'Made in Pune, India.' : '3D printed in Pune, India.';
-  return metaDescription(product.description, { suffix, fallback: `Order the ${name} from LayerWeaver, with delivery across India.` });
+  const text = descriptionText(product.descriptionHtml, product.description);
+  if (giftCard) return metaDescription(text, { fallback: 'Spend it on any lamp, toy or gift in the LayerWeaver store.' });
+  const suffix = /3d[- ]?print/i.test(text) ? 'Made in Pune, India.' : '3D printed in Pune, India.';
+  return metaDescription(text, { suffix, fallback: `Order the ${name} from LayerWeaver, with delivery across India.` });
 }
 
 // Collections: the Shopify (or seasonal) text, else a sentence naming a few
@@ -2155,7 +2158,7 @@ function generateCollectionPage(collection, collections, reviewsMap = {}) {
 <head>
     ${headHtml(base, shopBase, {
       title: escAttr(pageTitle(collection.title)),
-      description: escAttr(collectionMetaDescription(collection, collectionText)),
+      description: escAttr(collectionMetaDescription(collection, seasonal?.description || descriptionText(collection.descriptionHtml, collection.description))),
       ogImage: resizedImageUrl(collection.image?.url, IMG_WIDTH_OG),
       ogUrl: `${SITE_URL}/shop/collections/${collection.handle}/`,
       structuredData: listingPageGraph({

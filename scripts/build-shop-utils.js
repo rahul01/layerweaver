@@ -20,41 +20,45 @@ function escAttr(str) {
   return String(str).replace(/—/g, '-').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-// Shopify's plain-text `description` drops line breaks and list markup without
-// leaving a space, so lines run together ("every tank and tide,Built to keep",
-// "for collectors.Feature: ..."). Put the space back where a lowercase word is
-// glued to the capitalised next one (keeping the capital, since it may be a
-// name: "Pune,India" becomes "Pune, India"), and drop list bullets.
-function cleanPlainText(str) {
-  return String(str || '')
-    .replace(/\s*•\s*/g, ' ')
-    .replace(/([a-z)])([.!?])(?=[A-Z][a-z])/g, '$1$2 ')
-    .replace(/([a-z)])([,;:])(?=[A-Z][a-z])/g, '$1$2 ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 // Sentences of a plain text, each ending in . ! or ? (a final fragment
-// without one gets a full stop).
+// without one gets a full stop, unless it ends in an emoji or other symbol:
+// "Claim your cable with a cat. 🐾", not "🐾.").
 // A sentence ends at . ! or ? followed by a space and a capital, digit or
 // quote, so "1.5 inch" and "e.g. this" stay whole.
 function sentencesOf(text) {
   return String(text || '').split(/(?<=[.!?])\s+(?=[A-Z0-9"“'‘(])/)
     .map(s => s.trim())
     .filter(s => /[A-Za-z0-9]/.test(s))
-    .map(s => (/[.!?]$/.test(s) ? s : s.replace(/[\s,;:–—-]+$/, '') + '.'));
+    .map(s => s.replace(/[\s,;:–—-]+$/, ''))
+    .map(s => (/[.!?]["'”’)\]]*$/.test(s) || !/[\p{L}\p{N})\]"'”’]$/u.test(s) ? s : s + '.'));
+}
+
+// Sentences of descriptionText() output (one block per line, list items
+// starting "• "). A line that ends in , ; : or a dash, or is followed by one
+// starting in lowercase, carries on into the next ("tide," + "Built to keep"
+// reads "tide, Built to keep"); every other line, and each "•" item, is closed
+// as its own sentence, so list items don't run together.
+function descriptionSentences(text) {
+  const blocks = [];
+  for (const line of String(text || '').split('\n').map(l => l.trim()).filter(Boolean)) {
+    const prev = blocks[blocks.length - 1];
+    if (prev !== undefined && !line.startsWith('•') && (/[,;:–-]$/.test(prev) || /^[a-z]/.test(line))) blocks[blocks.length - 1] = `${prev} ${line}`;
+    else blocks.push(line);
+  }
+  return blocks.flatMap(b => b.split(/\s*•\s*/)).flatMap(sentencesOf);
 }
 
 // Meta description of whole sentences, never cut mid-sentence with "…".
-// Takes as many leading sentences of `text` as fit in `max` together with
-// `suffix` (e.g. "3D printed in Pune, India."). A first sentence too long on
-// its own is cut at its last clause break (", " or " - ") and closed with a
-// full stop. When the result is shorter than `min`, or `text` gives nothing
-// usable, `fallback` sentences are appended.
+// `text` is descriptionText() output or a plain sentence or two (see
+// descriptionSentences). Takes as many leading sentences as fit in `max`
+// together with `suffix` (e.g. "3D printed in Pune, India."). A first
+// sentence too long on its own is cut at its last clause break (", " or " - ")
+// and closed with a full stop. When the result is shorter than `min`, or
+// `text` gives nothing usable, `fallback` sentences are appended.
 function metaDescription(text, { suffix = '', fallback = '', min = 70, max = 155 } = {}) {
   const join = (...xs) => xs.filter(Boolean).join(' ');
   const budget = max - (suffix ? suffix.length + 1 : 0);
-  const sentences = sentencesOf(cleanPlainText(text));
+  const sentences = descriptionSentences(text);
   let body = '';
   for (const s of sentences) {
     const next = join(body, s);
@@ -461,7 +465,7 @@ function descriptionText(html, fallback = '') {
   const text = html
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '')
     .replace(/<li[^>]*>/gi, '\n• ')
-    .replace(/<br\s*\/?>|<\/(p|div|li|ul|ol|h[1-6]|tr|blockquote)>/gi, '\n')
+    .replace(/<br\b[^>]*>|<\/(p|div|li|ul|ol|h[1-6]|tr|blockquote)>/gi, '\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
@@ -573,4 +577,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, cleanPlainText, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
