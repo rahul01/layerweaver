@@ -10,6 +10,14 @@
   const _shopIdx  = _path.indexOf('/shop/');
   const SHOP_ROOT = _shopIdx !== -1 ? _path.substring(0, _shopIdx + 6) : '/shop/';
 
+  // Mirrors thumbUrl() in shop/cart-utils.js (unit-tested there).
+  function thumbUrl(url, width = 160) {
+    if (!url || !/^https:\/\/cdn\.shopify\.com\//.test(url)) return url;
+    const u = new URL(url);
+    u.searchParams.set('width', String(width));
+    return u.toString();
+  }
+
   function escAttr(str) {
     return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -170,7 +178,7 @@
     body.innerHTML = items.map(item => `
       <a class="wishlist-item" href="${SHOP_ROOT}products/${item.handle}/" data-handle="${item.handle}">
         <div class="wishlist-item-image">
-          ${item.image ? `<img src="${item.image}" alt="${escAttr(item.title)}">` : '<i class="fa-solid fa-cube"></i>'}
+          ${item.image ? `<img src="${escAttr(thumbUrl(item.image))}" width="72" height="72" alt="${escAttr(item.title)}">` : '<i class="fa-solid fa-cube"></i>'}
         </div>
         <div class="wishlist-item-info">
           <p class="wishlist-item-title">${item.title}</p>

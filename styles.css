@@ -341,6 +341,7 @@ header .container {
 
 .logo {
     height: 50px;
+    width: auto; /* the width/height attributes only give the aspect ratio */
     margin-right: 10px;
 }
 

@@ -48,7 +48,7 @@
         dropdown.innerHTML = results.map((p, i) => `
           <a class="search-result" href="${productsUrl}${p.handle}/" role="option" data-idx="${i}">
             <div class="sr-img">
-              ${p.image ? `<img src="${p.image}" alt="${escHtml(p.title)}" loading="lazy">` : '<i class="fa-solid fa-cube"></i>'}
+              ${p.image ? `<img src="${p.image}" width="48" height="48" alt="${escHtml(p.title)}" loading="lazy">` : '<i class="fa-solid fa-cube"></i>'}
             </div>
             <div class="sr-info">
               <span class="sr-title">${highlight(p.title, query)}</span>

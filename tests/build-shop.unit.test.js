@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -18,6 +18,73 @@ describe('resizedImageUrl', () => {
     expect(resizedImageUrl(undefined, 500)).toBeUndefined();
     expect(resizedImageUrl(null, 500)).toBeNull();
     expect(resizedImageUrl('', 500)).toBe('');
+  });
+});
+
+// ── srcsetFor ─────────────────────────────────────────────────────────────────
+
+describe('srcsetFor', () => {
+  it('lists one resized URL per width with its w descriptor', () => {
+    expect(srcsetFor('https://cdn.shopify.com/files/x.png?v=1', [200, 400]))
+      .toBe('https://cdn.shopify.com/files/x.png?v=1&width=200 200w, https://cdn.shopify.com/files/x.png?v=1&width=400 400w');
+  });
+});
+
+describe('srcsetFor with a crop shape', () => {
+  it('asks for a centre crop of that shape at every width', () => {
+    expect(srcsetFor('https://cdn.shopify.com/files/x.png?v=1', [150, 300], 0.75))
+      .toBe('https://cdn.shopify.com/files/x.png?v=1&width=150&height=200&crop=center 150w, https://cdn.shopify.com/files/x.png?v=1&width=300&height=400&crop=center 300w');
+  });
+});
+
+describe('croppedImageUrl', () => {
+  it('adds width, height and a centre crop', () => {
+    expect(croppedImageUrl('https://cdn.shopify.com/files/x.png?v=1', 400, 533))
+      .toBe('https://cdn.shopify.com/files/x.png?v=1&width=400&height=533&crop=center');
+  });
+
+  it('passes through falsy input unchanged', () => {
+    expect(croppedImageUrl(undefined, 400, 533)).toBeUndefined();
+  });
+});
+
+// ── imgDimAttrs ───────────────────────────────────────────────────────────────
+
+describe('imgDimAttrs', () => {
+  it('scales the original dimensions to the requested width, keeping the aspect ratio', () => {
+    expect(imgDimAttrs({ url: 'x', width: 2000, height: 3000 }, 400)).toBe('width="400" height="600"');
+  });
+
+  it('keeps the original size when the request is wider (Shopify never upscales)', () => {
+    expect(imgDimAttrs({ url: 'x', width: 300, height: 200 }, 400)).toBe('width="300" height="200"');
+  });
+
+  it('rounds the height', () => {
+    expect(imgDimAttrs({ url: 'x', width: 1000, height: 667 }, 160)).toBe('width="160" height="107"');
+  });
+
+  it('returns nothing when the dimensions are unknown, rather than a wrong guess', () => {
+    expect(imgDimAttrs({ url: 'x' }, 400)).toBe('');
+    expect(imgDimAttrs({ url: 'x', width: 0, height: 0 }, 400)).toBe('');
+    expect(imgDimAttrs(undefined, 400)).toBe('');
+  });
+});
+
+// ── coverSizes ────────────────────────────────────────────────────────────────
+
+describe('coverSizes', () => {
+  const boxes = [{ maxWidth: 768, w: 145.6, h: 180 }, { w: 232, h: 260 }];
+
+  it('uses the box width for a photo taller than the box', () => {
+    expect(coverSizes(0.5, boxes)).toBe('(max-width: 768px) 146px, 232px');
+  });
+
+  it('uses box height x aspect for a photo wider than the box (cover crops its sides)', () => {
+    expect(coverSizes(16 / 9, boxes)).toBe('(max-width: 768px) 320px, 463px');
+  });
+
+  it('treats an unknown aspect as square', () => {
+    expect(coverSizes(NaN, boxes)).toBe('(max-width: 768px) 180px, 260px');
   });
 });
 
