@@ -52,8 +52,9 @@ describe('cleanPlainText', () => {
     expect(cleanPlainText('for collectors.Feature: a ramp')).toBe('for collectors. Feature: a ramp');
   });
 
-  it('joins a line glued after a comma in lowercase', () => {
-    expect(cleanPlainText('every tank and tide,Built to keep')).toBe('every tank and tide, built to keep');
+  it('puts back the space after a comma without changing case', () => {
+    expect(cleanPlainText('every tank and tide,Built to keep')).toBe('every tank and tide, Built to keep');
+    expect(cleanPlainText('3D printed in Pune,India')).toBe('3D printed in Pune, India');
   });
 
   it('leaves numbers, scales and acronyms alone', () => {

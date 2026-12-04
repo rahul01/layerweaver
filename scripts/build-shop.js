@@ -829,7 +829,7 @@ function productMetaDescription(product, giftCard) {
   const name = toTitleCase(product.title);
   if (giftCard) return metaDescription(product.description, { fallback: 'Spend it on any lamp, toy or gift in the LayerWeaver store.' });
   const suffix = /3d[- ]?print/i.test(product.description) ? 'Made in Pune, India.' : '3D printed in Pune, India.';
-  return metaDescription(product.description, { suffix, fallback: `Order the ${name} from LayerWeaver, with delivery across India. Delivered across India.` });
+  return metaDescription(product.description, { suffix, fallback: `Order the ${name} from LayerWeaver, with delivery across India.` });
 }
 
 // Collections: the Shopify (or seasonal) text, else a sentence naming a few

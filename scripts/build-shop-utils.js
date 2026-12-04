@@ -23,12 +23,13 @@ function escAttr(str) {
 // Shopify's plain-text `description` drops line breaks and list markup without
 // leaving a space, so lines run together ("every tank and tide,Built to keep",
 // "for collectors.Feature: ..."). Put the space back where a lowercase word is
-// glued to the capitalised next one, and drop list bullets.
+// glued to the capitalised next one (keeping the capital, since it may be a
+// name: "Pune,India" becomes "Pune, India"), and drop list bullets.
 function cleanPlainText(str) {
   return String(str || '')
     .replace(/\s*•\s*/g, ' ')
     .replace(/([a-z)])([.!?])(?=[A-Z][a-z])/g, '$1$2 ')
-    .replace(/([a-z)])([,;:])([A-Z])(?=[a-z])/g, (_, a, p, c) => `${a}${p} ${c.toLowerCase()}`)
+    .replace(/([a-z)])([,;:])(?=[A-Z][a-z])/g, '$1$2 ')
     .replace(/\s+/g, ' ')
     .trim();
 }
