@@ -54,3 +54,12 @@ What this means when working here:
 - Dashboard side: `routes/site-rebuild.js` there calls GitHub's API with a fine-grained token
   (`GITHUB_SITE_TOKEN`, this repo only, Actions read/write + Pages read). Changing the
   workflow's file name, inputs or step names means updating that route too.
+
+## Fonts and icons
+
+- Fonts are self-hosted in `fonts/` (`@font-face` at the top of `styles.css`; see `fonts/README.md`).
+  Don't add Google Fonts links to pages.
+- Icons keep Font Awesome's markup (`<i class="fa-solid fa-heart">`), but the CSS is `icons.css`,
+  generated with only the icons in use. After using a new icon anywhere, run
+  `node scripts/build-icons.js` (needs `npm install`) and commit `icons.css`;
+  `tests/icons.unit.test.js` fails until you do.
