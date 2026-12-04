@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -1296,35 +1296,38 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Product',
+      productJsonLd({
         name: toTitleCase(product.title),
-        description: product.description.replace(/—/g, '-'),
-        image: images.map(i => i.url),
-        brand: { '@type': 'Brand', name: 'LayerWeaver' },
-        ...(reviewData?.count ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: reviewData.rating.toFixed(1),
-            reviewCount: String(reviewData.count),
-          },
-        } : {}),
-        offers: variants.map(v => ({
-          '@type': 'Offer',
-          price: parseFloat(v.price.amount).toFixed(2),
-          priceCurrency: v.price.currencyCode,
-          availability: v.availableForSale ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-          url: `${SITE_URL}/shop/products/${product.handle}/`,
-          // Google merchant listings: shipping and returns (Oct 25, 2026).
-          // A gift card is emailed, so it has neither.
-          ...(giftCard ? {} : { itemCondition: 'https://schema.org/NewCondition', ...offerShippingAndReturns(v.price.amount, { personalised: isPersonalised(product) }) }),
+        description: descriptionText(product.descriptionHtml, product.description),
+        url: `${SITE_URL}/shop/products/${product.handle}/`,
+        groupId: getNumericId(product.id),
+        images: images.map(i => i.url),
+        aggregateRating: reviewData?.count ? {
+          '@type': 'AggregateRating',
+          ratingValue: reviewData.rating.toFixed(1),
+          reviewCount: String(reviewData.count),
+        } : null,
+        hasVariants,
+        variants: variants.map(v => ({
+          id: getNumericId(v.id),
+          title: giftCard ? giftCardAmountLabel(v) : v.title,
+          price: v.price.amount,
+          currency: v.price.currencyCode,
+          available: v.availableForSale,
+          image: v.image?.url,
+          options: giftCard ? [] : v.selectedOptions,
         })),
-      },
+        // Google merchant listings: shipping and returns (Oct 25, 2026).
+        // A gift card is emailed, so it has neither.
+        offerExtras: giftCard ? undefined : price => ({ itemCondition: 'https://schema.org/NewCondition', ...offerShippingAndReturns(price, { personalised: isPersonalised(product) }) }),
+        // Contact-only products show no price (their Shopify price is a ₹1 placeholder).
+        withOffers: !isContactOnly(product),
+      }),
       {
         '@type': 'BreadcrumbList',
         itemListElement: breadcrumbItems,
       },
-    ],
+    ].filter(Boolean),
   };
 
   const variantButtons = hasVariants
@@ -2569,7 +2572,7 @@ async function main() {
   }
 
   // Google Merchant Center feed (Oct 25, 2026): one item per product at the
-  // price its page shows first, linking to www (our own pages, not the
+  // price its page shows first (the first variant in stock), linking to www (our own pages, not the
   // Shopify theme's). Gift cards and GOOGLE_FEED_EXCLUDE stay out.
   // google-feed-test.xml holds GOOGLE_FEED_TEST only - submit it first to
   // check Merchant Center accepts www pages with checkout on shop.
@@ -2580,8 +2583,10 @@ async function main() {
     return {
       id: getNumericId(product.id),
       title: toTitleCase(product.title),
-      description: (product.description || toTitleCase(product.title)).slice(0, 5000),
-      link: `${SITE_URL}/shop/products/${product.handle}/`,
+      description: (descriptionText(product.descriptionHtml, product.description) || toTitleCase(product.title)).slice(0, 5000),
+      // A product with variants links the variant whose price this item carries:
+      // the page's ProductGroup has an Offer at exactly that URL and price.
+      link: `${SITE_URL}/shop/products/${product.handle}/${variants.length > 1 || variants[0].title !== 'Default Title' ? `?variant=${getNumericId(first.id)}` : ''}`,
       imageLink: first.image?.url || images[0],
       extraImages: images.filter(u => u !== (first.image?.url || images[0])),
       price: parseFloat(first.price.amount),

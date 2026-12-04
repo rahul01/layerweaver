@@ -360,12 +360,109 @@ function offerShippingAndReturns(price, { personalised = false, today } = {}) {
   };
 }
 
+// Plain text of a Shopify description for structured data and the feed.
+// Shopify's own `description` field drops the HTML without spacing, so blocks
+// run together ("...collectors.Feature: ..."). Here every paragraph, line
+// break and list item becomes its own line; list items start with "• ".
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '-', mdash: '-', hellip: '...', bull: '•' };
+function descriptionText(html, fallback = '') {
+  if (!html) return String(fallback || '').replace(/—/g, '-').trim();
+  const text = html
+    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<li[^>]*>/gi, '\n• ')
+    .replace(/<br\s*\/?>|<\/(p|div|li|ul|ol|h[1-6]|tr|blockquote)>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m)
+    .replace(/—/g, '-');
+  return text.split('\n')
+    .map(l => l.replace(/[ \t ]+/g, ' ').trim())
+    .filter(l => l && l !== '•')
+    .join('\n');
+}
+
+// Shopify option names that map to a schema.org property Google reads in
+// ProductGroup.variesBy ("Color", "balloon color", "Size"). Other options (an
+// add-on, a game, a shape) still make distinct variants; they just aren't
+// named in variesBy. Returns { optionName: prop } for one product's options;
+// a property two options claim (a bundle's "Ghost lamp (balloon color)" and
+// "T-rex skeleton (Color)") is ambiguous and left out.
+const VARIES_BY = [[/\bcolou?rs?\b/i, 'color'], [/\bsizes?\b/i, 'size'], [/\bmaterials?\b/i, 'material'], [/\bpatterns?\b/i, 'pattern']];
+function variesByMap(optionNames) {
+  const props = optionNames.map(n => VARIES_BY.find(([re]) => re.test(n))?.[1]);
+  const map = {};
+  optionNames.forEach((n, i) => {
+    if (props[i] && props.filter(p => p === props[i]).length === 1) map[n] = props[i];
+  });
+  return map;
+}
+
+// Product structured data (Google merchant listings + product snippets).
+// Google's merchant listings need an Offer (AggregateOffer counts only for
+// snippets), and its pattern for variants on one page is a ProductGroup whose
+// hasVariant lists one Product + Offer per variant, each at a URL that
+// preselects it (?variant=<id>, read by the product page).
+// p: { name, description, url, groupId, images, aggregateRating, hasVariants,
+//      variants: [{ id, title, price, currency, available, image, options: [{ name, value }] }],
+//      offerExtras: price => ({...}) | undefined, withOffers }
+// withOffers false (contact-only products, no price on the page) leaves the
+// offers out; the node is then dropped unless it carries a rating, since a
+// Product needs offers, a review or a rating to be valid.
+function productJsonLd(p) {
+  const brand = { '@type': 'Brand', name: 'LayerWeaver' };
+  const rating = p.aggregateRating ? { aggregateRating: p.aggregateRating } : {};
+  const offer = (v, url) => ({
+    '@type': 'Offer',
+    price: Number(v.price).toFixed(2),
+    priceCurrency: v.currency,
+    availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    url,
+    ...(p.offerExtras ? p.offerExtras(v.price) : {}),
+  });
+  if (p.withOffers === false && !p.aggregateRating) return null;
+  const offers = v => (p.withOffers === false ? {} : { offers: offer(v, p.hasVariants ? `${p.url}?variant=${v.id}` : p.url) });
+  if (!p.hasVariants) {
+    const v = p.variants[0];
+    return { '@type': 'Product', name: p.name, description: p.description, image: p.images, brand, sku: v.id, ...rating, ...offers(v) };
+  }
+  const propOf = variesByMap([...new Set(p.variants.flatMap(v => (v.options || []).map(o => o.name)))]);
+  const varies = [...new Set(Object.values(propOf))];
+  return {
+    '@type': 'ProductGroup',
+    name: p.name,
+    description: p.description,
+    url: p.url,
+    image: p.images,
+    brand,
+    productGroupID: p.groupId,
+    ...(varies.length ? { variesBy: varies.map(prop => `https://schema.org/${prop}`) } : {}),
+    ...rating,
+    hasVariant: p.variants.map(v => {
+      const props = {};
+      for (const o of v.options || []) if (propOf[o.name]) props[propOf[o.name]] = o.value;
+      // "Red / None" reads "Red": an add-on left off isn't part of the name.
+      const label = (v.options || []).length ? v.options.map(o => o.value).filter(x => !/^none$/i.test(x)).join(' / ') : v.title;
+      return {
+        '@type': 'Product',
+        name: label ? `${p.name} - ${label}` : p.name,
+        sku: v.id,
+        image: v.image || p.images[0],
+        ...props,
+        ...offers(v),
+      };
+    }),
+  };
+}
+
 const xmlEsc = s => String(s ?? '')
   .replace(/—/g, '-')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Google Merchant Center product feed (RSS 2.0 with the g: namespace). One
-// item per variant; variants of one product share item_group_id. Items:
+// Google Merchant Center product feed (RSS 2.0 with the g: namespace). The
+// build writes one item per product, at the price its page shows first (the
+// first variant in stock); groupId and color are optional, for a future
+// per-variant feed. Items:
 // { id, groupId, title, description, link, imageLink, extraImages, price
 // (number, INR), available, color }. Custom 3D prints have no GTIN/MPN, so
 // identifier_exists is "no" and the brand is LayerWeaver.
@@ -385,4 +482,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resizedImageUrl, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { descriptionText, productJsonLd, resizedImageUrl, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -425,5 +425,88 @@ describe('handlingDays (holiday notice)', () => {
   });
   it('structured data and the feed carry the normal 1-2 days', () => {
     expect(offerShippingAndReturns('399.00', { today: '2026-11-05' }).shippingDetails.deliveryTime.handlingTime).toMatchObject({ minValue: 1, maxValue: 2 });
+  });
+});
+
+// ── descriptionText ───────────────────────────────────────────────────────────
+
+describe('descriptionText', () => {
+  it('puts each paragraph, line break and list item on its own line', () => {
+    const html = '<p>A cave for fish.</p><p>• Clip-on<br>• Quiet</p><ul><li>Feature: legs</li><li><strong>Great</strong> for: desks</li></ul>';
+    expect(descriptionText(html)).toBe('A cave for fish.\n• Clip-on\n• Quiet\n• Feature: legs\n• Great for: desks');
+  });
+  it('never glues two blocks together the way Shopify\'s plain description does', () => {
+    expect(descriptionText('<p>Fun to display.</p><p>Feature: legs</p>')).not.toMatch(/\.\S/);
+  });
+  it('decodes entities, swaps em dashes and drops empty blocks', () => {
+    expect(descriptionText('<p>Tom &amp; Jerry&nbsp;— d&eacute;cor &#8377;399</p><p> </p><p><br></p>')).toBe('Tom & Jerry - d&eacute;cor ₹399');
+  });
+  it('falls back to the plain description when there is no HTML', () => {
+    expect(descriptionText('', 'Plain — text ')).toBe('Plain - text');
+    expect(descriptionText(null)).toBe('');
+  });
+});
+
+// ── productJsonLd ─────────────────────────────────────────────────────────────
+
+describe('productJsonLd', () => {
+  const url = 'https://www.layerweaver.com/shop/products/ghost-balloon-lamp/';
+  const v = (id, price, options, extra = {}) => ({ id, title: options.map(o => o.value).join(' / '), price, currency: 'INR', available: true, image: `https://cdn/${id}.png`, options, ...extra });
+  const base = { name: 'Ghost Balloon Lamp', description: 'Glows.', url, groupId: '916', images: ['https://cdn/a.png', 'https://cdn/b.png'] };
+
+  it('a product without variants is one Product with one Offer at the page URL', () => {
+    const p = productJsonLd({ ...base, hasVariants: false, variants: [v('1', '1899.00', [{ name: 'Title', value: 'Default Title' }])], offerExtras: () => ({ itemCondition: 'https://schema.org/NewCondition' }) });
+    expect(p['@type']).toBe('Product');
+    expect(p.sku).toBe('1');
+    expect(p.offers).toEqual({ '@type': 'Offer', price: '1899.00', priceCurrency: 'INR', availability: 'https://schema.org/InStock', url, itemCondition: 'https://schema.org/NewCondition' });
+  });
+
+  it('variants make a ProductGroup with one Product + Offer each, at a URL that preselects the variant', () => {
+    const p = productJsonLd({ ...base, hasVariants: true, variants: [
+      v('11', '399.00', [{ name: 'balloon color', value: 'Red' }, { name: 'Christmas accessories', value: 'None' }]),
+      v('12', '549.00', [{ name: 'balloon color', value: 'Red' }, { name: 'Christmas accessories', value: 'Santa cap + gift box' }], { available: false, image: undefined }),
+    ] });
+    expect(p['@type']).toBe('ProductGroup');
+    expect(p.productGroupID).toBe('916');
+    expect(p.url).toBe(url);
+    expect(p.variesBy).toEqual(['https://schema.org/color']);
+    expect(p.offers).toBeUndefined();
+    expect(p.hasVariant.map(x => [x.name, x.color, x.sku, x.image, x.offers.price, x.offers.availability, x.offers.url])).toEqual([
+      ['Ghost Balloon Lamp - Red', 'Red', '11', 'https://cdn/11.png', '399.00', 'https://schema.org/InStock', `${url}?variant=11`],
+      ['Ghost Balloon Lamp - Red / Santa cap + gift box', 'Red', '12', 'https://cdn/a.png', '549.00', 'https://schema.org/OutOfStock', `${url}?variant=12`],
+    ]);
+    // Google merchant listings take an Offer, never an AggregateOffer
+    expect(JSON.stringify(p)).not.toContain('AggregateOffer');
+  });
+
+  it('maps colour and size options to variesBy, but not a property two options claim', () => {
+    const tRex = productJsonLd({ ...base, hasVariants: true, variants: [v('1', '299', [{ name: 'Color', value: 'bone white' }, { name: 'Size', value: '15cm' }])] });
+    expect(tRex.variesBy).toEqual(['https://schema.org/color', 'https://schema.org/size']);
+    expect(tRex.hasVariant[0]).toMatchObject({ color: 'bone white', size: '15cm' });
+    const bundle = productJsonLd({ ...base, hasVariants: true, variants: [v('1', '649', [{ name: 'Ghost balloon lamp (balloon color)', value: 'Red' }, { name: 'T-rex skeleton (Color)', value: 'ivory white' }])] });
+    expect(bundle.variesBy).toBeUndefined();
+    expect(bundle.hasVariant[0].color).toBeUndefined();
+    expect(bundle.hasVariant[0].name).toBe('Ghost Balloon Lamp - Red / ivory white');
+  });
+
+  it('adds shipping/returns per variant price and keeps the rating on the group', () => {
+    const rating = { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '12' };
+    const p = productJsonLd({ ...base, aggregateRating: rating, hasVariants: true, variants: [v('1', '199', [{ name: 'Size', value: 'S' }])], offerExtras: price => offerShippingAndReturns(price) });
+    expect(p.aggregateRating).toEqual(rating);
+    expect(p.hasVariant[0].offers.shippingDetails.shippingRate.value).toBe('49.00');
+    expect(p.hasVariant[0].offers.hasMerchantReturnPolicy).toBeDefined();
+  });
+
+  it('a variant with no options (gift card amounts) is named by its title', () => {
+    const p = productJsonLd({ ...base, name: 'E-gift Card', hasVariants: true, variants: [{ id: '5', title: '₹500', price: '500', currency: 'INR', available: true, options: [] }] });
+    expect(p.hasVariant[0].name).toBe('E-gift Card - ₹500');
+  });
+
+  it('contact-only products carry no offers, and no node at all without a rating', () => {
+    const variants = [v('1', '1.00', [{ name: 'Title', value: 'Default Title' }])];
+    expect(productJsonLd({ ...base, hasVariants: false, variants, withOffers: false })).toBeNull();
+    const rated = productJsonLd({ ...base, hasVariants: false, variants, withOffers: false, aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '3' } });
+    expect(rated.offers).toBeUndefined();
+    expect(rated.aggregateRating).toBeDefined();
   });
 });
