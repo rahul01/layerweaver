@@ -160,11 +160,40 @@ function isoDateOnly(isoString) {
   return isoString ? isoString.slice(0, 10) : null;
 }
 
+// Google ignores <priority> and <changefreq>; it uses <lastmod> when it is accurate,
+// so every URL gets a real lastmod (or none) and nothing else.
 function buildSitemapXml(urls) {
   const entries = urls.map(u =>
-    `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`
+    `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`
   ).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
+// Last commit date (YYYY-MM-DD) of a file in the repo, for the sitemap <lastmod> of
+// hand-written pages. Needs full history: the Rebuild shop workflow checks out with
+// fetch-depth 0 (blob-less), or every page would get the date of the latest commit.
+// null when git is missing or the file has no history. exec is injectable for tests.
+function gitLastModified(relPath, exec = defaultExec) {
+  try {
+    const out = String(exec(`git log -1 --format=%cs -- "${relPath}"`)).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch { return null; }
+}
+function defaultExec(cmd) {
+  return require('child_process').execSync(cmd, { cwd: require('path').join(__dirname, '..'), stdio: ['ignore', 'pipe', 'ignore'] });
+}
+
+// Collections worth listing in the sitemap: ones with products, and not out of season
+// (offSeason handles keep their pages for old links but are not linked from the nav).
+function sitemapCollections(collections, offSeason = []) {
+  return collections.filter(c => (c.products || []).length > 0 && !offSeason.includes(c.handle));
+}
+
+// Product card href. The add-on variant (ADD_ON_COLLECTIONS) is passed in the fragment,
+// not the query, so every card links the one canonical product URL; the product page
+// reads #variant= as well as ?variant=.
+function productCardHref(productsBase, handle, variantNumericId = null) {
+  return `${productsBase}${handle}/${variantNumericId ? `#variant=${variantNumericId}` : ''}`;
 }
 
 // Homepage "What our customers say" carousel: best reviews first. What a
@@ -356,4 +385,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

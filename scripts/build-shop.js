@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -846,6 +846,8 @@ function footerHtml(base) {
                     <a href="${base}shop/">Shop</a>
                     <a href="${base}gallery/">Gallery</a>
                     <a href="${base}workshop/">Workshops</a>
+                    <a href="${base}services/on-demand/">Custom Printing</a>
+                    <a href="${base}services/3d-design/">3D Design</a>
                     <a href="${base}#about">About</a>
                     <a href="${base}connect/">Contact Us</a>
                     <a href="${base}faq/">FAQ</a>
@@ -899,7 +901,7 @@ function productCardHtml(product, productsBase, reviewData = null, eager = false
   const available    = product.variants.edges.some(v => v.node.availableForSale);
   let firstVariant   = product.variants.edges.find(v => v.node.availableForSale)?.node
                        || product.variants.edges[0].node;
-  let cardLink       = `${productsBase}${product.handle}/`;
+  let cardVariantId  = null;
   // ADD_ON_COLLECTIONS: lead with the add-on variant (photo, price, link with it chosen).
   const addOn        = preferAddOn ? addOnOption(product) : null;
   const addOnVariants = addOn ? product.variants.edges.map(e => e.node).filter(v => optionValue(v, addOn.name) === addOn.value) : [];
@@ -907,8 +909,9 @@ function productCardHtml(product, productsBase, reviewData = null, eager = false
     firstVariant = addOnVariants.find(v => v.availableForSale) || addOnVariants[0];
     if (firstVariant.image) image = firstVariant.image;
     priceDisplay = formatPrice(firstVariant.price.amount, firstVariant.price.currencyCode);
-    cardLink += `?variant=${getNumericId(firstVariant.id)}`;
+    cardVariantId = getNumericId(firstVariant.id);
   }
+  const cardLink       = productCardHref(productsBase, product.handle, cardVariantId);
   const hasMultiple      = product.variants.edges.length > 1 && product.variants.edges[0].node.title !== 'Default Title';
   const swatchMap        = buildSwatchMap(product);
   const allAreColors     = hasMultiple && product.variants.edges.every(e => swatchMap[e.node.title]);
@@ -1762,7 +1765,9 @@ ${relatedProducts.map(p => productCardHtml(p, `${shopBase}products/`, reviewsMap
 
         // Preselect the variant named in the URL (e.g. shared/bookmarked link), if any.
         (function() {
-            const wantedId = new URLSearchParams(location.search).get('variant');
+            // ?variant= (shared links, history.replaceState) or #variant= (collection add-on cards).
+            const wantedId = new URLSearchParams(location.search).get('variant')
+                          || new URLSearchParams(location.hash.slice(1)).get('variant');
             if (!wantedId) return;
             const btn = document.querySelector(\`.variant-btn[data-variant-id="\${wantedId}"]\`);
             if (btn) selectVariantBtn(btn, false);
@@ -2665,26 +2670,23 @@ async function main() {
   console.log('Updated index.html hero carousel');
 
   // Generate sitemap.xml
-  const STATIC_URLS = [
-    { loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'weekly' },
-    { loc: `${SITE_URL}/shop/`, priority: '0.9', changefreq: 'daily' },
-    { loc: `${SITE_URL}/gallery/`, priority: '0.7', changefreq: 'weekly' },
-    { loc: `${SITE_URL}/workshop/`, priority: '0.7', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/connect/`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/faq/`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/services/on-demand/`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/services/3d-design/`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/privacy-policy/`, priority: '0.3', changefreq: 'yearly' },
-    { loc: `${SITE_URL}/terms-of-service/`, priority: '0.3', changefreq: 'yearly' },
-    { loc: `${SITE_URL}/shipping-policy/`, priority: '0.3', changefreq: 'yearly' },
-    { loc: `${SITE_URL}/return-and-exchange-policy/`, priority: '0.3', changefreq: 'yearly' },
+  // Hand-written pages: path in the repo (its index.html dates the <lastmod>).
+  const STATIC_PATHS = [
+    '', 'shop/', 'gallery/', 'workshop/', 'enroll/', 'enroll-adult/', 'connect/', 'faq/',
+    'services/on-demand/', 'services/3d-design/',
+    'privacy-policy/', 'terms-of-service/', 'shipping-policy/', 'return-and-exchange-policy/',
   ];
-  const collectionUrls = collections.map(c => ({
-    loc: `${SITE_URL}/shop/collections/${c.handle}/`, priority: '0.8', changefreq: 'weekly',
+  const STATIC_URLS = STATIC_PATHS.map(p => ({
+    loc: `${SITE_URL}/${p}`,
+    // shop/ and the homepage are rebuilt from Shopify data: today when written, else git.
+    lastmod: (p === '' || p === 'shop/') ? new Date().toISOString().slice(0, 10) : gitLastModified(`${p}index.html`),
+  }));
+  const collectionUrls = sitemapCollections(collections, NAV_OFF_SEASON).map(c => ({
+    loc: `${SITE_URL}/shop/collections/${c.handle}/`,
     lastmod: isoDateOnly(c.updatedAt),
   }));
   const productUrls = products.map(p => ({
-    loc: `${SITE_URL}/shop/products/${p.handle}/`, priority: '0.7', changefreq: 'monthly',
+    loc: `${SITE_URL}/shop/products/${p.handle}/`,
     lastmod: isoDateOnly(p.updatedAt),
   }));
   const allUrls = [...STATIC_URLS, ...collectionUrls, ...productUrls];
