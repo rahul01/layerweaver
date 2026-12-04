@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, cleanPlainText, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -42,27 +42,6 @@ describe('escAttr', () => {
 
   it('coerces non-string input to string', () => {
     expect(escAttr(42)).toBe('42');
-  });
-});
-
-// ── cleanPlainText ────────────────────────────────────────────────────────────
-
-describe('cleanPlainText', () => {
-  it('puts back the space Shopify drops between lines', () => {
-    expect(cleanPlainText('for collectors.Feature: a ramp')).toBe('for collectors. Feature: a ramp');
-  });
-
-  it('puts back the space after a comma without changing case', () => {
-    expect(cleanPlainText('every tank and tide,Built to keep')).toBe('every tank and tide, Built to keep');
-    expect(cleanPlainText('3D printed in Pune,India')).toBe('3D printed in Pune, India');
-  });
-
-  it('leaves numbers, scales and acronyms alone', () => {
-    expect(cleanPlainText('A 1.5 inch, 1:64 scale U.S. model')).toBe('A 1.5 inch, 1:64 scale U.S. model');
-  });
-
-  it('turns bullets and runs of whitespace into single spaces', () => {
-    expect(cleanPlainText('  Fits 8 cars\n• Fold-down ramp  •Stackable ')).toBe('Fits 8 cars Fold-down ramp Stackable');
   });
 });
 
@@ -111,6 +90,40 @@ describe('metaDescription', () => {
   it('uses the fallback alone for an empty text', () => {
     expect(metaDescription('', { fallback: 'Bundles from LayerWeaver: a lamp and a cap. Made in Pune, India.' }))
       .toBe('Bundles from LayerWeaver: a lamp and a cap. Made in Pune, India.');
+  });
+
+  it('closes each line of descriptionText() output as a sentence', () => {
+    const text = descriptionText('<p>A cooling fan for planted tanks</p><p>Clips on any rim up to 10 mm thick</p>');
+    expect(metaDescription(text)).toBe('A cooling fan for planted tanks. Clips on any rim up to 10 mm thick.');
+  });
+
+  it('carries a line ending in a comma, or followed by a lowercase one, into the next', () => {
+    const text = descriptionText('<p>For every tank and tide,</p><p>Built to keep reefs cool</p><p>and quiet all night long</p>');
+    expect(metaDescription(text)).toBe('For every tank and tide, Built to keep reefs cool and quiet all night long.');
+    expect(metaDescription(descriptionText('<p>3D printed in Pune,</p><p>India</p>'))).toBe('3D printed in Pune, India.');
+  });
+
+  it('gives each list item a full stop instead of running items together', () => {
+    const text = descriptionText('<p>A garage for your die-cast cars.</p><ul><li>Fits 8 cars</li><li>Fold-down ramp</li><li>Stackable</li></ul>');
+    expect(metaDescription(text)).toBe('A garage for your die-cast cars. Fits 8 cars. Fold-down ramp. Stackable.');
+  });
+
+  it('splits at a bullet inside a line too', () => {
+    expect(metaDescription('Fits 8 cars • Fold-down ramp •Stackable')).toBe('Fits 8 cars. Fold-down ramp. Stackable.');
+  });
+
+  it('keeps a name after a comma as written', () => {
+    const text = descriptionText('<p>Made for reef keepers in Pune, India, and beyond.</p>');
+    expect(metaDescription(text)).toBe('Made for reef keepers in Pune, India, and beyond.');
+  });
+
+  it('adds no full stop after a closing quote that follows one', () => {
+    expect(metaDescription('Perfect for cables that always get “borrowed.”')).toBe('Perfect for cables that always get “borrowed.”');
+  });
+
+  it('adds no full stop after an emoji', () => {
+    expect(metaDescription(descriptionText('<p><strong>Claim your cable with a cat.</strong> 🐾<br>Clips onto any cord.</p>')))
+      .toBe('Claim your cable with a cat. 🐾 Clips onto any cord.');
   });
 
   it('closes a final fragment with a full stop', () => {
@@ -493,6 +506,10 @@ describe('descriptionText', () => {
   it('puts each paragraph, line break and list item on its own line', () => {
     const html = '<p>A cave for fish.</p><p>• Clip-on<br>• Quiet</p><ul><li>Feature: legs</li><li><strong>Great</strong> for: desks</li></ul>';
     expect(descriptionText(html)).toBe('A cave for fish.\n• Clip-on\n• Quiet\n• Feature: legs\n• Great for: desks');
+  });
+
+  it('breaks the line at a <br> with attributes', () => {
+    expect(descriptionText('<p>every tank and tide,<br data-start="38" data-end="41">Built to keep</p>')).toBe('every tank and tide,\nBuilt to keep');
   });
   it('never glues two blocks together the way Shopify\'s plain description does', () => {
     expect(descriptionText('<p>Fun to display.</p><p>Feature: legs</p>')).not.toMatch(/\.\S/);
