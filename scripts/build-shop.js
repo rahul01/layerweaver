@@ -829,7 +829,6 @@ function shopTrustStripHtml(base) {
     { href: `${base}shipping-policy/`,           icon: 'fa-truck-fast',       color: '#2196F3', label: 'Free Shipping Above ₹299' },
     { href: `${base}faq/#material`,                icon: 'fa-leaf',             color: '#4CAF50', label: 'Plant-based. Printed to order in Pune.' },
     { href: `${base}return-and-exchange-policy/`,icon: 'fa-rotate-left',      color: '#2196F3', label: 'Easy Returns &amp; Exchanges' },
-    { href: `${base}workshop/`,                  icon: 'fa-chalkboard-user',  color: '#FF7043', label: '3D Printing Workshops for All Ages' },
     { href: `https://wa.me/917558783018`,        icon: 'fa-whatsapp',         color: '#25D366', label: 'Chat with Us on WhatsApp', target: '_blank', brand: true },
     { href: `https://instagram.com/thelayerweaver`, icon: 'fa-instagram',      color: '#E1306C', label: 'Follow Us for Exciting Builds &amp; Offers', target: '_blank', brand: true },
     { href: `${base}#testimonials`,              icon: 'fa-star',             color: '#FFC107', label: 'Customer Reviews' },
@@ -909,7 +908,6 @@ function footerHtml(base) {
                     <a href="${base}">Home</a>
                     <a href="${base}shop/">Shop</a>
                     <a href="${base}gallery/">Gallery</a>
-                    <a href="${base}workshop/">Workshops</a>
                     <a href="${base}services/on-demand/">Custom Printing</a>
                     <a href="${base}services/3d-design/">3D Design</a>
                     <a href="${base}#about">About</a>
