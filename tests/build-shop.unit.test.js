@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, cleanPlainText, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -45,42 +45,101 @@ describe('escAttr', () => {
   });
 });
 
-// ── truncateWords ─────────────────────────────────────────────────────────────
+// ── cleanPlainText ────────────────────────────────────────────────────────────
 
-describe('truncateWords', () => {
-  it('returns strings at or under the budget unchanged', () => {
-    expect(truncateWords('Short description.', 150)).toBe('Short description.');
+describe('cleanPlainText', () => {
+  it('puts back the space Shopify drops between lines', () => {
+    expect(cleanPlainText('for collectors.Feature: a ramp')).toBe('for collectors. Feature: a ramp');
   });
 
-  it('cuts at the last full word under the budget and appends an ellipsis', () => {
-    const str = 'This is a long product description that goes on for quite a while';
-    const result = truncateWords(str, 20);
-    expect(result.length).toBeLessThanOrEqual(21); // 20 + ellipsis char
-    expect(result.endsWith('…')).toBe(true);
-    expect(str.startsWith(result.slice(0, -1))).toBe(true);
+  it('puts back the space after a comma without changing case', () => {
+    expect(cleanPlainText('every tank and tide,Built to keep')).toBe('every tank and tide, Built to keep');
+    expect(cleanPlainText('3D printed in Pune,India')).toBe('3D printed in Pune, India');
   });
 
-  it('strips a trailing stopword left dangling by the word cut', () => {
-    // Cutting at 30 chars lands mid-"or", leaving "...ideal gift or" as the
-    // last whole-word chunk - the trailing "or" should be stripped too.
-    const str = 'A cute keychain, ideal gift or as a fun desk toy';
-    const result = truncateWords(str, 30);
-    expect(result).not.toMatch(/\b(a|an|the|or|and|to|in|of|for)…$/i);
-    expect(result).toBe('A cute keychain, ideal gift…');
+  it('leaves numbers, scales and acronyms alone', () => {
+    expect(cleanPlainText('A 1.5 inch, 1:64 scale U.S. model')).toBe('A 1.5 inch, 1:64 scale U.S. model');
   });
 
-  it('strips multiple chained trailing stopwords', () => {
-    // Budget of 22 lands right after "...idea for a" - the loop must strip
-    // "a" then "for" in successive passes, not just the last stopword once.
-    const str = 'Great gift idea for a wonderful surprise';
-    const result = truncateWords(str, 22);
-    expect(result).toBe('Great gift idea…');
+  it('turns bullets and runs of whitespace into single spaces', () => {
+    expect(cleanPlainText('  Fits 8 cars\n• Fold-down ramp  •Stackable ')).toBe('Fits 8 cars Fold-down ramp Stackable');
+  });
+});
+
+// ── metaDescription ───────────────────────────────────────────────────────────
+
+describe('metaDescription', () => {
+  const SUFFIX = '3D printed in Pune, India.';
+  const long = 'Keep your aquarium cool and healthy with this adjustable aquarium cooling fan. '
+    + 'Designed for planted and freshwater tanks, this clip-on fan blows across the surface to drop the temperature. Quiet.';
+
+  it('keeps whole sentences only, never an ellipsis', () => {
+    const d = metaDescription(long, { suffix: SUFFIX });
+    expect(d).toBe('Keep your aquarium cool and healthy with this adjustable aquarium cooling fan. 3D printed in Pune, India.');
+    expect(d).not.toContain('…');
   });
 
-  it('strips trailing punctuation before appending the ellipsis', () => {
-    const str = 'Handcrafted 3D print, lightweight and durable,';
-    const result = truncateWords(str, 30);
-    expect(result).not.toMatch(/[.,;:-]…$/);
+  it('stays within 155 characters including the suffix', () => {
+    const text = 'One short line. '.repeat(30);
+    expect(metaDescription(text, { suffix: SUFFIX }).length).toBeLessThanOrEqual(155);
+  });
+
+  it('cuts an overlong first sentence at a clause break and closes it', () => {
+    const text = 'Display and organize up to 8 Hot Wheels or 1:64 scale die-cast cars in this shipping container-inspired garage, '
+      + 'featuring a fold-down ramp, stackable modules and a 1.5 inch door that slides open for easy access to every single car you own.';
+    const d = metaDescription(text, { suffix: SUFFIX });
+    expect(d.length).toBeLessThanOrEqual(155);
+    expect(d).toMatch(/^Display and organize up to 8 Hot Wheels or 1:64 scale die-cast cars in this shipping container-inspired garage[^.]*\. 3D printed in Pune, India\.$/);
+  });
+
+  it('does not split a sentence at a decimal point or abbreviation', () => {
+    expect(metaDescription('Holds a 1.5 inch pot, e.g. a small succulent, on any desk or shelf in your home.'))
+      .toBe('Holds a 1.5 inch pot, e.g. a small succulent, on any desk or shelf in your home.');
+  });
+
+  it('tops up a short text with the fallback to reach 70 characters', () => {
+    const d = metaDescription('Save more with our curated product bundles.', { fallback: 'Made to order in Pune, India, and shipped across India.' });
+    expect(d).toBe('Save more with our curated product bundles. Made to order in Pune, India, and shipped across India.');
+  });
+
+  it('skips a fallback sentence that would overflow and tries the next', () => {
+    const text = 'Give your ghost lamp a Christmas look.';
+    const d = metaDescription(text, { suffix: SUFFIX, fallback: `${'Very long sentence '.repeat(6)}here. Delivered across India.` });
+    expect(d).toBe('Give your ghost lamp a Christmas look. 3D printed in Pune, India. Delivered across India.');
+  });
+
+  it('uses the fallback alone for an empty text', () => {
+    expect(metaDescription('', { fallback: 'Bundles from LayerWeaver: a lamp and a cap. Made in Pune, India.' }))
+      .toBe('Bundles from LayerWeaver: a lamp and a cap. Made in Pune, India.');
+  });
+
+  it('closes a final fragment with a full stop', () => {
+    expect(metaDescription('A cute keychain for your bag, ideal as a gift for a friend or a fun desk toy'))
+      .toBe('A cute keychain for your bag, ideal as a gift for a friend or a fun desk toy.');
+  });
+});
+
+// ── pageTitle ─────────────────────────────────────────────────────────────────
+
+describe('pageTitle', () => {
+  it('uses the full pattern when it fits in 60 characters', () => {
+    expect(pageTitle('Aquarium Cave')).toBe('Aquarium Cave | LayerWeaver | Pune, India');
+  });
+
+  it('shortens the place, then drops it, to stay within 60', () => {
+    expect(pageTitle('Santa Cap + Gift Box For Ghost Lamp')).toBe('Santa Cap + Gift Box For Ghost Lamp | LayerWeaver | Pune');
+    expect(pageTitle('Ghost Lamp + Pumpkin Lantern Halloween Set')).toBe('Ghost Lamp + Pumpkin Lantern Halloween Set | LayerWeaver');
+  });
+
+  it('uses the page name alone when even the brand would overflow', () => {
+    const name = 'Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)';
+    expect(pageTitle(name)).toBe(name);
+  });
+
+  it('never exceeds 60 characters unless the name alone does', () => {
+    for (const n of ['FAQ', 'Keychains & Pocket Charms', 'Personalized & Name Gifts', 'x'.repeat(48)]) {
+      expect(pageTitle(n).length).toBeLessThanOrEqual(60);
+    }
   });
 });
 

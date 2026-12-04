@@ -20,18 +20,70 @@ function escAttr(str) {
   return String(str).replace(/—/g, '-').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-// Truncate to `max` chars without cutting a word in half, appending an ellipsis if shortened.
-function truncateWords(str, max) {
-  if (str.length <= max) return str;
-  const cut = str.slice(0, max);
-  const lastSpace = cut.lastIndexOf(' ');
-  let trimmed = (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:-]+$/, '');
-  let prev;
-  do {
-    prev = trimmed;
-    trimmed = trimmed.replace(/\s+(?:a|an|the|or|and|to|in|of|for)$/i, '');
-  } while (trimmed !== prev);
-  return trimmed + '…';
+// Shopify's plain-text `description` drops line breaks and list markup without
+// leaving a space, so lines run together ("every tank and tide,Built to keep",
+// "for collectors.Feature: ..."). Put the space back where a lowercase word is
+// glued to the capitalised next one (keeping the capital, since it may be a
+// name: "Pune,India" becomes "Pune, India"), and drop list bullets.
+function cleanPlainText(str) {
+  return String(str || '')
+    .replace(/\s*•\s*/g, ' ')
+    .replace(/([a-z)])([.!?])(?=[A-Z][a-z])/g, '$1$2 ')
+    .replace(/([a-z)])([,;:])(?=[A-Z][a-z])/g, '$1$2 ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Sentences of a plain text, each ending in . ! or ? (a final fragment
+// without one gets a full stop).
+// A sentence ends at . ! or ? followed by a space and a capital, digit or
+// quote, so "1.5 inch" and "e.g. this" stay whole.
+function sentencesOf(text) {
+  return String(text || '').split(/(?<=[.!?])\s+(?=[A-Z0-9"“'‘(])/)
+    .map(s => s.trim())
+    .filter(s => /[A-Za-z0-9]/.test(s))
+    .map(s => (/[.!?]$/.test(s) ? s : s.replace(/[\s,;:–—-]+$/, '') + '.'));
+}
+
+// Meta description of whole sentences, never cut mid-sentence with "…".
+// Takes as many leading sentences of `text` as fit in `max` together with
+// `suffix` (e.g. "3D printed in Pune, India."). A first sentence too long on
+// its own is cut at its last clause break (", " or " - ") and closed with a
+// full stop. When the result is shorter than `min`, or `text` gives nothing
+// usable, `fallback` sentences are appended.
+function metaDescription(text, { suffix = '', fallback = '', min = 70, max = 155 } = {}) {
+  const join = (...xs) => xs.filter(Boolean).join(' ');
+  const budget = max - (suffix ? suffix.length + 1 : 0);
+  const sentences = sentencesOf(cleanPlainText(text));
+  let body = '';
+  for (const s of sentences) {
+    const next = join(body, s);
+    if (next.length > budget) break;
+    body = next;
+  }
+  if (!body && sentences.length) {
+    const first = sentences[0];
+    const breaks = [...first.slice(0, budget).matchAll(/,\s|\s[-–—]\s/g)].map(m => m.index);
+    const at = breaks.filter(i => i >= 40).pop();
+    if (at) body = first.slice(0, at).trim() + '.';
+  }
+  let out = join(body, suffix);
+  for (const s of sentencesOf(fallback)) {
+    if (out.length >= min) break;
+    if (join(out, s).length <= max) out = join(out, s);
+  }
+  return out;
+}
+
+// One title pattern site-wide: "<page> | LayerWeaver | Pune, India", shortened
+// to "| Pune" and then to "<page> | LayerWeaver" to stay within 60 characters
+// (Google cuts titles near there). A page name too long even for that is used
+// alone, and the brand is left to Google's site name.
+const TITLE_MAX = 60;
+function pageTitle(name, max = TITLE_MAX) {
+  const n = String(name).replace(/\s+/g, ' ').trim();
+  const options = [`${n} | LayerWeaver | Pune, India`, `${n} | LayerWeaver | Pune`, `${n} | LayerWeaver`];
+  return options.find(t => t.length <= max) || n;
 }
 
 // Related-product suggestions, scored from listing text alone (title + description) -
@@ -521,4 +573,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, cleanPlainText, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

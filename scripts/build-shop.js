@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -818,8 +818,29 @@ function shopTrustStripHtml(base) {
 // Capitalises the first letter of each all-lowercase word - safe for "3D", "LED", "UNO" etc.
 function toTitleCase(str) {
   return str.split(' ').map(word =>
-    word === word.toLowerCase() ? word.charAt(0).toUpperCase() + word.slice(1) : word
+    word === word.toLowerCase() ? word.replace(/^([("'“‘]?)(.)/, (_, open, c) => open + c.toUpperCase()) : word
   ).join(' ');
+}
+
+// Meta descriptions: whole sentences, 70-155 characters (see metaDescription).
+// Products end on where they are made, unless the Shopify text already says
+// "3D printed"; a short or empty text is topped up with a plain sentence.
+function productMetaDescription(product, giftCard) {
+  const name = toTitleCase(product.title);
+  if (giftCard) return metaDescription(product.description, { fallback: 'Spend it on any lamp, toy or gift in the LayerWeaver store.' });
+  const suffix = /3d[- ]?print/i.test(product.description) ? 'Made in Pune, India.' : '3D printed in Pune, India.';
+  return metaDescription(product.description, { suffix, fallback: `Order the ${name} from LayerWeaver, with delivery across India.` });
+}
+
+// Collections: the Shopify (or seasonal) text, else a sentence naming a few
+// of the collection's products; topped up with where they are made.
+function collectionMetaDescription(collection, text) {
+  const names = collection.products.slice(0, 3).map(p => toTitleCase(p.title));
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+  const listed = list ? `${collection.title} from LayerWeaver: ${list}${collection.products.length > names.length ? ' and more' : ''}.` : '';
+  return metaDescription(text || listed, {
+    fallback: `${listed && text ? listed + ' ' : ''}3D printed to order in Pune, India, and shipped across India.`,
+  });
 }
 
 // Combines product title with a per-image descriptor (variant name or Shopify
@@ -1188,7 +1209,7 @@ function generateShopIndex(products, collections, reviewsMap = {}) {
 <html lang="en">
 <head>
     ${headHtml(base, shopBase, {
-      title: 'Shop – LayerWeaver 3D Printed Products | Pune, India',
+      title: pageTitle('Shop 3D Printed Products'),
       description: 'Browse and buy unique 3D printed products from LayerWeaver – affordable, handcrafted in Pune, India, and shipped to you.',
       ogUrl: `${SITE_URL}/shop/`,
       ogImage: resizedImageUrl(products[0]?.images.edges[0]?.node.url, IMG_WIDTH_OG),
@@ -1453,8 +1474,8 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
 <html lang="en">
 <head>
     ${headHtml(base, shopBase, {
-      title: `${escAttr(toTitleCase(product.title))} – LayerWeaver | Pune`,
-      description: escAttr(giftCard ? truncateWords(product.description, 160) : `${truncateWords(product.description, 140)} 3D printed in Pune, India.`),
+      title: escAttr(pageTitle(toTitleCase(product.title))),
+      description: escAttr(productMetaDescription(product, giftCard)),
       ogImage: resizedImageUrl(mainImage?.url, IMG_WIDTH_OG),
       ogUrl: `${SITE_URL}/shop/products/${product.handle}/`,
       structuredData,
@@ -2133,11 +2154,8 @@ function generateCollectionPage(collection, collections, reviewsMap = {}) {
 <html lang="en">
 <head>
     ${headHtml(base, shopBase, {
-      title: `${collection.title} – LayerWeaver | Pune, India`,
-      description: escAttr(truncateWords(
-        collectionText || `Shop ${collection.title} – unique 3D printed products from LayerWeaver, made in Pune, India.`,
-        140
-      )),
+      title: escAttr(pageTitle(collection.title)),
+      description: escAttr(collectionMetaDescription(collection, collectionText)),
       ogImage: resizedImageUrl(collection.image?.url, IMG_WIDTH_OG),
       ogUrl: `${SITE_URL}/shop/collections/${collection.handle}/`,
       structuredData: listingPageGraph({
