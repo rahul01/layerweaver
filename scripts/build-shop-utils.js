@@ -196,6 +196,45 @@ function productCardHref(productsBase, handle, variantNumericId = null) {
   return `${productsBase}${handle}/${variantNumericId ? `#variant=${variantNumericId}` : ''}`;
 }
 
+// JSON-LD for a product listing page (/shop/ and each collection): a CollectionPage
+// that is part of the homepage's WebSite node, with its BreadcrumbList and an
+// ItemList of the product URLs in grid order. crumbs: [{ name, url }], Home first.
+function listingPageGraph({ siteUrl, url, name, description, crumbs, productUrls }) {
+  const pageId = `${url}#webpage`;
+  const graph = [
+    {
+      '@type': 'CollectionPage',
+      '@id': pageId,
+      url,
+      name,
+      ...(description ? { description } : {}),
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      ...(productUrls.length ? { mainEntity: { '@id': `${url}#products` } } : {}),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+    },
+  ];
+  if (productUrls.length) {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${url}#products`,
+      numberOfItems: productUrls.length,
+      itemListElement: productUrls.map((u, i) => ({ '@type': 'ListItem', position: i + 1, url: u })),
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+// JSON for a <script type="application/ld+json"> block: "<" escaped so text from
+// Shopify (a title or description with "</script>") cannot end the block early.
+function jsonLdScriptContent(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 // Homepage "What our customers say" carousel: best reviews first. What a
 // review says matters most (words written, up to 50), a customer photo adds
 // 15, each missing star costs 20; ties go to the newer review. A one-word
@@ -482,4 +521,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

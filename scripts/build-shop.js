@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, truncateWords, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -670,7 +670,7 @@ function headHtml(base, shopBase, { title, description, ogImage, ogUrl, structur
     <meta property="og:type" content="website">
     <link rel="canonical" href="${ogUrl}">
     ${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
-    ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>` : ''}
+    ${structuredData ? `<script type="application/ld+json">${jsonLdScriptContent(structuredData)}</script>` : ''}
     <link rel="icon" href="${base}images/spider-fevicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="${base}images/spider-fevicon.svg">
@@ -1192,6 +1192,14 @@ function generateShopIndex(products, collections, reviewsMap = {}) {
       description: 'Browse and buy unique 3D printed products from LayerWeaver – affordable, handcrafted in Pune, India, and shipped to you.',
       ogUrl: `${SITE_URL}/shop/`,
       ogImage: resizedImageUrl(products[0]?.images.edges[0]?.node.url, IMG_WIDTH_OG),
+      structuredData: listingPageGraph({
+        siteUrl: SITE_URL,
+        url: `${SITE_URL}/shop/`,
+        name: 'All Products',
+        description: 'Browse our complete collection of 3D printed creations',
+        crumbs: [{ name: 'Home', url: `${SITE_URL}/` }, { name: 'Shop', url: `${SITE_URL}/shop/` }],
+        productUrls: singleProducts.map(p => `${SITE_URL}/shop/products/${p.handle}/`),
+      }),
     })}
 </head>
 <body>
@@ -2132,6 +2140,18 @@ function generateCollectionPage(collection, collections, reviewsMap = {}) {
       )),
       ogImage: resizedImageUrl(collection.image?.url, IMG_WIDTH_OG),
       ogUrl: `${SITE_URL}/shop/collections/${collection.handle}/`,
+      structuredData: listingPageGraph({
+        siteUrl: SITE_URL,
+        url: `${SITE_URL}/shop/collections/${collection.handle}/`,
+        name: collection.title,
+        description: collectionText || undefined,
+        crumbs: [
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Shop', url: `${SITE_URL}/shop/` },
+          { name: collection.title, url: `${SITE_URL}/shop/collections/${collection.handle}/` },
+        ],
+        productUrls: collection.products.map(p => `${SITE_URL}/shop/products/${p.handle}/`),
+      }),
     })}
 </head>
 <body${seasonal ? ` class="seasonal seasonal--${seasonal.theme}"` : ''}>
