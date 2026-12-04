@@ -24,11 +24,13 @@ const STYLES = ['solid', 'regular', 'brands'];
 // Class names that are styles or modifiers, not icons.
 const NOT_ICONS = new Set([...STYLES, 'spin']);
 
-// Every tracked HTML/JS file a browser loads or that writes one (build templates), minus tests.
+// Every tracked HTML/JS file a browser loads or that writes one (build templates), minus tests
+// and this script itself (its --fa-i/--fa-w custom properties would read as icons "i" and "w").
+const SELF = path.relative(ROOT, __filename).split(path.sep).join('/');
 function sourceFiles(root = ROOT) {
   return execFileSync('git', ['ls-files', '-z', '--', '*.html', '*.js'], { cwd: root, encoding: 'utf8' })
     .split('\0')
-    .filter(f => f && !f.startsWith('tests/') && !f.startsWith('.ai/') && !f.startsWith('node_modules/'));
+    .filter(f => f && f !== SELF && !f.startsWith('tests/') && !f.startsWith('.ai/') && !f.startsWith('node_modules/'));
 }
 
 // Icon names used anywhere, and which of them appear with fa-regular (outline variants).
