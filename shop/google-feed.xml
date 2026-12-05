@@ -35,8 +35,8 @@ Includes: LED tea light (replaceable batteries) | Great for: Halloween décor, n
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -60,8 +60,8 @@ Includes: LED light | Great for: Night lights, bedroom décor, unique gifts</g:d
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -85,8 +85,8 @@ Great for: Fidget toys, stress relief</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -111,8 +111,8 @@ uses blue mechanical key switches</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -140,8 +140,8 @@ uses blue mechanical key switches</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -164,8 +164,8 @@ Use: Keychain, bag charm</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -190,8 +190,8 @@ Feature: Articulated, Fidget toy</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -222,8 +222,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -252,8 +252,8 @@ Type: Wind instrument | Great for: Musicians, collectors, music lovers</g:descri
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -281,8 +281,8 @@ Great for: Gifts, home décor, flower lovers</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -305,8 +305,8 @@ Feature: Continuous folding motion | Great for: Fidget toys, stress relief</g:de
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -329,8 +329,8 @@ Great for: keys, backpacks</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -354,8 +354,8 @@ Feature: Fully articulated legs | Great for: Desk toys, gifts, collectors</g:des
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -378,8 +378,8 @@ Feature: Articulated walking legs</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -403,8 +403,8 @@ Feature: Articulated walking legs | Great for: Halloween décor, gifts</g:descri
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -426,8 +426,8 @@ Feature: Articulated legs</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -459,8 +459,8 @@ Use: Pen holder, toothbrush holder, organiser | Great for: Kids, desk setups, gi
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -485,8 +485,8 @@ Great for: Dinosaur fans, kids, fidgeting</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -509,8 +509,8 @@ Fully customisable | Great for: Car enthusiasts, personalised gifts</g:descripti
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -533,8 +533,8 @@ Great for: Game nights, desk toys, gifts</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -566,8 +566,8 @@ Fits: Standard card deck of relevant game | Great for: Card game fans, gifts</g:
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -592,8 +592,8 @@ uses blue mechanical key switches</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -619,8 +619,8 @@ Use: Cute cable identifier</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -644,8 +644,8 @@ Lightweight yet sturdy, this 3D printed bookmark is both functional and whimsica
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -668,8 +668,8 @@ Slim, lightweight, and durable, it’s a playful bookmark for readers who love c
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -692,8 +692,8 @@ Lightweight, durable, and full of charm, it’s perfect for dog lovers, readers,
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -716,8 +716,8 @@ Use: Keychain, bag charm</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -742,8 +742,8 @@ What’s Included
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -765,8 +765,8 @@ What’s Included
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -796,8 +796,8 @@ Note: flowers not included.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -821,8 +821,8 @@ Note: flowers not included.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -850,8 +850,8 @@ Note: flowers not included.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -874,8 +874,8 @@ Fully customizable</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -898,8 +898,8 @@ Fully customizable</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -921,8 +921,8 @@ Fully customizable</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -949,8 +949,8 @@ Fully customizable</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -973,8 +973,8 @@ Note : Die-cast car not included</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1000,8 +1000,8 @@ uses blue mechanical key switches</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1031,8 +1031,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1056,8 +1056,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1081,8 +1081,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1113,8 +1113,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1148,8 +1148,8 @@ Finish: embossed flowers, in pink or purple</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1171,8 +1171,8 @@ Note: Airline tubing and air pump are not included.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1196,8 +1196,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1221,8 +1221,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1246,8 +1246,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1270,8 +1270,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1294,8 +1294,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1319,8 +1319,8 @@ Note: Cars not included.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1343,8 +1343,8 @@ Note: Cars not included.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1367,8 +1367,8 @@ uses blue mechanical key switches</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1388,8 +1388,8 @@ uses blue mechanical key switches</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1412,8 +1412,8 @@ uses blue mechanical key switches</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1437,8 +1437,8 @@ uses blue mechanical key switches</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1461,8 +1461,8 @@ uses blue mechanical key switches</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1486,8 +1486,8 @@ uses blue mechanical key switches</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1509,8 +1509,8 @@ uses blue mechanical key switches</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1534,8 +1534,8 @@ Base is filled with dry clay for better stability.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1564,8 +1564,8 @@ Base is filled with dry clay for better stability.</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1588,8 +1588,8 @@ Comes with 1 LED tea light</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1612,8 +1612,8 @@ Comes with 1 LED tea light</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1636,8 +1636,8 @@ Comes with 1 LED tea light</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1663,8 +1663,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1689,8 +1689,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1714,8 +1714,8 @@ Floats on water</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1739,8 +1739,8 @@ A flat 3D printed bookmark with the One Wish Willow box art in retro red and whi
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1766,8 +1766,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1792,8 +1792,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1818,8 +1818,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1845,8 +1845,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1866,8 +1866,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1887,8 +1887,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1911,8 +1911,8 @@ Click: blue mechanical key switch</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1941,8 +1941,8 @@ Colours: Red, Green</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1966,8 +1966,8 @@ Finish: white with a red scarf, an orange nose, brown twig arms, black buttons a
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -1993,8 +1993,8 @@ Size: about 22 cm long, 14 cm wide, 15 cm tall</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2018,8 +2018,8 @@ Finish: red, white and black, with a gold buckle</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2044,8 +2044,8 @@ Finish: white body, red beanie and scarf, black boots and buttons, orange nose</
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2069,8 +2069,8 @@ Finish: red cap with white trim, green box with red ribbon</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2098,8 +2098,8 @@ Finish: white</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2124,8 +2124,8 @@ Finish: red, white, black and skin tone</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2152,8 +2152,8 @@ Finish: red and white</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2179,8 +2179,8 @@ Finish: black base with a pink, teal and white logo</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2207,8 +2207,8 @@ Finish: textured frame with a hanging loop</g:description>
         <g:price>49.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
     <item>
@@ -2234,8 +2234,8 @@ Size: 9 cm tall, fits in your palm</g:description>
         <g:price>0.00 INR</g:price>
         <g:min_handling_time>1</g:min_handling_time>
         <g:max_handling_time>2</g:max_handling_time>
-        <g:min_transit_time>3</g:min_transit_time>
-        <g:max_transit_time>7</g:max_transit_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
   </channel>
