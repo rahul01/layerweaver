@@ -3,6 +3,36 @@
 Guidance for Claude Code sessions in this repo (layerweaver.com, a static site on GitHub Pages).
 Other notes live in `.ai/plans/` and `.claude/commands/`.
 
+## Working rules
+
+Both partners (Rahul and Amar) work here with Claude Code. These rules come from past work and apply
+to every session.
+
+- **This repo is public, and GitHub Pages serves every file in it** (`.nojekyll`, so `.ai/` and
+  `.claude/` too). Never commit secrets, customer details, costs, ad results or business decisions.
+  Those go in the private dashboard repo (`../LayerWeaverDashboard`, e.g. `docs/`).
+- **Push only when the person you're working with says so in that turn.** Committing locally is fine.
+  Pull before you push (see below).
+- **No em dashes or en dashes anywhere** (pages, copy, commits). Use a hyphen.
+- **Links use `https://www.layerweaver.com`.** Never try switching the GitHub Pages custom domain to
+  the bare domain: its HTTPS certificate covers www only, and the switch broke HTTPS on a test site
+  for days (Sep 2026). Check certificates with `gh api repos/rahul01/layerweaver/pages -q .https_certificate`.
+- **Customer-facing words:** no internal terms ("far states": name the places instead) and no
+  material jargon ("PLA", "plastic"); answer material questions in chat.
+- **Product copy:** short and concrete, 2-3 sentences about what it does and looks like, then bold
+  spec lines (Includes / Size / Material). No flowery phrases, no emoji mid-sentence. Reference:
+  "Light it up and watch the room glow. This 3D printed peacock sits on a hollow lattice globe that
+  scatters warm tea-light glow through its cut-outs."
+- **Show every Judge.me review.** Don't hide reviews (no new `EXCLUDED_REVIEW_IDS` entries).
+- **Product photos with ChatGPT/Gemini filenames** are real photos cleaned up with AI, not renders.
+- **Generated `shop/` output stays out of PRs** unless the build had `JUDGEME_API_TOKEN`: without
+  it the build strips every rating. Merge, then press Rebuild site.
+- **Preview locally with `npm run serve`** and open `http://localhost:8080/...`, not the HTML file
+  directly (absolute paths and fetches break on `file://`).
+- **Pages or Actions deploy failing?** Check https://www.githubstatus.com before digging in.
+- Shared slash commands are in `.claude/commands/` (`/buildshop`, `/serve`, `/test`) and skills in
+  `.claude/skills/` (`pagespeed`).
+
 ## Shop build and GitHub Actions
 
 The shop pages are generated, not hand-written: `scripts/build-shop.js` fetches products from

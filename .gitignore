@@ -34,8 +34,11 @@ compressed/
 *.log
 test-results/
 
-# Claude Code local config
-.claude/
+# Claude Code: commands, skills and settings.json are shared; anything else in .claude/ stays local
+.claude/*
+!.claude/commands/
+!.claude/skills/
+!.claude/settings.json
 
 # Misc local artifacts
 app-release/
