@@ -492,8 +492,10 @@ header .container {
 }
 
 .hero-eyebrow {
+    font-family: var(--font-secondary);
     font-size: 0.82rem;
     font-weight: 600;
+    line-height: 1.6;
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--primary);
@@ -508,7 +510,9 @@ header .container {
     padding-bottom: 20px;
 }
 
-.hero-right-header h1 {
+.hero-title {
+    font-family: var(--font-primary);
+    font-weight: 700;
     font-size: 2.9rem;
     color: var(--dark);
     margin: 0;
@@ -920,8 +924,11 @@ header .container {
 }
 
 @media (max-width: 576px) {
-    .hero-right-header h1 {
+    .hero-title {
         font-size: 1.7rem;
+    }
+    .hero-eyebrow {
+        letter-spacing: 2px;
     }
     .hero-carousel-wrap {
         height: 240px;
@@ -994,6 +1001,37 @@ section {
 .section-header p {
     font-size: 1.2rem;
     color: var(--gray-medium);
+}
+
+/* Homepage answer block: what LayerWeaver is, where, how to order, returns (SEO plan PR 13) */
+.answer-block {
+    background-color: var(--gray);
+    padding: 56px 0;
+}
+.answer-block .section-header {
+    margin-bottom: 24px;
+}
+.answer-block-text {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    text-align: center;
+}
+.answer-block-text p + p {
+    margin-top: 12px;
+}
+@media (max-width: 576px) {
+    .answer-block-text {
+        text-align: left;
+    }
+}
+.answer-block-text a {
+    color: var(--gray-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 
 /* About Section */

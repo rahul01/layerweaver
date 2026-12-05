@@ -2060,7 +2060,6 @@ function collagebannerHtml(title, description, images, eyebrow = '') {
 // `theme` adds hero-eyebrow--<theme>; callout/cta themes style their cards and button (styles.css).
 // Prices here are typed by hand - tests/hero.unit.test.js checks "from ₹N" against the product page.
 const HERO_FESTIVE = {
-  eyebrow: '3D printed in Pune',
   theme: 'christmas',
   heading: 'Little gifts for a <span class="brand-text">merry Christmas</span>',
   collections: ['christmas', 'lamps-and-lighting', 'made-for-you'],
@@ -2078,7 +2077,6 @@ const CHRISTMAS_RIBBON = true;
 // The hero outside festivals: shop first (Rahul, Oct 24), services last. Same shape as HERO_FESTIVE;
 // the carousel shows every in-season collection.
 const HERO_EVERGREEN = {
-  eyebrow: '3D printed in Pune',
   heading: 'Gifts and decor, <span class="brand-text">made to order</span>',
   callouts: [
     { faIcon: 'fa-lightbulb', name: 'Lamps &amp; Lighting', desc: 'Table lamps, lanterns &amp; LED tea lights', href: 'shop/collections/lamps-and-lighting/' },
@@ -2098,11 +2096,16 @@ const HERO_TRUST_ITEMS = [
   { faIcon: 'fa-truck-fast', text: 'Free shipping over ₹299' },
 ];
 
+// The H1 is the brand and category line (HERO_H1, styled as the small eyebrow); the big seasonal
+// heading under it is a <p>, so search engines and assistants read what the site is, not the season
+// (SEO plan PR 13).
+const HERO_H1 = 'LayerWeaver · 3D printed gifts, Pune';
+
 function heroHeaderHtml(festive) {
   const hero = festive || HERO_EVERGREEN;
   const eyebrowClass = festive ? ` hero-eyebrow--festive${festive.theme ? ` hero-eyebrow--${festive.theme}` : ''}` : '';
-  return `                    <p class="hero-eyebrow${eyebrowClass}">${hero.eyebrow}</p>
-                    <h1>${hero.heading}</h1>`;
+  return `                    <h1 class="hero-eyebrow${eyebrowClass}">${HERO_H1}</h1>
+                    <p class="hero-title">${hero.heading}</p>`;
 }
 
 // ratingBadge: the current badge markup, kept between its own markers so the rating step
