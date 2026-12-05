@@ -17,7 +17,7 @@
   const POLICY_PATH = 'return-and-exchange-policy/'; // relative to the site root; callers add their own prefix
   const COPY = {
     deliveryFree: 'Free delivery.',
-    delivery: `Delivery ₹${DELIVERY_FEE}, free on orders above ₹${FREE_FROM}.`,
+    delivery: `Delivery ₹${DELIVERY_FEE}, free on orders of ₹${FREE_FROM} or more.`,
     returns: `${RETURN_DAYS}-day easy returns on damaged or wrong items. We'll make it right.`,
     returnsShort: `${RETURN_DAYS}-day easy returns on damaged or wrong items.`,
     personalised: 'Made just for you.',

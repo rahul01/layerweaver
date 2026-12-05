@@ -17,10 +17,10 @@ describe('promiseLines', () => {
   const texts = o => promiseLines(o).map(l => l.text);
   it('product under Rs 299: delivery fee line, then easy returns', () => {
     expect(texts({ context: 'product', price: 249 })).toEqual([
-      'Delivery ₹49, free on orders above ₹299.',
+      'Delivery ₹49, free on orders of ₹299 or more.',
       "7-day easy returns on damaged or wrong items. We'll make it right.",
     ]);
-    expect(texts({ context: 'product', price: 298.99 })[0]).toBe('Delivery ₹49, free on orders above ₹299.');
+    expect(texts({ context: 'product', price: 298.99 })[0]).toBe('Delivery ₹49, free on orders of ₹299 or more.');
   });
   it('product at or over Rs 299: free delivery', () => {
     expect(texts({ context: 'product', price: 299 })[0]).toBe('Free delivery.');
@@ -28,7 +28,7 @@ describe('promiseLines', () => {
   });
   it('variants spanning 299: the caller passes the lowest price, so the fee line shows', () => {
     const lowest = Math.min(249, 349);
-    expect(texts({ context: 'product', price: lowest })[0]).toBe('Delivery ₹49, free on orders above ₹299.');
+    expect(texts({ context: 'product', price: lowest })[0]).toBe('Delivery ₹49, free on orders of ₹299 or more.');
     expect(texts({ context: 'product', price: Math.min(299, 349) })[0]).toBe('Free delivery.');
   });
   it('every returns line links to the policy page', () => {
@@ -38,7 +38,7 @@ describe('promiseLines', () => {
   });
   it('personalised: made just for you, no easy-returns line', () => {
     const full = o => promiseLines(o).map(l => `${l.text}${l.link ? ' ' + l.link.text : ''}`);
-    expect(full({ context: 'product', personalised: true, price: 149 })).toEqual(['Delivery ₹49, free on orders above ₹299.', 'Made just for you. See our return policy.']);
+    expect(full({ context: 'product', personalised: true, price: 149 })).toEqual(['Delivery ₹49, free on orders of ₹299 or more.', 'Made just for you. See our return policy.']);
     expect(full({ context: 'cart', personalised: true })).toEqual(['Made just for you. See our return policy.']);
     expect(JSON.stringify(promiseLines({ context: 'product', personalised: true }))).not.toMatch(/easy returns/i);
   });
@@ -87,7 +87,7 @@ describe('iconRow', () => {
   it('free delivery from Rs 299 (the lowest variant price), fee line under it', () => {
     expect(iconRow({ price: 299 })[0].label).toBe('Free delivery');
     expect(iconRow({ price: 298.99 })[0].label).toBe('Delivery ₹49');
-    expect(iconRow({ price: 298.99 })[0].title).toBe('Delivery ₹49, free on orders above ₹299.');
+    expect(iconRow({ price: 298.99 })[0].title).toBe('Delivery ₹49, free on orders of ₹299 or more.');
   });
   it('personalised: Made just for you instead of easy returns', () => {
     expect(iconRow({ price: 149, personalised: true })[1].label).toBe('Made just for you');
