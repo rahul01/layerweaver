@@ -2166,6 +2166,25 @@
     .variants-section { margin-bottom: 18px; }
 }
 
+/* Phones, Dec 5: Add to Cart was 4-62 px below the first 375x812 screen on 12
+   pages (ghost balloon lamp, t-rex skeleton, vases, wobble penguin, ...).
+   Tighter spacing in the buy box, a slightly shorter gallery, and swatches
+   that fit 7 on one row (13 px gap keeps the 44 px tap areas apart). */
+@media (max-width: 768px) {
+    .breadcrumb { margin-bottom: 8px; }
+    .main-image-wrap { height: min(calc(100vw - 40px), 32svh, 420px); }
+    .thumbnails { margin-bottom: 12px; }
+    .thumbnail,
+    .video-thumb { width: 52px; height: 52px; }
+    .product-stars--lg { margin-bottom: 8px; }
+    .product-details .product-price { line-height: 1.2; margin-bottom: 10px; }
+    .variants-label { margin-bottom: 6px; }
+    .variant-buttons { gap: 12px 13px; }
+    .option-buttons + .variants-label { margin-top: 12px; }
+    .option-toggle-row { margin: 14px 0 14px; }
+    .variants-section { margin-bottom: 14px; }
+}
+
 @media (max-width: 480px) {
     .shop-grid {
         grid-template-columns: 1fr;
@@ -3476,6 +3495,8 @@ body.seasonal--christmas {
     .sticky-add-price { font-weight: 700; color: var(--primary); font-size: 1.1rem; white-space: nowrap; }
     .sticky-add-btn { flex: 1; justify-content: center; min-height: 48px; margin: 0; padding: 0 16px; }
     html.has-sticky-add body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    /* The bar is always there (Dec 5), so the page's own button would be a second copy. */
+    html.sticky-add-always #add-to-cart-btn { display: none; }
 }
 
 /* Cart FAB on phones (updateCartFab in cart.js): a round bag button, bottom right, once the

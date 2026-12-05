@@ -130,6 +130,7 @@
     e.preventDefault();
     if (goingToCheckout) return;
     goingToCheckout = true;
+    if (typeof gtag === 'function') gtag('event', 'cart_checkout_click', { cart_source: lastCartSource || 'unknown', transport_type: 'beacon' });
     const cartId = loadCartId();
     let checkoutUrl = null;
     linkCartToCustomer(cartId)
@@ -446,7 +447,7 @@
     btn.id = 'cart-icon-btn';
     btn.setAttribute('aria-label', 'Open cart');
     btn.innerHTML = `<i class="fa-solid fa-bag-shopping"></i><span class="cart-badge" id="cart-badge" style="display:${qty > 0 ? 'flex' : 'none'}">${qty}</span>`;
-    btn.addEventListener('click', openDrawer);
+    btn.addEventListener('click', () => openDrawer('header'));
     nav.appendChild(btn);
   }
 
@@ -1042,7 +1043,11 @@
     if (!hint.hidden) hint.textContent = `↑ See your ${qty} item${qty === 1 ? '' : 's'}`;
   }
 
-  function openDrawer() {
+  // Which button opened the cart (Dec 5: header bag vs phone FAB vs In Cart
+  // buttons), sent with view_cart and with the Checkout click as cart_source.
+  let lastCartSource = null;
+  function openDrawer(source) {
+    lastCartSource = typeof source === 'string' ? source : 'other';
     document.getElementById('cart-drawer')?.classList.add('open');
     document.getElementById('cart-overlay')?.classList.add('open');
     document.getElementById('rewards-bubble')?.classList.remove('bubble-visible');
@@ -1051,6 +1056,7 @@
     scrollCartToBottom();
     requestAnimationFrame(() => { scrollCartToBottom(); updateScrollHint(); });
     if (typeof gtag === 'function') gtag('event', 'view_cart', {
+      cart_source: lastCartSource,
       currency: cart?.cost?.totalAmount?.currencyCode || '',
       value:    parseFloat(cart?.cost?.totalAmount?.amount || 0),
       items: (cart?.lines?.edges || []).map(e => ({
@@ -1135,7 +1141,7 @@
       fab.id = 'cart-fab';
       fab.className = 'cart-fab';
       fab.hidden = true;
-      fab.addEventListener('click', openDrawer);
+      fab.addEventListener('click', () => openDrawer('fab'));
       document.body.appendChild(fab);
       const drawers = document.querySelectorAll('#cart-drawer, #wishlist-drawer');
       const hideBehindDrawer = () => {
@@ -1414,8 +1420,10 @@
   }
 
   // ── Sticky "Add to cart" bar (phones, product pages) ───────────────────────
-  // Appears at the bottom once the main Add to Cart button has scrolled up out of
-  // view; hidden while the cart or wishlist drawer is open. Its button reuses the
+  // Always at the bottom on phones (Rahul, Dec 5: was shown only once the main
+  // button scrolled away); the page's own Add to Cart button is hidden on phones
+  // while the bar is wired (html.sticky-add-always, shop.css), so a page where this
+  // doesn't run keeps its button. Hidden while the cart or wishlist drawer is open. Its button reuses the
   // page's own button (addBtn.click()), so the cart code and the personalisation
   // check run once, in one place. Not on gift cards or sold-out products (no bar,
   // rather than a disabled one). Off with STICKY_ADD_BAR = false; CSS shows it only
@@ -1423,7 +1431,7 @@
   const STICKY_ADD_BAR = true;
   function wireStickyBar() {
     const addBtn = document.getElementById('add-to-cart-btn');
-    if (!STICKY_ADD_BAR || !addBtn || addBtn.dataset.giftCard || addBtn.dataset.soldOut || !('IntersectionObserver' in window)) return;
+    if (!STICKY_ADD_BAR || !addBtn || addBtn.dataset.giftCard || addBtn.dataset.soldOut) return;
     const mainImg = document.getElementById('main-image');
     const priceEl = document.getElementById('product-price');
     const bar = document.createElement('div');
@@ -1455,23 +1463,18 @@
     if (priceEl) mo.observe(priceEl, { childList: true, characterData: true, subtree: true });
     if (mainImg) mo.observe(mainImg, { attributes: true, attributeFilter: ['src'] });
 
-    let pastButton = false;
     const update = () => {
-      const drawerOpen = !!document.querySelector('#cart-drawer.open, #wishlist-drawer.open');
-      const show = pastButton && !drawerOpen;
+      const show = !document.querySelector('#cart-drawer.open, #wishlist-drawer.open');
       bar.hidden = !show;
       document.documentElement.classList.toggle('has-sticky-add', show);
     };
-    new IntersectionObserver(([e]) => {
-      // only once it has gone off the top, not while it is still below the fold
-      pastButton = !e.isIntersecting && e.boundingClientRect.top < 0;
-      update();
-    }).observe(addBtn);
+    document.documentElement.classList.add('sticky-add-always');
+    update();
     const drawers = document.querySelectorAll('#cart-drawer, #wishlist-drawer');
     drawers.forEach(d => new MutationObserver(update).observe(d, { attributes: true, attributeFilter: ['class'] }));
 
     btn.addEventListener('click', () => {
-      if (opensCartWhenIn(addBtn)) { openDrawer(); return; }
+      if (opensCartWhenIn(addBtn)) { openDrawer('in_cart_sticky'); return; }
       const field = addBtn.dataset.personalized ? document.getElementById('custom-text') : null;
       if (field && !field.value.trim()) {
         // the choice comes first: take them back to the field
@@ -1492,7 +1495,7 @@
     if (!addBtn) return;
 
     addBtn.addEventListener('click', () => {
-      if (opensCartWhenIn(addBtn)) { openDrawer(); return; }
+      if (opensCartWhenIn(addBtn)) { openDrawer('in_cart_product'); return; }
       const activeBtn = document.querySelector('.variant-btn.active');
       const variantGid = activeBtn
         ? activeBtn.dataset.variantGid
@@ -1522,7 +1525,7 @@
 
     document.querySelectorAll('.listing-add-to-cart').forEach(btn => {
       btn.addEventListener('click', async () => {
-        if (btn.classList.contains('btn-in-cart')) { openDrawer(); return; }
+        if (btn.classList.contains('btn-in-cart')) { openDrawer('in_cart_listing'); return; }
         const variantGid = btn.dataset.variantGid;
         if (!variantGid) return;
         btn.disabled = true;

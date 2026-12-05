@@ -22,11 +22,10 @@ for (const vp of [{ name: 'phone375', width: 375, height: 800 }, { name: 'phone4
   test.describe(`sticky add bar ${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
-    test('hidden at the top, shows after the button scrolls away, hides when it is back', async ({ page }) => {
+    test('always there on phones, from the top; the page\'s own button is hidden', async ({ page }) => {
       await fresh(page, OCTOPUS);
-      await expect(bar(page)).toBeHidden();
-      await scrollPast(page);
       await expect(bar(page)).toBeVisible();
+      await expect(page.locator('#add-to-cart-btn')).toBeHidden();
       await expect(bar(page).locator('.sticky-add-price')).toHaveText('₹249');
       await expect(bar(page).locator('.sticky-add-btn')).toContainText('Add to Cart');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -35,8 +34,8 @@ for (const vp of [{ name: 'phone375', width: 375, height: 800 }, { name: 'phone4
       const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.body).paddingBottom));
       const h = (await bar(page).boundingBox()).height;
       expect(pad).toBeGreaterThanOrEqual(h - 1);
-      await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(400);
-      await expect(bar(page)).toBeHidden();
+      await scrollPast(page);
+      await expect(bar(page)).toBeVisible();
     });
 
     test('adds the selected colour from the bar; the bar button follows the main button', async ({ page }) => {
