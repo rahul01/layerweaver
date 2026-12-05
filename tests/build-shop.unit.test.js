@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { readFileSync } from 'node:fs';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -435,13 +436,22 @@ describe('offerShippingAndReturns', () => {
     expect(o.shippingDetails.shippingDestination.addressCountry).toBe('IN');
     expect(o.shippingDetails.deliveryTime.handlingTime).toMatchObject({ minValue: 1, maxValue: 2, unitCode: 'DAY' });
     expect(o.shippingDetails.deliveryTime.transitTime).toMatchObject({ minValue: 3, maxValue: 7, unitCode: 'DAY' });
-    expect(o.hasMerchantReturnPolicy).toMatchObject({ returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, applicableCountry: 'IN' });
+    expect(o.hasMerchantReturnPolicy).toEqual({
+      '@type': 'MerchantReturnPolicy', applicableCountry: 'IN',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7,
+      returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn',
+      refundType: 'https://schema.org/FullRefund',
+      merchantReturnLink: 'https://www.layerweaver.com/return-and-exchange-policy/',
+    });
     expect(offerShippingAndReturns('199').shippingDetails.shippingRate.value).toBe('49.00');
   });
-  it('marks personalised items as not returnable', () => {
-    const o = offerShippingAndReturns('499', { personalised: true });
-    expect(o.hasMerchantReturnPolicy.returnPolicyCategory).toBe('https://schema.org/MerchantReturnNotPermitted');
-    expect(o.hasMerchantReturnPolicy.merchantReturnDays).toBeUndefined();
+  // Damaged or wrong personalised items are covered too, and no item can be returned
+  // for a change of mind, so every product has the same policy (Dec 5, 2026).
+  it('gives personalised and other items the same policy, matching the homepage', () => {
+    expect(offerShippingAndReturns('499').hasMerchantReturnPolicy).toEqual(MERCHANT_RETURN_POLICY);
+    const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const graph = JSON.parse(home.match(/<script type="application\/ld\+json">(\{"@context"[^<]*"OnlineStore"[^<]*)<\/script>/)[1])['@graph'];
+    expect(graph[0].hasMerchantReturnPolicy).toEqual(MERCHANT_RETURN_POLICY);
   });
 });
 

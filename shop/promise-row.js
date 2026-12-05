@@ -18,8 +18,8 @@
   const COPY = {
     deliveryFree: 'Free delivery.',
     delivery: `Delivery ₹${DELIVERY_FEE}, free on orders above ₹${FREE_FROM}.`,
-    returns: `${RETURN_DAYS}-day easy returns. Damaged in transit? We'll make it right.`,
-    returnsShort: `${RETURN_DAYS}-day easy returns.`,
+    returns: `${RETURN_DAYS}-day easy returns on damaged or wrong items. We'll make it right.`,
+    returnsShort: `${RETURN_DAYS}-day easy returns on damaged or wrong items.`,
     personalised: 'Made just for you.',
     policyLink: 'Return policy',
     policyLinkPersonalised: 'See our return policy.',
@@ -53,7 +53,7 @@
     const free = price >= FREE_FROM;
     return [
       { icon: 'fa-truck-fast', label: free ? 'Free delivery' : `Delivery ₹${DELIVERY_FEE}`, title: free ? 'Free delivery' : COPY.delivery, path: 'shipping-policy/' },
-      { icon: 'fa-rotate-left', label: personalised ? 'Made just for you' : `${RETURN_DAYS}-day easy returns`, title: personalised ? "Made just for you. Damaged in transit? We'll make it right." : "Damaged in transit? We'll make it right.", path: POLICY_PATH },
+      { icon: 'fa-rotate-left', label: personalised ? 'Made just for you' : `${RETURN_DAYS}-day easy returns`, title: personalised ? "Made just for you. Damaged or wrong item? We'll make it right." : "Damaged or wrong item? We'll make it right.", path: POLICY_PATH },
       { icon: 'fa-circle-question', label: 'Questions? FAQ', title: 'Questions? See our FAQ', path: 'faq/' },
     ];
   }

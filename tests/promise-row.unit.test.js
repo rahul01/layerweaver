@@ -18,7 +18,7 @@ describe('promiseLines', () => {
   it('product under Rs 299: delivery fee line, then easy returns', () => {
     expect(texts({ context: 'product', price: 249 })).toEqual([
       'Delivery ₹49, free on orders above ₹299.',
-      "7-day easy returns. Damaged in transit? We'll make it right.",
+      "7-day easy returns on damaged or wrong items. We'll make it right.",
     ]);
     expect(texts({ context: 'product', price: 298.99 })[0]).toBe('Delivery ₹49, free on orders above ₹299.');
   });
@@ -43,7 +43,7 @@ describe('promiseLines', () => {
     expect(JSON.stringify(promiseLines({ context: 'product', personalised: true }))).not.toMatch(/easy returns/i);
   });
   it('cart: only the returns note (the delivery cost is its own line)', () => {
-    expect(texts({ context: 'cart' })).toEqual(['7-day easy returns.']);
+    expect(texts({ context: 'cart' })).toEqual(['7-day easy returns on damaged or wrong items.']);
   });
   it('the strict rules are not in the row (they live on the policy page)', () => {
     const all = JSON.stringify(COPY);
