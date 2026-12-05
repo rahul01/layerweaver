@@ -34,6 +34,14 @@
             .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  // Mirrors thumbUrl() in shop/cart-utils.js (unit-tested there).
+  function thumbUrl(url, width = 160) {
+    if (!url || !/^https:\/\/cdn\.shopify\.com\//.test(url)) return url;
+    const u = new URL(url);
+    u.searchParams.set('width', String(width));
+    return u.toString();
+  }
+
   // Mirrors attributionCartAttributes() / metaCookies() / fbcFromClick() in
   // shop/cart-utils.js (unit-tested there). "_" keys are hidden from the
   // customer by Shopify but land on the order: which ad (Content/Term) and
@@ -941,7 +949,7 @@
     body.innerHTML = renderOrder.map(line => {
       const v     = line.merchandise;
       const price = fmt(v.price.amount, v.price.currencyCode);
-      const img   = v.image ? `<img src="${v.image.url}" alt="${esc(v.image.altText || v.product.title)}">` : '';
+      const img   = v.image ? `<img src="${esc(thumbUrl(v.image.url))}" width="72" height="72" alt="${esc(v.image.altText || v.product.title)}">` : '';
       const swatchHex = (window.LW_SWATCHES?.[v.product.handle]?.[v.title]);
       const swatchDot = swatchHex
         ? `<span class="line-variant-swatch" style="background:${swatchHex}${swatchHex === '#ffffff' ? ';border-color:#ddd' : ''}"></span>`
@@ -1436,7 +1444,7 @@
 
     // Mirror the page's own price, photo and button state (variant changes, In Cart (n)).
     const sync = () => {
-      if (img && mainImg) img.src = mainImg.currentSrc || mainImg.src;
+      if (img && mainImg) img.src = thumbUrl(mainImg.currentSrc || mainImg.src, 120);
       if (priceEl) price.textContent = priceEl.textContent.trim();
       btn.innerHTML = addBtn.innerHTML;
       btn.classList.toggle('btn-in-cart', addBtn.classList.contains('btn-in-cart'));

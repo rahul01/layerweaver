@@ -11,9 +11,45 @@ function resizedImageUrl(url, width) {
   return `${url}${sep}width=${width}`;
 }
 
-function srcsetFor(url, widths) {
+// cropAspect (width / height): ask Shopify's CDN for a centre crop of that
+// shape instead of the whole photo. See bannerImgAttrs() in build-shop.js.
+function srcsetFor(url, widths, cropAspect) {
   if (!url) return url;
-  return widths.map(w => `${resizedImageUrl(url, w)} ${w}w`).join(', ');
+  const at = w => cropAspect ? croppedImageUrl(url, w, Math.round(w / cropAspect)) : resizedImageUrl(url, w);
+  return widths.map(w => `${at(w)} ${w}w`).join(', ');
+}
+
+// A centre crop of exactly width x height, cut by Shopify's CDN. object-fit:
+// cover also crops around the centre, so a crop no narrower than the box
+// shows the same pixels as the full photo while sending fewer of them.
+function croppedImageUrl(url, width, height) {
+  if (!url) return url;
+  return `${resizedImageUrl(url, width)}&height=${height}&crop=center`;
+}
+
+// width/height attributes for a Shopify image ({ width, height } from the
+// Storefront API) requested at `requestedWidth`. They give the browser the
+// photo's aspect ratio before it downloads, so the layout doesn't jump when it
+// arrives. Shopify never upscales, so a request wider than the original comes
+// back at the original size. Returns '' when the dimensions are unknown.
+function imgDimAttrs(image, requestedWidth) {
+  const w = image?.width, h = image?.height;
+  if (!(w > 0 && h > 0)) return '';
+  const width = Math.min(w, requestedWidth);
+  return `width="${width}" height="${Math.round(width * h / w)}"`;
+}
+
+// `sizes` for an image cropped with object-fit: cover into a box. Cover scales
+// the photo to fill the box, so the width the browser must download is the
+// box width or, for a photo wider than the box's shape, box height x aspect.
+// boxes: [{ maxWidth?, w, h }], narrowest media query first, the last one
+// without maxWidth. aspect = image width / height (1 when unknown).
+function coverSizes(aspect, boxes) {
+  const a = aspect > 0 ? aspect : 1;
+  return boxes.map(b => {
+    const px = `${Math.ceil(Math.max(b.w, b.h * a))}px`;
+    return b.maxWidth ? `(max-width: ${b.maxWidth}px) ${px}` : px;
+  }).join(', ');
 }
 
 function escAttr(str) {
@@ -596,4 +632,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fmt, esc, cartQtyMap, shippingProgress, attributionCartAttributes, metaCookies, nextAttribution, addedLines, pincodeZone, arrivesInForPincode, withUtmTags, giftCardRecipientAttributes } from '../shop/cart-utils.js';
+import { fmt, esc, cartQtyMap, shippingProgress, attributionCartAttributes, metaCookies, nextAttribution, addedLines, pincodeZone, arrivesInForPincode, withUtmTags, giftCardRecipientAttributes, thumbUrl } from '../shop/cart-utils.js';
 
 function makeLine(variantId, price, qty, handle = 'product', title = 'Product', attrs = []) {
   return {
@@ -354,3 +354,21 @@ function costLine(price, qty, total = price * qty, requiresShipping = true) {
   return l;
 }
 
+
+describe('thumbUrl', () => {
+  it('asks the Shopify CDN for a small copy', () => {
+    expect(thumbUrl('https://cdn.shopify.com/s/files/1/x.png?v=1'))
+      .toBe('https://cdn.shopify.com/s/files/1/x.png?v=1&width=160');
+  });
+
+  it('replaces a width already in the URL', () => {
+    expect(thumbUrl('https://cdn.shopify.com/s/files/1/x.png?v=1&width=800', 120))
+      .toBe('https://cdn.shopify.com/s/files/1/x.png?v=1&width=120');
+  });
+
+  it('leaves other hosts and empty values alone', () => {
+    expect(thumbUrl('https://example.com/x.png')).toBe('https://example.com/x.png');
+    expect(thumbUrl('')).toBe('');
+    expect(thumbUrl(undefined)).toBeUndefined();
+  });
+});

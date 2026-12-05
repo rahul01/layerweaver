@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -44,12 +44,21 @@ const GOOGLE_FEED_EXCLUDE = ['chill-guy-lamp', 'cubone-keychain', 'the-mask-wood
 const GOOGLE_FEED_TEST = ['ghost-balloon-lamp', 'sardine-fishbone-jewelry-organizer', 'octopus-table-lamp', 'kumiko-tea-light-lantern', 'ghost-lamp-t-rex-gift-set'];
 const BUILD_VER = Date.now();
 
-const IMG_WIDTH_GRID = 500;
+// Product cards: a 3-column grid (about 380px) on desktop, 2-3 columns on
+// tablets, half the screen on phones (image left, text right).
+const IMG_WIDTH_GRID = 400;
+const IMG_WIDTH_GRID_SRCSET = [200, 300, 400, 600, 800];
+const IMG_WIDTH_GRID_SIZES = '(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px';
+// Gallery thumbnails are 72x72 (cover): 160px is sharp on 2x screens.
+const IMG_WIDTH_THUMB = 160;
 const IMG_WIDTH_THUMB_RAIL = 300;
 const IMG_WIDTH_MAIN = 1600;
 const IMG_WIDTH_MAIN_SRCSET = [400, 600, 800, 1100, 1600];
 const IMG_WIDTH_MAIN_SIZES = '(max-width: 768px) calc(100vw - 40px), 550px';
-const IMG_WIDTH_BANNER = 800;
+// Collage cells (shop/collection banner, homepage carousel) are cropped with
+// cover; sizes come from coverSizes() per photo. See bannerImgAttrs().
+const IMG_WIDTH_BANNER = 400;
+const IMG_WIDTH_BANNER_SRCSET = [150, 200, 300, 400, 600, 800];
 const IMG_WIDTH_OG = 1200;
 
 async function fetchCollectionsUnfiltered() {
@@ -68,7 +77,7 @@ async function fetchCollectionsUnfiltered() {
                   minVariantPrice { amount currencyCode }
                   maxVariantPrice { amount currencyCode }
                 }
-                images(first: 5) { edges { node { url altText } } }
+                images(first: 5) { edges { node { url altText width height } } }
                 options { name optionValues { name swatch { color } } }
                 variants(first: 20) {
                   edges {
@@ -77,7 +86,7 @@ async function fetchCollectionsUnfiltered() {
                       selectedOptions { name value }
                       price { amount currencyCode }
                       availableForSale
-                      image { url altText }
+                      image { url altText width height }
                       requiresComponents
                     }
                   }
@@ -167,7 +176,7 @@ async function fetchProducts() {
               maxVariantPrice { amount currencyCode }
             }
             images(first: 20) {
-              edges { node { url altText } }
+              edges { node { url altText width height } }
             }
             media(first: 50) {
               edges {
@@ -184,7 +193,7 @@ async function fetchProducts() {
                     previewImage { url }
                   }
                   ... on MediaImage {
-                    image { url altText }
+                    image { url altText width height }
                   }
                 }
               }
@@ -200,7 +209,7 @@ async function fetchProducts() {
                   selectedOptions { name value }
                   price { amount currencyCode }
                   availableForSale
-                  image { url altText }
+                  image { url altText width height }
                   requiresComponents
                   components(first: 20) {
                     edges {
@@ -208,7 +217,7 @@ async function fetchProducts() {
                         quantity
                         productVariant {
                           id title
-                          image { url altText }
+                          image { url altText width height }
                           product { title handle }
                         }
                       }
@@ -742,7 +751,7 @@ ${LWHoliday.HOLIDAY.off ? '' : `${holidayBarHtml(`${base}shipping-policy/`)}
         <div class="container">
             <div class="logo-container">
                 <a href="${base}" class="logo-link">
-                    <img src="${base}images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="${base}images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <span class="logo-text"><span class="logo-word">Layer</span><span class="logo-word">Weaver</span></span>
                 </a>${CHRISTMAS_RIBBON ? `
                 <a href="${shopBase}collections/christmas/" class="logo-christmas-ribbon">Christmas gifts 🎄</a>` : ''}
@@ -890,7 +899,7 @@ function footerHtml(base) {
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <img src="${base}images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="${base}images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <div class="footer-text">
                         <h2>LayerWeaver</h2>
                         <p>3D printed gifts and decor · Pune, India</p>
@@ -1005,7 +1014,7 @@ function productCardHtml(product, productsBase, reviewData = null, eager = false
           <a href="${cardLink}" class="product-card-link">
               <div class="product-image-wrap">
                   ${image
-                    ? `<img src="${resizedImageUrl(image.url, IMG_WIDTH_GRID)}" alt="${escAttr(productImageAlt(product, image.altText))}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>`
+                    ? `<img src="${resizedImageUrl(image.url, IMG_WIDTH_GRID)}" srcset="${srcsetFor(image.url, IMG_WIDTH_GRID_SRCSET)}" sizes="${IMG_WIDTH_GRID_SIZES}" ${imgDimAttrs(image, IMG_WIDTH_GRID)} alt="${escAttr(productImageAlt(product, image.altText))}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>`
                     : '<div class="no-image"><i class="fa-solid fa-cube"></i></div>'
                   }
                   ${!available ? '<span class="sold-out-badge">Sold Out</span>' : ''}
@@ -1344,7 +1353,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
     allVariantIds: vs.map(v => v.id),
   }));
   const mainImage     = hasVariantImages
-    ? { url: firstAvailable.image?.url || images[0]?.url, altText: firstAvailable.title }
+    ? { ...(firstAvailable.image?.url ? firstAvailable.image : images[0]), altText: firstAvailable.title }
     : images[0];
   const price         = giftCard ? giftCardAmountLabel(firstAvailable) : formatPrice(firstAvailable.price.amount, firstAvailable.price.currencyCode);
 
@@ -1457,7 +1466,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
 
   const imageThumbnails = hasVariantImages
     ? variantsWithImages.map(v => `
-        <img src="${resizedImageUrl(v.image.url, IMG_WIDTH_THUMB_RAIL)}" alt="${escAttr(productImageAlt(product, v.title))}"
+        <img src="${resizedImageUrl(v.image.url, IMG_WIDTH_THUMB)}" ${imgDimAttrs(v.image, IMG_WIDTH_THUMB)} alt="${escAttr(productImageAlt(product, v.title))}"
              class="thumbnail${v.allVariantIds.includes(firstAvailable.id) ? ' active' : ''}"
              data-full-src="${resizedImageUrl(v.image.url, IMG_WIDTH_MAIN)}"
              data-variant-gid="${v.allVariantIds.join(',')}"
@@ -1467,11 +1476,11 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
       // Also include product images not tied to any variant (lifestyle/detail shots) -
       // otherwise they'd never render since variant images replace the gallery above.
       + images.filter(img => !uniqueVariantImageUrls.has(img.url)).map(img => `
-          <img src="${resizedImageUrl(img.url, IMG_WIDTH_THUMB_RAIL)}" alt="${escAttr(productImageAlt(product, img.altText))}"
+          <img src="${resizedImageUrl(img.url, IMG_WIDTH_THUMB)}" ${imgDimAttrs(img, IMG_WIDTH_THUMB)} alt="${escAttr(productImageAlt(product, img.altText))}"
                class="thumbnail" data-full-src="${resizedImageUrl(img.url, IMG_WIDTH_MAIN)}" loading="lazy">`).join('')
     : images.length > 1
       ? images.map((img, i) => `
-          <img src="${resizedImageUrl(img.url, IMG_WIDTH_THUMB_RAIL)}" alt="${escAttr(productImageAlt(product, img.altText))}"
+          <img src="${resizedImageUrl(img.url, IMG_WIDTH_THUMB)}" ${imgDimAttrs(img, IMG_WIDTH_THUMB)} alt="${escAttr(productImageAlt(product, img.altText))}"
                class="thumbnail${i === 0 ? ' active' : ''}" data-full-src="${resizedImageUrl(img.url, IMG_WIDTH_MAIN)}" loading="lazy">`).join('')
       : '';
 
@@ -1486,14 +1495,14 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
       return `<div class="thumbnail video-thumb"
                    data-video-src="${escAttr(src)}"
                    data-video-poster="${escAttr(poster)}">
-                 <img src="${escAttr(poster)}" alt="Video preview" loading="lazy">
+                 <img src="${escAttr(resizedImageUrl(poster, IMG_WIDTH_THUMB))}" alt="Video preview" loading="lazy">
                  <span class="video-thumb-play"><i class="fa-solid fa-play"></i></span>
              </div>`;
     } else {
       return `<div class="thumbnail video-thumb"
                    data-embed-url="${escAttr(v.embeddedUrl || '')}"
                    data-video-poster="${escAttr(poster)}">
-                 <img src="${escAttr(poster)}" alt="Video preview" loading="lazy">
+                 <img src="${escAttr(resizedImageUrl(poster, IMG_WIDTH_THUMB))}" alt="Video preview" loading="lazy">
                  <span class="video-thumb-play"><i class="fa-solid fa-play"></i></span>
              </div>`;
     }
@@ -1535,7 +1544,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
                 <div class="product-images">
                     <div class="main-image-wrap">
                         ${mainImage
-                          ? `<img id="main-image" src="${resizedImageUrl(mainImage.url, IMG_WIDTH_MAIN)}" srcset="${srcsetFor(mainImage.url, IMG_WIDTH_MAIN_SRCSET)}" sizes="${IMG_WIDTH_MAIN_SIZES}" alt="${escAttr(productImageAlt(product, mainImage.altText))}" fetchpriority="high">`
+                          ? `<img id="main-image" src="${resizedImageUrl(mainImage.url, IMG_WIDTH_MAIN)}" srcset="${srcsetFor(mainImage.url, IMG_WIDTH_MAIN_SRCSET)}" sizes="${IMG_WIDTH_MAIN_SIZES}" ${imgDimAttrs(mainImage, IMG_WIDTH_MAIN)} alt="${escAttr(productImageAlt(product, mainImage.altText))}" fetchpriority="high">`
                           : '<div class="no-image"><i class="fa-solid fa-cube"></i></div>'
                         }
                         <video id="main-video" style="display:none" autoplay muted loop playsinline controls></video>
@@ -1557,7 +1566,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
                             ${bundleComponents(product).map(c => `
                             <a href="${shopBase}products/${c.handle}/" class="bundle-includes-item">
                                 ${c.image
-                                  ? `<img src="${resizedImageUrl(c.image.url, IMG_WIDTH_THUMB_RAIL)}" alt="${escAttr(c.image.altText || c.title)}" loading="lazy">`
+                                  ? `<img src="${resizedImageUrl(c.image.url, IMG_WIDTH_THUMB_RAIL)}" ${imgDimAttrs(c.image, IMG_WIDTH_THUMB_RAIL)} alt="${escAttr(c.image.altText || c.title)}" loading="lazy">`
                                   : '<div class="no-image"><i class="fa-solid fa-cube"></i></div>'
                                 }
                                 <span class="bundle-includes-title">${toTitleCase(c.title)}</span>
@@ -1960,6 +1969,45 @@ ${relatedProducts.map(p => productCardHtml(p, `${shopBase}products/`, reviewsMap
 </html>`;
 }
 
+// ── Collage cell images (banner + homepage carousel) ─────────────────────────
+// n cells share the row equally; each crops its photo with object-fit: cover.
+// Box sizes follow the CSS: .collection-banner (shop.css) is 180px tall up to
+// 768px wide and 260px above, inside the 1200px container; the homepage
+// .hero-carousel-wrap (styles.css) is 240px tall up to 576px, 300px up to
+// 900px, and above that fills 70vh beside the text column (cells about 151px
+// wide; 440px tall covers a 2560x1440 screen).
+const BANNER_BOXES = {
+  banner: n => [
+    { maxWidth: 768, w: (768 - 40) / n, h: 180 },
+    { w: (1200 - 40) / n, h: 260 },
+  ],
+  hero: n => [
+    { maxWidth: 576, w: (576 - 40) / n, h: 240 },
+    { maxWidth: 900, w: (900 - 40) / n, h: 300 },
+    { w: 800 / n, h: 440 },
+  ],
+};
+
+// Homepage carousel cells are tall and narrow: with 5 photos, width/height is
+// at most 0.60 on every screen measured (360 to 2560px wide). cover would
+// throw away most of a landscape photo's width, so those photos are fetched
+// already centre-cropped to 1.25x the widest cell shape (the same pixels show).
+// Shop/collection banner cells are near-square or wider: not cropped.
+const HERO_MAX_CELL_ASPECT_5 = 0.60;
+function heroCropAspect(n) {
+  return HERO_MAX_CELL_ASPECT_5 * 5 / n * 1.25;
+}
+
+function bannerImgAttrs(img, n, layout) {
+  const aspect = img.width > 0 && img.height > 0 ? img.width / img.height : 1;
+  const crop = layout === 'hero' && aspect > heroCropAspect(n) ? heroCropAspect(n) : null;
+  if (crop) {
+    const h = Math.round(IMG_WIDTH_BANNER / crop);
+    return `src="${croppedImageUrl(img.url, IMG_WIDTH_BANNER, h)}" srcset="${srcsetFor(img.url, IMG_WIDTH_BANNER_SRCSET, crop)}" sizes="${coverSizes(crop, BANNER_BOXES[layout](n))}" width="${IMG_WIDTH_BANNER}" height="${h}"`;
+  }
+  return `src="${resizedImageUrl(img.url, IMG_WIDTH_BANNER)}" srcset="${srcsetFor(img.url, IMG_WIDTH_BANNER_SRCSET)}" sizes="${coverSizes(aspect, BANNER_BOXES[layout](n))}" ${imgDimAttrs(img, IMG_WIDTH_BANNER)}`;
+}
+
 // ── Collage banner (shared by shop index + collection pages) ─────────────────
 // images: array of { url, altText } - up to 5 used
 
@@ -1970,7 +2018,7 @@ function collagebannerHtml(title, description, images, eyebrow = '') {
     .slice(0, 5);
   const cells = imgs.map(img => `
             <div class="banner-cell">
-                <img src="${resizedImageUrl(img.url, IMG_WIDTH_BANNER)}" alt="${img.altText || title}" loading="lazy">
+                <img ${bannerImgAttrs(img, imgs.length, 'banner')} alt="${escAttr(img.altText || title)}" loading="lazy">
             </div>`).join('');
   return `
     <div class="collection-banner">
@@ -2093,7 +2141,7 @@ function heroCarouselSlidesHtml(collections) {
     // compete with each other and with the CSS.
     const cells = imgs.map(({ img, title }, j) => `
                         <div class="banner-cell">
-                            <img src="${resizedImageUrl(img.url, IMG_WIDTH_BANNER)}" alt="${escAttr(title || img.altText || collection.title)}" ${heroSlideImageLoading(i, j)}>
+                            <img ${bannerImgAttrs(img, imgs.length, 'hero')} alt="${escAttr(title || img.altText || collection.title)}" ${heroSlideImageLoading(i, j)}>
                         </div>`).join('');
 
     return `
@@ -2614,7 +2662,7 @@ async function main() {
     handle: p.handle,
     title:  p.title,
     price:  isContactOnly(p) ? '' : formatPrice(p.priceRange.minVariantPrice.amount, p.priceRange.minVariantPrice.currencyCode),
-    image:  p.images.edges[0]?.node.url || '',
+    image:  resizedImageUrl(p.images.edges[0]?.node.url, 120) || '',
     tags:   p.tags.join(' '),
     desc:   p.description.slice(0, 200),
   }));

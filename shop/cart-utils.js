@@ -206,3 +206,14 @@ export function giftCardRecipientAttributes({ email = '', name = '', message = '
   attributes.push({ key: '__shopify_offset', value: String(offsetMinutes) });
   return { attributes };
 }
+
+// Mirrored in shop/cart.js and shop/wishlist.js: a small copy of a Shopify CDN
+// photo for 48-72px slots (cart lines, wishlist, sticky bar). The cart API and
+// older wishlist entries give the full-size original (often a 1-2 MB PNG).
+// Shopify resizes on its CDN from ?width= and picks AVIF/WebP itself.
+export function thumbUrl(url, width = 160) {
+  if (!url || !/^https:\/\/cdn\.shopify\.com\//.test(url)) return url;
+  const u = new URL(url);
+  u.searchParams.set('width', String(width));
+  return u.toString();
+}
