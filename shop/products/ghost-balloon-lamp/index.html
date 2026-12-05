@@ -4,7 +4,6 @@
     
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -17,41 +16,63 @@
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghost Balloon Lamp – LayerWeaver | Pune</title>
-    <meta name="description" content="A magical floating ghost lamp with balloon - a 3D printed LED tea light holder that creates an eerie, whimsical glow. Perfect for Halloween… 3D printed in Pune, India.">
-    <meta property="og:title" content="Ghost Balloon Lamp – LayerWeaver | Pune">
-    <meta property="og:description" content="A magical floating ghost lamp with balloon - a 3D printed LED tea light holder that creates an eerie, whimsical glow. Perfect for Halloween… 3D printed in Pune, India.">
+    <title>Ghost Balloon Lamp | LayerWeaver | Pune, India</title>
+    <meta name="description" content="A magical floating ghost lamp with balloon - a 3D printed LED tea light holder that creates an eerie, whimsical glow. Made in Pune, India.">
+    <meta property="og:title" content="Ghost Balloon Lamp | LayerWeaver | Pune, India">
+    <meta property="og:description" content="A magical floating ghost lamp with balloon - a 3D printed LED tea light holder that creates an eerie, whimsical glow. Made in Pune, India.">
     <meta property="og:url" content="https://www.layerweaver.com/shop/products/ghost-balloon-lamp/">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.layerweaver.com/shop/products/ghost-balloon-lamp/">
     <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1200">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Ghost Balloon Lamp","description":"A magical floating ghost lamp with balloon - a 3D printed LED tea light holder that creates an eerie, whimsical glow. Perfect for Halloween décor or as a year-round conversation piece. Ghost : White | String : Grey | Balloon : as selected | Base : black Christmas accessories: the Santa cap and gift box are separate pieces. The cap stays on with a removable glue dot and the box sits on the base, so you can take them off after Christmas and put them back next year. Includes: LED tea light (replaceable batteries) | Great for: Halloween décor, night lights, unique gifts","image":["https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-1.png?v=1783875014","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-dimensions-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-real-1.jpg?v=1793473760","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-yellow-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-pink-v5.png?v=1791982425","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-purple-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-orange-v5.png?v=1791982425","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-blue-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133210066.MP_a02405c0-87d3-4ba7-be78-b2d8d84d7ddb.jpg?v=1784287495","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133336294.MP.jpg?v=1784287434","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321"],"brand":{"@type":"Brand","name":"LayerWeaver"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"15"},"offers":[{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Lamps & Lighting","item":"https://www.layerweaver.com/shop/collections/lamps-and-lighting/"},{"@type":"ListItem","position":4,"name":"Ghost Balloon Lamp","item":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProductGroup","name":"Ghost Balloon Lamp","description":"A magical floating ghost lamp with balloon - a 3D printed LED tea light holder that creates an eerie, whimsical glow. Perfect for Halloween décor or as a year-round conversation piece.\nGhost : White | String : Grey | Balloon : as selected | Base : black\nChristmas accessories: the Santa cap and gift box are separate pieces. The cap stays on with a removable glue dot and the box sits on the base, so you can take them off after Christmas and put them back next year.\nIncludes: LED tea light (replaceable batteries) | Great for: Halloween décor, night lights, unique gifts","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/","image":["https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-1.png?v=1783875014","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-dimensions-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-real-1.jpg?v=1793473760","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-yellow-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-pink-v5.png?v=1791982425","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-purple-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-orange-v5.png?v=1791982425","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-blue-v5.png?v=1791981506","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133210066.MP_a02405c0-87d3-4ba7-be78-b2d8d84d7ddb.jpg?v=1784287495","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133336294.MP.jpg?v=1784287434","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321"],"brand":{"@type":"Brand","name":"LayerWeaver"},"productGroupID":"9160685781214","variesBy":["https://schema.org/color"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"15"},"hasVariant":[{"@type":"Product","name":"Ghost Balloon Lamp - Red","sku":"48034459484382","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506","color":"Red","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=48034459484382","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Yellow","sku":"48034459517150","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-yellow-v5.png?v=1791981506","color":"Yellow","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=48034459517150","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Blue","sku":"48034459615454","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-blue-v5.png?v=1791981506","color":"Blue","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=48034459615454","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Orange","sku":"48034459648222","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-orange-v5.png?v=1791982425","color":"Orange","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=48034459648222","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Pink","sku":"48034459549918","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-pink-v5.png?v=1791982425","color":"Pink","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=48034459549918","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Purple","sku":"48034459582686","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-purple-v5.png?v=1791981506","color":"Purple","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=48034459582686","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Red / Santa cap + gift box","sku":"49460901314782","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321","color":"Red","offers":{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=49460901314782","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Yellow / Santa cap + gift box","sku":"49460901347550","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321","color":"Yellow","offers":{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=49460901347550","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Blue / Santa cap + gift box","sku":"49460901380318","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321","color":"Blue","offers":{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=49460901380318","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Orange / Santa cap + gift box","sku":"49460901413086","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321","color":"Orange","offers":{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=49460901413086","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Pink / Santa cap + gift box","sku":"49460901445854","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321","color":"Pink","offers":{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=49460901445854","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Ghost Balloon Lamp - Purple / Santa cap + gift box","sku":"49460901478622","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321","color":"Purple","offers":{"@type":"Offer","price":"549.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/?variant=49460901478622","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Lamps & Lighting","item":"https://www.layerweaver.com/shop/collections/lamps-and-lighting/"},{"@type":"ListItem","position":4,"name":"Ghost Balloon Lamp","item":"https://www.layerweaver.com/shop/products/ghost-balloon-lamp/"}]}]}</script>
     <link rel="icon" href="../../../images/spider-fevicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="../../../images/spider-fevicon.svg">
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="../../../styles.css">
-    <link rel="stylesheet" href="../../shop.css?v=1796222971128">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+    <link rel="stylesheet" href="../../shop.css?v=1796442227412">
+    <link rel="preload" href="../../../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../../icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;
@@ -86,7 +107,7 @@
         <div class="container">
             <div class="logo-container">
                 <a href="../../../" class="logo-link">
-                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <span class="logo-text"><span class="logo-word">Layer</span><span class="logo-word">Weaver</span></span>
                 </a>
                 <a href="../../collections/christmas/" class="logo-christmas-ribbon">Christmas gifts 🎄</a>
@@ -94,7 +115,7 @@
             <div class="search-container" data-index-url="../../search-index.json" data-products-url="../../products/">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" spellcheck="false">
+                    <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off" spellcheck="false">
                     <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="search-dropdown" role="listbox"></div>
@@ -107,7 +128,7 @@
     <div class="header-spacer"></div>
     
     <div class="shop-trust-strip">
-        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
+        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
     </div>
 
     <section class="product-page">
@@ -124,73 +145,73 @@
             <div class="product-layout">
                 <div class="product-images">
                     <div class="main-image-wrap">
-                        <img id="main-image" src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1600" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=800 800w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1100 1100w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1600 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 550px" alt="Ghost Balloon Lamp - Red / None" fetchpriority="high">
+                        <img id="main-image" src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1600" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=800 800w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1100 1100w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1600 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 550px" width="1023" height="1537" alt="Ghost Balloon Lamp - Red / None" fetchpriority="high">
                         <video id="main-video" style="display:none" autoplay muted loop playsinline controls></video>
                         <iframe id="main-iframe" style="display:none" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
                     </div>
                     <div class="thumbnails">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=300" alt="Ghost Balloon Lamp - Red / None"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=160" width="160" height="240" alt="Ghost Balloon Lamp - Red / None"
              class="thumbnail active"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-red-v5.png?v=1791981506&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48034459484382"
              data-price="₹399"
              data-variant-title="Red / None"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-yellow-v5.png?v=1791981506&width=300" alt="Ghost Balloon Lamp - Yellow / None"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-yellow-v5.png?v=1791981506&width=160" width="160" height="240" alt="Ghost Balloon Lamp - Yellow / None"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-yellow-v5.png?v=1791981506&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48034459517150"
              data-price="₹399"
              data-variant-title="Yellow / None"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-blue-v5.png?v=1791981506&width=300" alt="Ghost Balloon Lamp - Blue / None"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-blue-v5.png?v=1791981506&width=160" width="160" height="241" alt="Ghost Balloon Lamp - Blue / None"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-blue-v5.png?v=1791981506&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48034459615454"
              data-price="₹399"
              data-variant-title="Blue / None"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-orange-v5.png?v=1791982425&width=300" alt="Ghost Balloon Lamp - Orange / None"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-orange-v5.png?v=1791982425&width=160" width="160" height="240" alt="Ghost Balloon Lamp - Orange / None"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-orange-v5.png?v=1791982425&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48034459648222"
              data-price="₹399"
              data-variant-title="Orange / None"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-pink-v5.png?v=1791982425&width=300" alt="Ghost Balloon Lamp - Pink / None"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-pink-v5.png?v=1791982425&width=160" width="160" height="240" alt="Ghost Balloon Lamp - Pink / None"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-pink-v5.png?v=1791982425&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48034459549918"
              data-price="₹399"
              data-variant-title="Pink / None"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-purple-v5.png?v=1791981506&width=300" alt="Ghost Balloon Lamp - Purple / None"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-purple-v5.png?v=1791981506&width=160" width="160" height="240" alt="Ghost Balloon Lamp - Purple / None"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-purple-v5.png?v=1791981506&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48034459582686"
              data-price="₹399"
              data-variant-title="Purple / None"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321&width=300" alt="Ghost Balloon Lamp - Red / Santa cap + gift box"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321&width=160" width="160" height="213" alt="Ghost Balloon Lamp - Red / Santa cap + gift box"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Santa_Ghost_with_Red_Balloon_9c29b525-629c-4e75-baff-0bb8ea0d978c.png?v=1794930321&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/49460901314782,gid://shopify/ProductVariant/49460901347550,gid://shopify/ProductVariant/49460901380318,gid://shopify/ProductVariant/49460901413086,gid://shopify/ProductVariant/49460901445854,gid://shopify/ProductVariant/49460901478622"
              data-price="₹549"
              data-variant-title="Red / Santa cap + gift box"
              loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-1.png?v=1783875014&width=300" alt="Ghost Balloon Lamp"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-1.png?v=1783875014&width=160" width="160" height="160" alt="Ghost Balloon Lamp"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-1.png?v=1783875014&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-dimensions-v5.png?v=1791981506&width=300" alt="Ghost Balloon Lamp - Ghost balloon lamp dimensions: 16 cm tall, 7.5 cm base"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-dimensions-v5.png?v=1791981506&width=160" width="160" height="240" alt="Ghost Balloon Lamp - Ghost balloon lamp dimensions: 16 cm tall, 7.5 cm base"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-dimensions-v5.png?v=1791981506&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-real-1.jpg?v=1793473760&width=300" alt="Ghost Balloon Lamp - Real photo, unedited, of Ghost balloon lamp"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-real-1.jpg?v=1793473760&width=160" width="160" height="248" alt="Ghost Balloon Lamp - Real photo, unedited, of Ghost balloon lamp"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-balloon-lamp-real-1.jpg?v=1793473760&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133210066.MP_a02405c0-87d3-4ba7-be78-b2d8d84d7ddb.jpg?v=1784287495&width=300" alt="Ghost Balloon Lamp"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133210066.MP_a02405c0-87d3-4ba7-be78-b2d8d84d7ddb.jpg?v=1784287495&width=160" width="160" height="160" alt="Ghost Balloon Lamp"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133210066.MP_a02405c0-87d3-4ba7-be78-b2d8d84d7ddb.jpg?v=1784287495&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133336294.MP.jpg?v=1784287434&width=300" alt="Ghost Balloon Lamp"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133336294.MP.jpg?v=1784287434&width=160" width="160" height="284" alt="Ghost Balloon Lamp"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PXL_20260326_133336294.MP.jpg?v=1784287434&width=1600" loading="lazy"><div class="thumbnail video-thumb"
                    data-video-src="https://shop.layerweaver.com/cdn/shop/videos/c/vp/4cdc25cb54384d4a888fadb7c984fc51/4cdc25cb54384d4a888fadb7c984fc51.HD-1080p-7.2Mbps-97707711.mp4"
                    data-video-poster="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/preview_images/4cdc25cb54384d4a888fadb7c984fc51.thumbnail.0000000000.jpg?v=1792062476">
-                 <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/preview_images/4cdc25cb54384d4a888fadb7c984fc51.thumbnail.0000000000.jpg?v=1792062476" alt="Video preview" loading="lazy">
+                 <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/preview_images/4cdc25cb54384d4a888fadb7c984fc51.thumbnail.0000000000.jpg?v=1792062476&amp;width=160" alt="Video preview" loading="lazy">
                  <span class="video-thumb-play"><i class="fa-solid fa-play"></i></span>
              </div></div>
                     <div class="customer-photos">
@@ -431,7 +452,7 @@
     
     <p class="review-body">Love it! It’s so cute, always puts a smile on my face</p>
     <div class="review-pictures">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1789822428__1789822423684-image__original.jpg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1789822428__1789822423684-image__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Christina Andrew" data-body="Love it! It’s so cute, always puts a smile on my face" alt="Customer photo from Christina Andrew" loading="lazy">
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1789822428__1789822423684-image__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Christina Andrew" data-body="Love it! It’s so cute, always puts a smile on my face" aria-label="Open customer photo from Christina Andrew"><img src="https://review-images.judgeme.com/layerweaver-com/1789822428__1789822423684-image__original.jpg?quality=80&amp;width=160" alt="Customer photo from Christina Andrew" loading="lazy"></button>
     </div>
     
   </div>
@@ -445,7 +466,7 @@
     
     <p class="review-body">Like the product, its nice and cute</p>
     <div class="review-pictures">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1787835925__1787835920452-ghostlamp__original.jpeg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1787835925__1787835920452-ghostlamp__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="dipti wani" data-body="Like the product, its nice and cute" alt="Customer photo from dipti wani" loading="lazy">
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1787835925__1787835920452-ghostlamp__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="dipti wani" data-body="Like the product, its nice and cute" aria-label="Open customer photo from dipti wani"><img src="https://review-images.judgeme.com/layerweaver-com/1787835925__1787835920452-ghostlamp__original.jpeg?quality=80&amp;width=160" alt="Customer photo from dipti wani" loading="lazy"></button>
     </div>
     
   </div>
@@ -459,9 +480,9 @@
     
     <p class="review-body">Wow i mean just wow light balloon spooky upto the mark</p>
     <div class="review-pictures">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1787765779__1787765773449-111247__original.jpg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1787765779__1787765773449-111247__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Lakshay" data-body="Wow i mean just wow light balloon spooky upto the mark" alt="Customer photo from Lakshay" loading="lazy">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1787765782__1787765773453-111251__original.jpg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1787765782__1787765773453-111251__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Lakshay" data-body="Wow i mean just wow light balloon spooky upto the mark" alt="Customer photo from Lakshay" loading="lazy">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1787765785__1787765773453-111415__original.jpg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1787765785__1787765773453-111415__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Lakshay" data-body="Wow i mean just wow light balloon spooky upto the mark" alt="Customer photo from Lakshay" loading="lazy">
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1787765779__1787765773449-111247__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Lakshay" data-body="Wow i mean just wow light balloon spooky upto the mark" aria-label="Open customer photo from Lakshay"><img src="https://review-images.judgeme.com/layerweaver-com/1787765779__1787765773449-111247__original.jpg?quality=80&amp;width=160" alt="Customer photo from Lakshay" loading="lazy"></button>
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1787765782__1787765773453-111251__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Lakshay" data-body="Wow i mean just wow light balloon spooky upto the mark" aria-label="Open customer photo from Lakshay"><img src="https://review-images.judgeme.com/layerweaver-com/1787765782__1787765773453-111251__original.jpg?quality=80&amp;width=160" alt="Customer photo from Lakshay" loading="lazy"></button>
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1787765785__1787765773453-111415__original.jpg?quality=80&amp;width=1024" data-rating="5" data-name="Lakshay" data-body="Wow i mean just wow light balloon spooky upto the mark" aria-label="Open customer photo from Lakshay"><img src="https://review-images.judgeme.com/layerweaver-com/1787765785__1787765773453-111415__original.jpg?quality=80&amp;width=160" alt="Customer photo from Lakshay" loading="lazy"></button>
     </div>
     
   </div>
@@ -475,8 +496,8 @@
     
     <p class="review-body">I love a bit of Halloween on my desk year round and this was the best addition. Loved their quick delivery and after sale service! The stand came broken and they literally replaced it within two days. Amazing work by the team!</p>
     <div class="review-pictures">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1785204825__1785204818874-8d45b373-6b7a-4eb3-ab4f-42__original.jpeg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1785204825__1785204818874-8d45b373-6b7a-4eb3-ab4f-42__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Sindhu" data-body="I love a bit of Halloween on my desk year round and this was the best addition. Loved their quick delivery and after sale service! The stand came broken and they literally replaced it within two days. Amazing work by the team!" alt="Customer photo from Sindhu" loading="lazy">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1785204828__1785204818875-img_0024__original.jpeg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1785204828__1785204818875-img_0024__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Sindhu" data-body="I love a bit of Halloween on my desk year round and this was the best addition. Loved their quick delivery and after sale service! The stand came broken and they literally replaced it within two days. Amazing work by the team!" alt="Customer photo from Sindhu" loading="lazy">
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1785204825__1785204818874-8d45b373-6b7a-4eb3-ab4f-42__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Sindhu" data-body="I love a bit of Halloween on my desk year round and this was the best addition. Loved their quick delivery and after sale service! The stand came broken and they literally replaced it within two days. Amazing work by the team!" aria-label="Open customer photo from Sindhu"><img src="https://review-images.judgeme.com/layerweaver-com/1785204825__1785204818874-8d45b373-6b7a-4eb3-ab4f-42__original.jpeg?quality=80&amp;width=160" alt="Customer photo from Sindhu" loading="lazy"></button>
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1785204828__1785204818875-img_0024__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Sindhu" data-body="I love a bit of Halloween on my desk year round and this was the best addition. Loved their quick delivery and after sale service! The stand came broken and they literally replaced it within two days. Amazing work by the team!" aria-label="Open customer photo from Sindhu"><img src="https://review-images.judgeme.com/layerweaver-com/1785204828__1785204818875-img_0024__original.jpeg?quality=80&amp;width=160" alt="Customer photo from Sindhu" loading="lazy"></button>
     </div>
     
   </div>
@@ -629,7 +650,7 @@
       <div class="shop-product-card">
           <a href="../../products/santa-cap-gift-box-for-ghost-lamp/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/santa-cap-gift-box.png?v=1794853321&width=500" alt="Santa Cap + Gift Box For Ghost Lamp - Santa cap and gift box for the ghost balloon lamp" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/santa-cap-gift-box.png?v=1794853321&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/santa-cap-gift-box.png?v=1794853321&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/santa-cap-gift-box.png?v=1794853321&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/santa-cap-gift-box.png?v=1794853321&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/santa-cap-gift-box.png?v=1794853321&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/santa-cap-gift-box.png?v=1794853321&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="225" alt="Santa Cap + Gift Box For Ghost Lamp - Santa cap and gift box for the ghost balloon lamp" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -662,7 +683,7 @@
       <div class="shop-product-card">
           <a href="../../products/ghost-lamp-t-rex-gift-set/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-trex-gift-set.jpg?v=1791656647&width=500" alt="Ghost Lamp + T-rex Gift Set" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-trex-gift-set.jpg?v=1791656647&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-trex-gift-set.jpg?v=1791656647&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-trex-gift-set.jpg?v=1791656647&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-trex-gift-set.jpg?v=1791656647&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-trex-gift-set.jpg?v=1791656647&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-trex-gift-set.jpg?v=1791656647&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Ghost Lamp + T-rex Gift Set" loading="lazy">
                   
                   <span class="bundle-badge">Bundle</span>
                   <button class="wishlist-btn"
@@ -692,7 +713,7 @@
       <div class="shop-product-card">
           <a href="../../products/ghost-lamp-pumpkin-lantern-halloween-set/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-pumpkin-halloween-set.jpg?v=1791656925&width=500" alt="Ghost Lamp + Pumpkin Lantern Halloween Set" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-pumpkin-halloween-set.jpg?v=1791656925&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-pumpkin-halloween-set.jpg?v=1791656925&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-pumpkin-halloween-set.jpg?v=1791656925&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-pumpkin-halloween-set.jpg?v=1791656925&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-pumpkin-halloween-set.jpg?v=1791656925&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ghost-pumpkin-halloween-set.jpg?v=1791656925&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Ghost Lamp + Pumpkin Lantern Halloween Set" loading="lazy">
                   
                   <span class="bundle-badge">Bundle</span>
                   <button class="wishlist-btn"
@@ -722,7 +743,7 @@
       <div class="shop-product-card">
           <a href="../../products/lotus-led-tea-light-holder/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=500" alt="Lotus LED Tea Light Holder" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Lotus LED Tea Light Holder" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -779,7 +800,7 @@
       <div class="shop-product-card">
           <a href="../../products/snail-lamp/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/snail-lamp-2.png?v=1783875025&width=500" alt="Snail Lamp" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/snail-lamp-2.png?v=1783875025&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/snail-lamp-2.png?v=1783875025&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/snail-lamp-2.png?v=1783875025&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/snail-lamp-2.png?v=1783875025&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/snail-lamp-2.png?v=1783875025&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/snail-lamp-2.png?v=1783875025&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="421" alt="Snail Lamp" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -815,8 +836,8 @@
         </div>
         </div>
 
-        <div id="review-lightbox" class="review-lightbox" onclick="closeReviewLightbox()">
-            <div class="review-lightbox-content" onclick="event.stopPropagation()">
+        <div id="review-lightbox" class="review-lightbox">
+            <div class="review-lightbox-content">
                 <button type="button" class="review-lightbox-close" aria-label="Close" onclick="closeReviewLightbox()">&times;</button>
                 <img id="review-lightbox-img" src="" alt="Customer review photo">
                 <div id="review-lightbox-caption" class="review-lightbox-caption">
@@ -833,7 +854,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <div class="footer-text">
                         <h2>LayerWeaver</h2>
                         <p>3D printed gifts and decor · Pune, India</p>
@@ -843,7 +864,8 @@
                     <a href="../../../">Home</a>
                     <a href="../../../shop/">Shop</a>
                     <a href="../../../gallery/">Gallery</a>
-                    <a href="../../../workshop/">Workshops</a>
+                    <a href="../../../services/on-demand/">Custom Printing</a>
+                    <a href="../../../services/3d-design/">3D Design</a>
                     <a href="../../../#about">About</a>
                     <a href="../../../connect/">Contact Us</a>
                     <a href="../../../faq/">FAQ</a>
@@ -892,6 +914,10 @@
             const lightbox = document.getElementById('review-lightbox');
             if (lightbox) lightbox.classList.remove('review-lightbox--open');
         }
+        // a click on the dark backdrop (not on the photo or caption) closes it
+        document.getElementById('review-lightbox')?.addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeReviewLightbox();
+        });
 
         // "See all reviews" in the photos row: show the whole list (what the Show all button does), then
         // scroll to the section (the href stays as a no-script fallback).
@@ -904,7 +930,7 @@
             section.scrollIntoView({ behavior: 'smooth', block: 'start' });   // keeps scroll-margin-top (header offset)
         }));
 
-        document.querySelectorAll('.review-pictures img, .review-strip-photo').forEach(el => {
+        document.querySelectorAll('.review-picture, .review-strip-photo').forEach(el => {
             el.addEventListener('click', () => {
                 const d = el.dataset;
                 openReviewLightbox(d.full, parseInt(d.rating, 10), d.name, d.body);
@@ -995,7 +1021,9 @@
 
         // Preselect the variant named in the URL (e.g. shared/bookmarked link), if any.
         (function() {
-            const wantedId = new URLSearchParams(location.search).get('variant');
+            // ?variant= (shared links, history.replaceState) or #variant= (collection add-on cards).
+            const wantedId = new URLSearchParams(location.search).get('variant')
+                          || new URLSearchParams(location.hash.slice(1)).get('variant');
             if (!wantedId) return;
             const btn = document.querySelector(`.variant-btn[data-variant-id="${wantedId}"]`);
             if (btn) selectVariantBtn(btn, false);
@@ -1093,12 +1121,12 @@
         });
     </script>
     <script>window.LW_SWATCHES = {"ghost-balloon-lamp":{"Red":"#f61f1f","Yellow":"#ffe500","Blue":"#005bd3","Orange":"#ff8a00","Pink":"#ffc0cb","Purple":"#a54dcf"}};</script>
-    <script src="../../auth.js?v=1796222971128"></script>
-    <script src="/holiday.js?v=1796222971128"></script>
-    <script src="../../promise-row.js?v=1796222971128"></script>
-    <script src="../../cart.js?v=1796222971128"></script>
-    <script src="../../search.js?v=1796222971128"></script>
-    <script src="../../wishlist.js?v=1796222971128"></script>
+    <script src="../../auth.js?v=1796442227412"></script>
+    <script src="/holiday.js?v=1796442227412"></script>
+    <script src="../../promise-row.js?v=1796442227412"></script>
+    <script src="../../cart.js?v=1796442227412"></script>
+    <script src="../../search.js?v=1796442227412"></script>
+    <script src="../../wishlist.js?v=1796442227412"></script>
     <script src="../../../script.js"></script>
 </body>
 </html>

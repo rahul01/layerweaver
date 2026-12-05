@@ -4,7 +4,6 @@
     
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -17,41 +16,63 @@
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bunny Keychain – LayerWeaver | Pune</title>
-    <meta name="description" content="An adorable bunny-shaped keychain, 3D printed with a smooth finish and durable construction. Lightweight and eye-catching - perfect as… 3D printed in Pune, India.">
-    <meta property="og:title" content="Bunny Keychain – LayerWeaver | Pune">
-    <meta property="og:description" content="An adorable bunny-shaped keychain, 3D printed with a smooth finish and durable construction. Lightweight and eye-catching - perfect as… 3D printed in Pune, India.">
+    <title>Bunny Keychain | LayerWeaver | Pune, India</title>
+    <meta name="description" content="An adorable bunny-shaped keychain, 3D printed with a smooth finish and durable construction. Made in Pune, India.">
+    <meta property="og:title" content="Bunny Keychain | LayerWeaver | Pune, India">
+    <meta property="og:description" content="An adorable bunny-shaped keychain, 3D printed with a smooth finish and durable construction. Made in Pune, India.">
     <meta property="og:url" content="https://www.layerweaver.com/shop/products/bunny-keychain/">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.layerweaver.com/shop/products/bunny-keychain/">
     <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1200">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Bunny Keychain","description":"An adorable bunny-shaped keychain, 3D printed with a smooth finish and durable construction. Lightweight and eye-catching - perfect as a bag charm or key accessory. Use: Keychain, bag charm","image":["https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-real-1.jpg?v=1793473765"],"brand":{"@type":"Brand","name":"LayerWeaver"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"2"},"offers":[{"@type":"Offer","price":"99.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/bunny-keychain/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"49.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Gifts for Her","item":"https://www.layerweaver.com/shop/collections/gifts-for-her/"},{"@type":"ListItem","position":4,"name":"Bunny Keychain","item":"https://www.layerweaver.com/shop/products/bunny-keychain/"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Bunny Keychain","description":"An adorable bunny-shaped keychain, 3D printed with a smooth finish and durable construction. Lightweight and eye-catching - perfect as a bag charm or key accessory.\nUse: Keychain, bag charm","image":["https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-real-1.jpg?v=1793473765"],"brand":{"@type":"Brand","name":"LayerWeaver"},"sku":"48079833432286","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"2"},"offers":{"@type":"Offer","price":"99.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/bunny-keychain/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"49.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Gifts for Her","item":"https://www.layerweaver.com/shop/collections/gifts-for-her/"},{"@type":"ListItem","position":4,"name":"Bunny Keychain","item":"https://www.layerweaver.com/shop/products/bunny-keychain/"}]}]}</script>
     <link rel="icon" href="../../../images/spider-fevicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="../../../images/spider-fevicon.svg">
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="../../../styles.css">
-    <link rel="stylesheet" href="../../shop.css?v=1796222971128">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+    <link rel="stylesheet" href="../../shop.css?v=1796442227412">
+    <link rel="preload" href="../../../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../../icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;
@@ -86,7 +107,7 @@
         <div class="container">
             <div class="logo-container">
                 <a href="../../../" class="logo-link">
-                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <span class="logo-text"><span class="logo-word">Layer</span><span class="logo-word">Weaver</span></span>
                 </a>
                 <a href="../../collections/christmas/" class="logo-christmas-ribbon">Christmas gifts 🎄</a>
@@ -94,7 +115,7 @@
             <div class="search-container" data-index-url="../../search-index.json" data-products-url="../../products/">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" spellcheck="false">
+                    <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off" spellcheck="false">
                     <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="search-dropdown" role="listbox"></div>
@@ -107,7 +128,7 @@
     <div class="header-spacer"></div>
     
     <div class="shop-trust-strip">
-        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
+        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
     </div>
 
     <section class="product-page">
@@ -124,14 +145,14 @@
             <div class="product-layout">
                 <div class="product-images">
                     <div class="main-image-wrap">
-                        <img id="main-image" src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1600" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=800 800w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1100 1100w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1600 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 550px" alt="Bunny Keychain" fetchpriority="high">
+                        <img id="main-image" src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1600" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=800 800w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1100 1100w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1600 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 550px" width="1086" height="1448" alt="Bunny Keychain" fetchpriority="high">
                         <video id="main-video" style="display:none" autoplay muted loop playsinline controls></video>
                         <iframe id="main-iframe" style="display:none" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
                     </div>
                     <div class="thumbnails">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=300" alt="Bunny Keychain"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=160" width="160" height="213" alt="Bunny Keychain"
                class="thumbnail active" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-real-1.jpg?v=1793473765&width=300" alt="Bunny Keychain - Real photo, unedited, of Bunny Keychain"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-real-1.jpg?v=1793473765&width=160" width="160" height="165" alt="Bunny Keychain - Real photo, unedited, of Bunny Keychain"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-real-1.jpg?v=1793473765&width=1600" loading="lazy"></div>
                     
                 </div>
@@ -221,8 +242,8 @@
     
     <p class="review-body">nice product and very stylish looking good</p>
     <div class="review-pictures">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1787815584__1787815564229-img_5500__original.jpeg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1787815584__1787815564229-img_5500__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Dilbag singh" data-body="nice product and very stylish looking good" alt="Customer photo from Dilbag singh" loading="lazy">
-      <img src="https://review-images.judgeme.com/layerweaver-com/1787815597__1787815564232-img_5499__original.jpeg?quality=80&amp;width=160" data-full="https://review-images.judgeme.com/layerweaver-com/1787815597__1787815564232-img_5499__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Dilbag singh" data-body="nice product and very stylish looking good" alt="Customer photo from Dilbag singh" loading="lazy">
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1787815584__1787815564229-img_5500__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Dilbag singh" data-body="nice product and very stylish looking good" aria-label="Open customer photo from Dilbag singh"><img src="https://review-images.judgeme.com/layerweaver-com/1787815584__1787815564229-img_5500__original.jpeg?quality=80&amp;width=160" alt="Customer photo from Dilbag singh" loading="lazy"></button>
+      <button type="button" class="review-picture" data-full="https://review-images.judgeme.com/layerweaver-com/1787815597__1787815564232-img_5499__original.jpeg?quality=80&amp;width=1024" data-rating="5" data-name="Dilbag singh" data-body="nice product and very stylish looking good" aria-label="Open customer photo from Dilbag singh"><img src="https://review-images.judgeme.com/layerweaver-com/1787815597__1787815564232-img_5499__original.jpeg?quality=80&amp;width=160" alt="Customer photo from Dilbag singh" loading="lazy"></button>
     </div>
     
   </div>
@@ -252,7 +273,7 @@
       <div class="shop-product-card">
           <a href="../../products/cubone-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=500" alt="Cubone Skull Keychain - Kubone Skull Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Cubone Skull Keychain - Kubone Skull Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -288,7 +309,7 @@
       <div class="shop-product-card">
           <a href="../../products/monstera-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=500" alt="Monstera Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Monstera Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -321,7 +342,7 @@
       <div class="shop-product-card">
           <a href="../../products/personalized-number-plate-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=500" alt="Personalized Number Plate Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Personalized Number Plate Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -356,7 +377,7 @@
       <div class="shop-product-card">
           <a href="../../products/wasd-mechanical-keycap-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=500" alt="WASD Mechanical Keycap Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="225" alt="WASD Mechanical Keycap Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -386,7 +407,7 @@
       <div class="shop-product-card">
           <a href="../../products/skull-brain-clicker-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=500" alt="Skull Brain Clicker Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="457" alt="Skull Brain Clicker Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -419,8 +440,8 @@
         </div>
         </div>
 
-        <div id="review-lightbox" class="review-lightbox" onclick="closeReviewLightbox()">
-            <div class="review-lightbox-content" onclick="event.stopPropagation()">
+        <div id="review-lightbox" class="review-lightbox">
+            <div class="review-lightbox-content">
                 <button type="button" class="review-lightbox-close" aria-label="Close" onclick="closeReviewLightbox()">&times;</button>
                 <img id="review-lightbox-img" src="" alt="Customer review photo">
                 <div id="review-lightbox-caption" class="review-lightbox-caption">
@@ -437,7 +458,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <div class="footer-text">
                         <h2>LayerWeaver</h2>
                         <p>3D printed gifts and decor · Pune, India</p>
@@ -447,7 +468,8 @@
                     <a href="../../../">Home</a>
                     <a href="../../../shop/">Shop</a>
                     <a href="../../../gallery/">Gallery</a>
-                    <a href="../../../workshop/">Workshops</a>
+                    <a href="../../../services/on-demand/">Custom Printing</a>
+                    <a href="../../../services/3d-design/">3D Design</a>
                     <a href="../../../#about">About</a>
                     <a href="../../../connect/">Contact Us</a>
                     <a href="../../../faq/">FAQ</a>
@@ -496,6 +518,10 @@
             const lightbox = document.getElementById('review-lightbox');
             if (lightbox) lightbox.classList.remove('review-lightbox--open');
         }
+        // a click on the dark backdrop (not on the photo or caption) closes it
+        document.getElementById('review-lightbox')?.addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeReviewLightbox();
+        });
 
         // "See all reviews" in the photos row: show the whole list (what the Show all button does), then
         // scroll to the section (the href stays as a no-script fallback).
@@ -508,7 +534,7 @@
             section.scrollIntoView({ behavior: 'smooth', block: 'start' });   // keeps scroll-margin-top (header offset)
         }));
 
-        document.querySelectorAll('.review-pictures img, .review-strip-photo').forEach(el => {
+        document.querySelectorAll('.review-picture, .review-strip-photo').forEach(el => {
             el.addEventListener('click', () => {
                 const d = el.dataset;
                 openReviewLightbox(d.full, parseInt(d.rating, 10), d.name, d.body);
@@ -599,7 +625,9 @@
 
         // Preselect the variant named in the URL (e.g. shared/bookmarked link), if any.
         (function() {
-            const wantedId = new URLSearchParams(location.search).get('variant');
+            // ?variant= (shared links, history.replaceState) or #variant= (collection add-on cards).
+            const wantedId = new URLSearchParams(location.search).get('variant')
+                          || new URLSearchParams(location.hash.slice(1)).get('variant');
             if (!wantedId) return;
             const btn = document.querySelector(`.variant-btn[data-variant-id="${wantedId}"]`);
             if (btn) selectVariantBtn(btn, false);
@@ -697,12 +725,12 @@
         });
     </script>
     <script>window.LW_SWATCHES = {};</script>
-    <script src="../../auth.js?v=1796222971128"></script>
-    <script src="/holiday.js?v=1796222971128"></script>
-    <script src="../../promise-row.js?v=1796222971128"></script>
-    <script src="../../cart.js?v=1796222971128"></script>
-    <script src="../../search.js?v=1796222971128"></script>
-    <script src="../../wishlist.js?v=1796222971128"></script>
+    <script src="../../auth.js?v=1796442227412"></script>
+    <script src="/holiday.js?v=1796442227412"></script>
+    <script src="../../promise-row.js?v=1796442227412"></script>
+    <script src="../../cart.js?v=1796442227412"></script>
+    <script src="../../search.js?v=1796442227412"></script>
+    <script src="../../wishlist.js?v=1796442227412"></script>
     <script src="../../../script.js"></script>
 </body>
 </html>

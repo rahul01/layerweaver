@@ -4,7 +4,6 @@
     
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -17,41 +16,63 @@
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi Purpose Dino Box (pen Holder, Toothbrush Holder) – LayerWeaver | Pune</title>
-    <meta name="description" content="A fun and functional dinosaur-shaped organiser, 3D printed to keep your space tidy in style. Whether on your desk or bathroom shelf,… 3D printed in Pune, India.">
-    <meta property="og:title" content="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) – LayerWeaver | Pune">
-    <meta property="og:description" content="A fun and functional dinosaur-shaped organiser, 3D printed to keep your space tidy in style. Whether on your desk or bathroom shelf,… 3D printed in Pune, India.">
+    <title>Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)</title>
+    <meta name="description" content="A fun and functional dinosaur-shaped organiser, 3D printed to keep your space tidy in style. Made in Pune, India.">
+    <meta property="og:title" content="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)">
+    <meta property="og:description" content="A fun and functional dinosaur-shaped organiser, 3D printed to keep your space tidy in style. Made in Pune, India.">
     <meta property="og:url" content="https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/">
     <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1200">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Multi Purpose Dino Box (pen Holder, Toothbrush Holder)","description":"A fun and functional dinosaur-shaped organiser, 3D printed to keep your space tidy in style. Whether on your desk or bathroom shelf, the Dino Box holds pens, toothbrushes, or any small essentials with a playful prehistoric charm. Use: Pen holder, toothbrush holder, organiser | Great for: Kids, desk setups, gifting","image":["https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-1.png?v=1783875094","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-1.jpg?v=1793473804","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-2.jpg?v=1793473809","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-3.png?v=1783875096","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-4.png?v=1783875097","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-5.png?v=1783875099","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-6.png?v=1783875100","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-7.png?v=1783875101","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-8.png?v=1783875102","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-9.png?v=1783875104"],"brand":{"@type":"Brand","name":"LayerWeaver"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"2"},"offers":[{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}},{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Dinosaurs & Prehistoric","item":"https://www.layerweaver.com/shop/collections/dino-skeletons/"},{"@type":"ListItem","position":4,"name":"Multi Purpose Dino Box (pen Holder, Toothbrush Holder)","item":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProductGroup","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)","description":"A fun and functional dinosaur-shaped organiser, 3D printed to keep your space tidy in style. Whether on your desk or bathroom shelf, the Dino Box holds pens, toothbrushes, or any small essentials with a playful prehistoric charm.\nUse: Pen holder, toothbrush holder, organiser | Great for: Kids, desk setups, gifting","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/","image":["https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-1.png?v=1783875094","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-1.jpg?v=1793473804","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-2.jpg?v=1793473809","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-3.png?v=1783875096","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-4.png?v=1783875097","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-5.png?v=1783875099","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-6.png?v=1783875100","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-7.png?v=1783875101","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-8.png?v=1783875102","https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-9.png?v=1783875104"],"brand":{"@type":"Brand","name":"LayerWeaver"},"productGroupID":"9173101609182","variesBy":["https://schema.org/color"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"2"},"hasVariant":[{"@type":"Product","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Yellow","sku":"48086129967326","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095","color":"Yellow","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/?variant=48086129967326","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Green","sku":"48086130000094","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-1.png?v=1783875094","color":"Green","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/?variant=48086130000094","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Pink","sku":"48086129836254","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-6.png?v=1783875100","color":"Pink","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/?variant=48086129836254","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Purple","sku":"48086129869022","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-9.png?v=1783875104","color":"Purple","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/?variant=48086129869022","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Orange","sku":"48086129803486","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-5.png?v=1783875099","color":"Orange","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/?variant=48086129803486","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Red","sku":"48086129901790","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-7.png?v=1783875101","color":"Red","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/?variant=48086129901790","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}},{"@type":"Product","name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Blue","sku":"48086129934558","image":"https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-8.png?v=1783875102","color":"Blue","offers":{"@type":"Offer","price":"399.00","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/?variant=48086129934558","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0.00","currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IN","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7}}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Dinosaurs & Prehistoric","item":"https://www.layerweaver.com/shop/collections/dino-skeletons/"},{"@type":"ListItem","position":4,"name":"Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)","item":"https://www.layerweaver.com/shop/products/multi-purpose-box-pen-holder-toothbrush-holder/"}]}]}</script>
     <link rel="icon" href="../../../images/spider-fevicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="../../../images/spider-fevicon.svg">
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="../../../styles.css">
-    <link rel="stylesheet" href="../../shop.css?v=1796222971128">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+    <link rel="stylesheet" href="../../shop.css?v=1796442227412">
+    <link rel="preload" href="../../../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../../icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;
@@ -86,7 +107,7 @@
         <div class="container">
             <div class="logo-container">
                 <a href="../../../" class="logo-link">
-                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <span class="logo-text"><span class="logo-word">Layer</span><span class="logo-word">Weaver</span></span>
                 </a>
                 <a href="../../collections/christmas/" class="logo-christmas-ribbon">Christmas gifts 🎄</a>
@@ -94,7 +115,7 @@
             <div class="search-container" data-index-url="../../search-index.json" data-products-url="../../products/">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" spellcheck="false">
+                    <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off" spellcheck="false">
                     <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="search-dropdown" role="listbox"></div>
@@ -107,7 +128,7 @@
     <div class="header-spacer"></div>
     
     <div class="shop-trust-strip">
-        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
+        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
     </div>
 
     <section class="product-page">
@@ -118,79 +139,79 @@
                 <a href="../../">Shop</a>
                 <span>›</span><a href="../../collections/dino-skeletons/">Dinosaurs & Prehistoric</a>
                 <span>›</span>
-                <span>Multi Purpose Dino Box (pen Holder, Toothbrush Holder)</span>
+                <span>Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)</span>
             </nav>
 
             <div class="product-layout">
                 <div class="product-images">
                     <div class="main-image-wrap">
-                        <img id="main-image" src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1600" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=800 800w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1100 1100w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1600 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 550px" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Yellow" fetchpriority="high">
+                        <img id="main-image" src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1600" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=800 800w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1100 1100w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1600 1600w" sizes="(max-width: 768px) calc(100vw - 40px), 550px" width="941" height="1672" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Yellow" fetchpriority="high">
                         <video id="main-video" style="display:none" autoplay muted loop playsinline controls></video>
                         <iframe id="main-iframe" style="display:none" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
                     </div>
                     <div class="thumbnails">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Yellow"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=160" width="160" height="284" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Yellow"
              class="thumbnail active"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-2.png?v=1783875095&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48086129967326"
              data-price="₹399"
              data-variant-title="Yellow"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-1.png?v=1783875094&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Green"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-1.png?v=1783875094&width=160" width="160" height="213" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Green"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-1.png?v=1783875094&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48086130000094"
              data-price="₹399"
              data-variant-title="Green"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-6.png?v=1783875100&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Pink"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-6.png?v=1783875100&width=160" width="160" height="240" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Pink"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-6.png?v=1783875100&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48086129836254"
              data-price="₹399"
              data-variant-title="Pink"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-9.png?v=1783875104&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Purple"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-9.png?v=1783875104&width=160" width="160" height="240" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Purple"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-9.png?v=1783875104&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48086129869022"
              data-price="₹399"
              data-variant-title="Purple"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-5.png?v=1783875099&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Orange"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-5.png?v=1783875099&width=160" width="160" height="240" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Orange"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-5.png?v=1783875099&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48086129803486"
              data-price="₹399"
              data-variant-title="Orange"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-7.png?v=1783875101&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Red"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-7.png?v=1783875101&width=160" width="160" height="240" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Red"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-7.png?v=1783875101&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48086129901790"
              data-price="₹399"
              data-variant-title="Red"
              loading="lazy">
-        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-8.png?v=1783875102&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Blue"
+        <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-8.png?v=1783875102&width=160" width="160" height="240" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Blue"
              class="thumbnail"
              data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-8.png?v=1783875102&width=1600"
              data-variant-gid="gid://shopify/ProductVariant/48086129934558"
              data-price="₹399"
              data-variant-title="Blue"
              loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-1.jpg?v=1793473804&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Real photo, unedited, of Multi purpose Dino box (pen holder, toothbrush holder)"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-1.jpg?v=1793473804&width=160" width="160" height="195" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Real photo, unedited, of Multi purpose Dino box (pen holder, toothbrush holder)"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-1.jpg?v=1793473804&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-2.jpg?v=1793473809&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder) - Real photo, unedited, of Multi purpose Dino box (pen holder, toothbrush holder)"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-2.jpg?v=1793473809&width=160" width="160" height="194" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder) - Real photo, unedited, of Multi purpose Dino box (pen holder, toothbrush holder)"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-real-2.jpg?v=1793473809&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-3.png?v=1783875096&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder)"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-3.png?v=1783875096&width=160" width="160" height="213" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-3.png?v=1783875096&width=1600" loading="lazy">
-          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-4.png?v=1783875097&width=300" alt="Multi Purpose Dino Box (pen Holder, Toothbrush Holder)"
+          <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-4.png?v=1783875097&width=160" width="160" height="284" alt="Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)"
                class="thumbnail" data-full-src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/multi-purpose-box-pen-holder-toothbrush-holder-4.png?v=1783875097&width=1600" loading="lazy"></div>
                     
                 </div>
 
                 <div class="product-details">
-                    <h1>Multi Purpose Dino Box (pen Holder, Toothbrush Holder)</h1>
+                    <h1>Multi Purpose Dino Box (Pen Holder, Toothbrush Holder)</h1>
                     <div class="product-stars product-stars--lg">
     <span class="stars-visual" style="--pct:100.0%"></span>
     <span class="review-count">5.0 (2)</span>
@@ -384,7 +405,7 @@
       <div class="shop-product-card">
           <a href="../../products/hoodie-pen-pot/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/hoodie-pen-pot-1.png?v=1783875047&width=500" alt="Hoodie Pen Pot" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/hoodie-pen-pot-1.png?v=1783875047&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/hoodie-pen-pot-1.png?v=1783875047&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/hoodie-pen-pot-1.png?v=1783875047&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/hoodie-pen-pot-1.png?v=1783875047&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/hoodie-pen-pot-1.png?v=1783875047&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/hoodie-pen-pot-1.png?v=1783875047&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Hoodie Pen Pot" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -474,7 +495,7 @@
       <div class="shop-product-card">
           <a href="../../products/hoodie-pen-pot-with-personalisation/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=500" alt="Hoodie Pen Pot With Personalisation" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Hoodie Pen Pot With Personalisation" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -560,7 +581,7 @@
       <div class="shop-product-card">
           <a href="../../products/lotus-led-tea-light-holder/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=500" alt="Lotus LED Tea Light Holder" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_12_15_49AM.png?v=1790621301&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Lotus LED Tea Light Holder" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -617,7 +638,7 @@
       <div class="shop-product-card">
           <a href="../../products/lip-balm-holder-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=500" alt="Lip Balm Holder Keychain - Lip balm holder keychains in pink and purple" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="439" alt="Lip Balm Holder Keychain - Lip balm holder keychains in pink and purple" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -647,7 +668,7 @@
       <div class="shop-product-card">
           <a href="../../products/sculptural-flame-led-tea-light-holder/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_03_37_08PM.png?v=1790677454&width=500" alt="Sculptural Flame LED Tea Light Holder" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_03_37_08PM.png?v=1790677454&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_03_37_08PM.png?v=1790677454&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_03_37_08PM.png?v=1790677454&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_03_37_08PM.png?v=1790677454&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_03_37_08PM.png?v=1790677454&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productSep29_2026_03_37_08PM.png?v=1790677454&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Sculptural Flame LED Tea Light Holder" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -695,8 +716,8 @@
         </div>
         </div>
 
-        <div id="review-lightbox" class="review-lightbox" onclick="closeReviewLightbox()">
-            <div class="review-lightbox-content" onclick="event.stopPropagation()">
+        <div id="review-lightbox" class="review-lightbox">
+            <div class="review-lightbox-content">
                 <button type="button" class="review-lightbox-close" aria-label="Close" onclick="closeReviewLightbox()">&times;</button>
                 <img id="review-lightbox-img" src="" alt="Customer review photo">
                 <div id="review-lightbox-caption" class="review-lightbox-caption">
@@ -713,7 +734,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <div class="footer-text">
                         <h2>LayerWeaver</h2>
                         <p>3D printed gifts and decor · Pune, India</p>
@@ -723,7 +744,8 @@
                     <a href="../../../">Home</a>
                     <a href="../../../shop/">Shop</a>
                     <a href="../../../gallery/">Gallery</a>
-                    <a href="../../../workshop/">Workshops</a>
+                    <a href="../../../services/on-demand/">Custom Printing</a>
+                    <a href="../../../services/3d-design/">3D Design</a>
                     <a href="../../../#about">About</a>
                     <a href="../../../connect/">Contact Us</a>
                     <a href="../../../faq/">FAQ</a>
@@ -772,6 +794,10 @@
             const lightbox = document.getElementById('review-lightbox');
             if (lightbox) lightbox.classList.remove('review-lightbox--open');
         }
+        // a click on the dark backdrop (not on the photo or caption) closes it
+        document.getElementById('review-lightbox')?.addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeReviewLightbox();
+        });
 
         // "See all reviews" in the photos row: show the whole list (what the Show all button does), then
         // scroll to the section (the href stays as a no-script fallback).
@@ -784,7 +810,7 @@
             section.scrollIntoView({ behavior: 'smooth', block: 'start' });   // keeps scroll-margin-top (header offset)
         }));
 
-        document.querySelectorAll('.review-pictures img, .review-strip-photo').forEach(el => {
+        document.querySelectorAll('.review-picture, .review-strip-photo').forEach(el => {
             el.addEventListener('click', () => {
                 const d = el.dataset;
                 openReviewLightbox(d.full, parseInt(d.rating, 10), d.name, d.body);
@@ -875,7 +901,9 @@
 
         // Preselect the variant named in the URL (e.g. shared/bookmarked link), if any.
         (function() {
-            const wantedId = new URLSearchParams(location.search).get('variant');
+            // ?variant= (shared links, history.replaceState) or #variant= (collection add-on cards).
+            const wantedId = new URLSearchParams(location.search).get('variant')
+                          || new URLSearchParams(location.hash.slice(1)).get('variant');
             if (!wantedId) return;
             const btn = document.querySelector(`.variant-btn[data-variant-id="${wantedId}"]`);
             if (btn) selectVariantBtn(btn, false);
@@ -973,12 +1001,12 @@
         });
     </script>
     <script>window.LW_SWATCHES = {"multi-purpose-box-pen-holder-toothbrush-holder":{"Yellow":"#ffe500","Green":"#05aa3d","Pink":"#ffc0cb","Purple":"#a54dcf","Orange":"#ff8a00","Red":"#f61f1f","Blue":"#005bd3"}};</script>
-    <script src="../../auth.js?v=1796222971128"></script>
-    <script src="/holiday.js?v=1796222971128"></script>
-    <script src="../../promise-row.js?v=1796222971128"></script>
-    <script src="../../cart.js?v=1796222971128"></script>
-    <script src="../../search.js?v=1796222971128"></script>
-    <script src="../../wishlist.js?v=1796222971128"></script>
+    <script src="../../auth.js?v=1796442227412"></script>
+    <script src="/holiday.js?v=1796442227412"></script>
+    <script src="../../promise-row.js?v=1796442227412"></script>
+    <script src="../../cart.js?v=1796442227412"></script>
+    <script src="../../search.js?v=1796442227412"></script>
+    <script src="../../wishlist.js?v=1796442227412"></script>
     <script src="../../../script.js"></script>
 </body>
 </html>

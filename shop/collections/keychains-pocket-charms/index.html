@@ -4,7 +4,6 @@
     
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -17,41 +16,63 @@
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keychains & Pocket Charms – LayerWeaver | Pune, India</title>
+    <title>Keychains &amp; Pocket Charms | LayerWeaver | Pune, India</title>
     <meta name="description" content="Tiny in size, big in surprise, our 3D printed keychains are playful little prizes.">
-    <meta property="og:title" content="Keychains & Pocket Charms – LayerWeaver | Pune, India">
+    <meta property="og:title" content="Keychains &amp; Pocket Charms | LayerWeaver | Pune, India">
     <meta property="og:description" content="Tiny in size, big in surprise, our 3D printed keychains are playful little prizes.">
     <meta property="og:url" content="https://www.layerweaver.com/shop/collections/keychains-pocket-charms/">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.layerweaver.com/shop/collections/keychains-pocket-charms/">
     <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0784/9404/0286/collections/ChatGPT_Image_Apr_29_2026_11_56_03_AM.png?v=1777443989&width=1200">
-    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://www.layerweaver.com/shop/collections/keychains-pocket-charms/#webpage","url":"https://www.layerweaver.com/shop/collections/keychains-pocket-charms/","name":"Keychains & Pocket Charms","description":"Tiny in size, big in surprise, our 3D printed keychains are playful little prizes.","isPartOf":{"@id":"https://www.layerweaver.com/#website"},"breadcrumb":{"@id":"https://www.layerweaver.com/shop/collections/keychains-pocket-charms/#breadcrumb"},"mainEntity":{"@id":"https://www.layerweaver.com/shop/collections/keychains-pocket-charms/#products"}},{"@type":"BreadcrumbList","@id":"https://www.layerweaver.com/shop/collections/keychains-pocket-charms/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Keychains & Pocket Charms","item":"https://www.layerweaver.com/shop/collections/keychains-pocket-charms/"}]},{"@type":"ItemList","@id":"https://www.layerweaver.com/shop/collections/keychains-pocket-charms/#products","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.layerweaver.com/shop/products/bunny-keychain/"},{"@type":"ListItem","position":2,"url":"https://www.layerweaver.com/shop/products/cat-cable-clip/"},{"@type":"ListItem","position":3,"url":"https://www.layerweaver.com/shop/products/personalized-number-plate-keychain/"},{"@type":"ListItem","position":4,"url":"https://www.layerweaver.com/shop/products/custom-name-keyring/"},{"@type":"ListItem","position":5,"url":"https://www.layerweaver.com/shop/products/single-key-keyboard/"},{"@type":"ListItem","position":6,"url":"https://www.layerweaver.com/shop/products/cubone-keychain/"},{"@type":"ListItem","position":7,"url":"https://www.layerweaver.com/shop/products/coffee-mug-clicker-one-piece-red-or-white-mug/"},{"@type":"ListItem","position":8,"url":"https://www.layerweaver.com/shop/products/die-cast-car-garage-key-hanger/"},{"@type":"ListItem","position":9,"url":"https://www.layerweaver.com/shop/products/lip-balm-holder-keychain/"},{"@type":"ListItem","position":10,"url":"https://www.layerweaver.com/shop/products/cupcake-clicker-one-piece/"},{"@type":"ListItem","position":11,"url":"https://www.layerweaver.com/shop/products/monstera-keychain/"},{"@type":"ListItem","position":12,"url":"https://www.layerweaver.com/shop/products/wasd-mechanical-keycap-keychain/"}]}]}</script>
     <link rel="icon" href="../../../images/spider-fevicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="../../../images/spider-fevicon.svg">
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="../../../styles.css">
-    <link rel="stylesheet" href="../../shop.css?v=1796222971128">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+    <link rel="stylesheet" href="../../shop.css?v=1796442227412">
+    <link rel="preload" href="../../../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../../icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;
@@ -86,7 +107,7 @@
         <div class="container">
             <div class="logo-container">
                 <a href="../../../" class="logo-link">
-                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <span class="logo-text"><span class="logo-word">Layer</span><span class="logo-word">Weaver</span></span>
                 </a>
                 <a href="../../collections/christmas/" class="logo-christmas-ribbon">Christmas gifts 🎄</a>
@@ -94,7 +115,7 @@
             <div class="search-container" data-index-url="../../search-index.json" data-products-url="../../products/">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" spellcheck="false">
+                    <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off" spellcheck="false">
                     <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="search-dropdown" role="listbox"></div>
@@ -107,7 +128,7 @@
     <div class="header-spacer"></div>
     
     <div class="shop-trust-strip">
-        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
+        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
     </div>
 
     <section class="collection-topbar">
@@ -191,7 +212,7 @@
           <div class="mobile-inline-search" data-index-url="../../search-index.json" data-products-url="../../products/">
               <div class="search-bar">
                   <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                  <input type="search" class="search-input" placeholder="Search…" autocomplete="off" spellcheck="false">
+                  <input type="search" class="search-input" placeholder="Search…" aria-label="Search products" autocomplete="off" spellcheck="false">
                   <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
               </div>
               <div class="search-dropdown" role="listbox"></div>
@@ -205,19 +226,19 @@
     <div class="collection-banner">
         <div class="banner-collage">
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=800" alt="Die-cast car Garage key hanger" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=800 800w" sizes="(max-width: 768px) 176px, 254px" width="400" height="410" alt="Die-cast car Garage key hanger" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=800" alt="Lip balm holder keychains in pink and purple" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=800 800w" sizes="(max-width: 768px) 164px, 237px" width="400" height="439" alt="Lip balm holder keychains in pink and purple" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=800" alt="Cupcake Clicker (One piece)" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=800 800w" sizes="(max-width: 768px) 146px, 232px" width="400" height="533" alt="Cupcake Clicker (One piece)" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=800" alt="Monstera Keychain" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=800 800w" sizes="(max-width: 768px) 146px, 232px" width="400" height="533" alt="Monstera Keychain" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=800" alt="WASD Mechanical Keycap Keychain" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=800 800w" sizes="(max-width: 768px) 320px, 462px" width="400" height="225" alt="WASD Mechanical Keycap Keychain" loading="lazy">
             </div>
         </div>
         <div class="collection-banner-overlay">
@@ -235,7 +256,7 @@
       <div class="shop-product-card">
           <a href="../../products/bunny-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=500" alt="Bunny Keychain" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/bunny-keychain-1.png?v=1783875042&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Bunny Keychain" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -271,7 +292,7 @@
       <div class="shop-product-card">
           <a href="../../products/cat-cable-clip/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cat-cable-clip-1.png?v=1783875129&width=500" alt="Cat Cable Clip - White Cat Figurine Cleaned Up" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cat-cable-clip-1.png?v=1783875129&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cat-cable-clip-1.png?v=1783875129&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cat-cable-clip-1.png?v=1783875129&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cat-cable-clip-1.png?v=1783875129&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cat-cable-clip-1.png?v=1783875129&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cat-cable-clip-1.png?v=1783875129&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="600" alt="Cat Cable Clip - White Cat Figurine Cleaned Up" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -307,7 +328,7 @@
       <div class="shop-product-card">
           <a href="../../products/personalized-number-plate-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=500" alt="Personalized Number Plate Keychain" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Personalized Number Plate Keychain" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -342,7 +363,7 @@
       <div class="shop-product-card">
           <a href="../../products/custom-name-keyring/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=500" alt="Custom Name Keyring" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="225" alt="Custom Name Keyring" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -419,7 +440,7 @@
       <div class="shop-product-card">
           <a href="../../products/single-key-keyboard/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=500" alt="Single Key Keyboard Clicker" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="300" alt="Single Key Keyboard Clicker" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -515,7 +536,7 @@
       <div class="shop-product-card">
           <a href="../../products/cubone-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=500" alt="Cubone Skull Keychain - Kubone Skull Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cubone-keychain-1.png?v=1783875105&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Cubone Skull Keychain - Kubone Skull Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -551,7 +572,7 @@
       <div class="shop-product-card">
           <a href="../../products/coffee-mug-clicker-one-piece-red-or-white-mug/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=500" alt="Coffee Mug Clicker Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Coffee Mug Clicker Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -596,7 +617,7 @@
       <div class="shop-product-card">
           <a href="../../products/die-cast-car-garage-key-hanger/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=500" alt="Die-cast Car Garage Key Hanger" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/die-cast-car-garage-key-hanger-1.png?v=1783875182&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="410" alt="Die-cast Car Garage Key Hanger" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -632,7 +653,7 @@
       <div class="shop-product-card">
           <a href="../../products/lip-balm-holder-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=500" alt="Lip Balm Holder Keychain - Lip balm holder keychains in pink and purple" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Floral_Keychain_Containers_with_Star_Charms.png?v=1794918279&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="439" alt="Lip Balm Holder Keychain - Lip balm holder keychains in pink and purple" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -662,7 +683,7 @@
       <div class="shop-product-card">
           <a href="../../products/cupcake-clicker-one-piece/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=500" alt="Cupcake Clicker - Cupcake Clicker (One piece)" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Cupcake Clicker - Cupcake Clicker (One piece)" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -707,7 +728,7 @@
       <div class="shop-product-card">
           <a href="../../products/monstera-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=500" alt="Monstera Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/monstera-keychain-1.png?v=1783875145&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Monstera Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -740,7 +761,7 @@
       <div class="shop-product-card">
           <a href="../../products/wasd-mechanical-keycap-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=500" alt="WASD Mechanical Keycap Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/wasd-mechanical-keycap-keychain-1.png?v=1783875184&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="225" alt="WASD Mechanical Keycap Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -775,7 +796,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <div class="footer-text">
                         <h2>LayerWeaver</h2>
                         <p>3D printed gifts and decor · Pune, India</p>
@@ -785,7 +806,8 @@
                     <a href="../../../">Home</a>
                     <a href="../../../shop/">Shop</a>
                     <a href="../../../gallery/">Gallery</a>
-                    <a href="../../../workshop/">Workshops</a>
+                    <a href="../../../services/on-demand/">Custom Printing</a>
+                    <a href="../../../services/3d-design/">3D Design</a>
                     <a href="../../../#about">About</a>
                     <a href="../../../connect/">Contact Us</a>
                     <a href="../../../faq/">FAQ</a>
@@ -805,12 +827,12 @@
         </div>
     </footer>
     <script>window.LW_SWATCHES = {"custom-name-keyring":{"Blue":"#005bd3","Pink":"#ffc0cb","Yellow":"#ffe500","Red":"#f61f1f","Purple":"#a54dcf","Orange":"#ff8a00","Green":"#05aa3d"},"single-key-keyboard":{"Green":"#05aa3d","Black":"#000000","White":"#ffffff","Orange":"#ff8a00","Pink":"#ffc0cb","Purple":"#a54dcf","Red":"#f61f1f","Blue":"#005bd3","Yellow":"#ffe500","Brown":"#9a5630"},"coffee-mug-clicker-one-piece-red-or-white-mug":{"Pink":"#ffc0cb","White":"#ffffff"},"cupcake-clicker-one-piece":{"Purple":"#a54dcf","Beige":"#ead8ab"}};</script>
-    <script src="../../auth.js?v=1796222971128"></script>
-    <script src="/holiday.js?v=1796222971128"></script>
-    <script src="../../promise-row.js?v=1796222971128"></script>
-    <script src="../../cart.js?v=1796222971128"></script>
-    <script src="../../search.js?v=1796222971128"></script>
-    <script src="../../wishlist.js?v=1796222971128"></script>
+    <script src="../../auth.js?v=1796442227412"></script>
+    <script src="/holiday.js?v=1796442227412"></script>
+    <script src="../../promise-row.js?v=1796442227412"></script>
+    <script src="../../cart.js?v=1796442227412"></script>
+    <script src="../../search.js?v=1796442227412"></script>
+    <script src="../../wishlist.js?v=1796442227412"></script>
     <script src="../../../script.js"></script>
 </body>
 </html>

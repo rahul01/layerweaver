@@ -4,7 +4,6 @@
     
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -17,41 +16,63 @@
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personalized & Name Gifts – LayerWeaver | Pune, India</title>
+    <title>Personalized &amp; Name Gifts | LayerWeaver | Pune, India</title>
     <meta name="description" content="Your name. Your plate. Your vibe. Keychains, pen pots, nameplates and signs made just for you.">
-    <meta property="og:title" content="Personalized & Name Gifts – LayerWeaver | Pune, India">
+    <meta property="og:title" content="Personalized &amp; Name Gifts | LayerWeaver | Pune, India">
     <meta property="og:description" content="Your name. Your plate. Your vibe. Keychains, pen pots, nameplates and signs made just for you.">
     <meta property="og:url" content="https://www.layerweaver.com/shop/collections/made-for-you/">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.layerweaver.com/shop/collections/made-for-you/">
     
-    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://www.layerweaver.com/shop/collections/made-for-you/#webpage","url":"https://www.layerweaver.com/shop/collections/made-for-you/","name":"Personalized & Name Gifts","description":"Your name. Your plate. Your vibe. Keychains, pen pots, nameplates and signs made just for you.","isPartOf":{"@id":"https://www.layerweaver.com/#website"},"breadcrumb":{"@id":"https://www.layerweaver.com/shop/collections/made-for-you/#breadcrumb"},"mainEntity":{"@id":"https://www.layerweaver.com/shop/collections/made-for-you/#products"}},{"@type":"BreadcrumbList","@id":"https://www.layerweaver.com/shop/collections/made-for-you/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Personalized & Name Gifts","item":"https://www.layerweaver.com/shop/collections/made-for-you/"}]},{"@type":"ItemList","@id":"https://www.layerweaver.com/shop/collections/made-for-you/#products","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.layerweaver.com/shop/products/personalized-number-plate-keychain/"},{"@type":"ListItem","position":2,"url":"https://www.layerweaver.com/shop/products/custom-name-keyring/"},{"@type":"ListItem","position":3,"url":"https://www.layerweaver.com/shop/products/personalized-pencil-topper/"},{"@type":"ListItem","position":4,"url":"https://www.layerweaver.com/shop/products/personalized-name-clicker/"},{"@type":"ListItem","position":5,"url":"https://www.layerweaver.com/shop/products/hoodie-pen-pot-with-personalisation/"},{"@type":"ListItem","position":6,"url":"https://www.layerweaver.com/shop/products/personalized-christmas-name-ornament/"},{"@type":"ListItem","position":7,"url":"https://www.layerweaver.com/shop/products/custom-photo-christmas-ornament/"},{"@type":"ListItem","position":8,"url":"https://www.layerweaver.com/shop/products/illuminated-sign-board/"},{"@type":"ListItem","position":9,"url":"https://www.layerweaver.com/shop/products/sweeping-sign-nameplate/"}]}]}</script>
     <link rel="icon" href="../../../images/spider-fevicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="../../../images/spider-fevicon.svg">
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="../../../styles.css">
-    <link rel="stylesheet" href="../../shop.css?v=1796222971128">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+    <link rel="stylesheet" href="../../shop.css?v=1796442227412">
+    <link rel="preload" href="../../../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../../icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;
@@ -86,7 +107,7 @@
         <div class="container">
             <div class="logo-container">
                 <a href="../../../" class="logo-link">
-                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <span class="logo-text"><span class="logo-word">Layer</span><span class="logo-word">Weaver</span></span>
                 </a>
                 <a href="../../collections/christmas/" class="logo-christmas-ribbon">Christmas gifts 🎄</a>
@@ -94,7 +115,7 @@
             <div class="search-container" data-index-url="../../search-index.json" data-products-url="../../products/">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" spellcheck="false">
+                    <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off" spellcheck="false">
                     <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="search-dropdown" role="listbox"></div>
@@ -107,7 +128,7 @@
     <div class="header-spacer"></div>
     
     <div class="shop-trust-strip">
-        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
+        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
     </div>
 
     <section class="collection-topbar">
@@ -191,7 +212,7 @@
           <div class="mobile-inline-search" data-index-url="../../search-index.json" data-products-url="../../products/">
               <div class="search-bar">
                   <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                  <input type="search" class="search-input" placeholder="Search…" autocomplete="off" spellcheck="false">
+                  <input type="search" class="search-input" placeholder="Search…" aria-label="Search products" autocomplete="off" spellcheck="false">
                   <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
               </div>
               <div class="search-dropdown" role="listbox"></div>
@@ -205,19 +226,19 @@
     <div class="collection-banner">
         <div class="banner-collage">
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=800" alt="Personalized & Name Gifts" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=800 800w" sizes="(max-width: 768px) 180px, 260px" width="400" height="400" alt="Personalized &amp; Name Gifts" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=800" alt="Personalized & Name Gifts" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=800 800w" sizes="(max-width: 768px) 270px, 390px" width="400" height="267" alt="Personalized &amp; Name Gifts" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=800" alt="Custom Photo Christmas Ornaments on a tree" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=800 800w" sizes="(max-width: 768px) 146px, 232px" width="400" height="533" alt="Custom Photo Christmas Ornaments on a tree" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=800" alt="Illuminated sign board" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=800 800w" sizes="(max-width: 768px) 180px, 260px" width="400" height="400" alt="Illuminated sign board" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=800" alt="Sweeping Sign - NamePlate" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=800 800w" sizes="(max-width: 768px) 239px, 345px" width="400" height="301" alt="Sweeping Sign - NamePlate" loading="lazy">
             </div>
         </div>
         <div class="collection-banner-overlay">
@@ -235,7 +256,7 @@
       <div class="shop-product-card">
           <a href="../../products/personalized-number-plate-keychain/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=500" alt="Personalized Number Plate Keychain" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-number-plate-keychain-1.png?v=1783875119&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Personalized Number Plate Keychain" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -270,7 +291,7 @@
       <div class="shop-product-card">
           <a href="../../products/custom-name-keyring/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=500" alt="Custom Name Keyring" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/custom-name-keyring-3.png?v=1783875178&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="225" alt="Custom Name Keyring" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -347,7 +368,7 @@
       <div class="shop-product-card">
           <a href="../../products/personalized-pencil-topper/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-pencil-topper-1.png?v=1783952735&width=500" alt="Personalized Pencil Topper" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-pencil-topper-1.png?v=1783952735&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-pencil-topper-1.png?v=1783952735&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-pencil-topper-1.png?v=1783952735&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-pencil-topper-1.png?v=1783952735&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-pencil-topper-1.png?v=1783952735&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/personalized-pencil-topper-1.png?v=1783952735&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Personalized Pencil Topper" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -391,7 +412,7 @@
       <div class="shop-product-card">
           <a href="../../products/personalized-name-clicker/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=500" alt="Personalized Name Clicker" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="225" alt="Personalized Name Clicker" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -426,7 +447,7 @@
       <div class="shop-product-card">
           <a href="../../products/hoodie-pen-pot-with-personalisation/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=500" alt="Hoodie Pen Pot With Personalisation" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/ChatGPT_Image_Aug_3_2026_06_21_15_PM.png?v=1785761512&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Hoodie Pen Pot With Personalisation" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -512,7 +533,7 @@
       <div class="shop-product-card">
           <a href="../../products/personalized-christmas-name-ornament/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=500" alt="Personalized Christmas Name Ornament" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/PersonalizedChristmasOrnamentsonPineBranch.png?v=1794821881&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="267" alt="Personalized Christmas Name Ornament" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -544,7 +565,7 @@
       <div class="shop-product-card">
           <a href="../../products/custom-photo-christmas-ornament/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=500" alt="Custom Photo Christmas Ornament - Custom Photo Christmas Ornaments on a tree" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Family_Photo_Ornaments_on_a_Christmas_Tree.png?v=1795755361&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Custom Photo Christmas Ornament - Custom Photo Christmas Ornaments on a tree" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -589,7 +610,7 @@
       <div class="shop-product-card">
           <a href="../../products/illuminated-sign-board/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=500" alt="Illuminated Sign Board" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/illuminated-sign-board-1.png?v=1783875166&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Illuminated Sign Board" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -621,7 +642,7 @@
       <div class="shop-product-card">
           <a href="../../products/sweeping-sign-nameplate/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=500" alt="Sweeping Sign - NamePlate" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/sweeping-sign-nameplate-2.png?v=1783875164&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="301" alt="Sweeping Sign - NamePlate" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -658,7 +679,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <div class="footer-text">
                         <h2>LayerWeaver</h2>
                         <p>3D printed gifts and decor · Pune, India</p>
@@ -668,7 +689,8 @@
                     <a href="../../../">Home</a>
                     <a href="../../../shop/">Shop</a>
                     <a href="../../../gallery/">Gallery</a>
-                    <a href="../../../workshop/">Workshops</a>
+                    <a href="../../../services/on-demand/">Custom Printing</a>
+                    <a href="../../../services/3d-design/">3D Design</a>
                     <a href="../../../#about">About</a>
                     <a href="../../../connect/">Contact Us</a>
                     <a href="../../../faq/">FAQ</a>
@@ -688,12 +710,12 @@
         </div>
     </footer>
     <script>window.LW_SWATCHES = {"custom-name-keyring":{"Blue":"#005bd3","Pink":"#ffc0cb","Yellow":"#ffe500","Red":"#f61f1f","Purple":"#a54dcf","Orange":"#ff8a00","Green":"#05aa3d"},"personalized-pencil-topper":{"Pink":"#ffc0cb","light blue":"#9bd3e8"},"hoodie-pen-pot-with-personalisation":{"Orange":"#ff8a00","Pink":"#ffc0cb","Purple":"#a54dcf","Red":"#f61f1f","Blue":"#005bd3","Yellow":"#ffe500","army green":"#4b5320","White":"#ffffff","Black":"#000000"},"custom-photo-christmas-ornament":{"Red":"#f61f1f","Gold":"#d49a06"}};</script>
-    <script src="../../auth.js?v=1796222971128"></script>
-    <script src="/holiday.js?v=1796222971128"></script>
-    <script src="../../promise-row.js?v=1796222971128"></script>
-    <script src="../../cart.js?v=1796222971128"></script>
-    <script src="../../search.js?v=1796222971128"></script>
-    <script src="../../wishlist.js?v=1796222971128"></script>
+    <script src="../../auth.js?v=1796442227412"></script>
+    <script src="/holiday.js?v=1796442227412"></script>
+    <script src="../../promise-row.js?v=1796442227412"></script>
+    <script src="../../cart.js?v=1796442227412"></script>
+    <script src="../../search.js?v=1796442227412"></script>
+    <script src="../../wishlist.js?v=1796442227412"></script>
     <script src="../../../script.js"></script>
 </body>
 </html>

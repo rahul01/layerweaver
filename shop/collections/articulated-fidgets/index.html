@@ -4,7 +4,6 @@
     
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -17,41 +16,63 @@
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fidgets & Clickers – LayerWeaver | Pune, India</title>
+    <title>Fidgets &amp; Clickers | LayerWeaver | Pune, India</title>
     <meta name="description" content="Flip, click, wobble and spin - 3D printed fidgets and clickers for restless hands at your desk or on the go.">
-    <meta property="og:title" content="Fidgets & Clickers – LayerWeaver | Pune, India">
+    <meta property="og:title" content="Fidgets &amp; Clickers | LayerWeaver | Pune, India">
     <meta property="og:description" content="Flip, click, wobble and spin - 3D printed fidgets and clickers for restless hands at your desk or on the go.">
     <meta property="og:url" content="https://www.layerweaver.com/shop/collections/articulated-fidgets/">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://www.layerweaver.com/shop/collections/articulated-fidgets/">
     <meta property="og:image" content="https://cdn.shopify.com/s/files/1/0784/9404/0286/collections/ChatGPT_Image_Apr_29_2026_11_34_51_AM.png?v=1777442753&width=1200">
-    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://www.layerweaver.com/shop/collections/articulated-fidgets/#webpage","url":"https://www.layerweaver.com/shop/collections/articulated-fidgets/","name":"Fidgets & Clickers","description":"Flip, click, wobble and spin - 3D printed fidgets and clickers for restless hands at your desk or on the go.","isPartOf":{"@id":"https://www.layerweaver.com/#website"},"breadcrumb":{"@id":"https://www.layerweaver.com/shop/collections/articulated-fidgets/#breadcrumb"},"mainEntity":{"@id":"https://www.layerweaver.com/shop/collections/articulated-fidgets/#products"}},{"@type":"BreadcrumbList","@id":"https://www.layerweaver.com/shop/collections/articulated-fidgets/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.layerweaver.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.layerweaver.com/shop/"},{"@type":"ListItem","position":3,"name":"Fidgets & Clickers","item":"https://www.layerweaver.com/shop/collections/articulated-fidgets/"}]},{"@type":"ItemList","@id":"https://www.layerweaver.com/shop/collections/articulated-fidgets/#products","numberOfItems":17,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.layerweaver.com/shop/products/articulated-cute-spider/"},{"@type":"ListItem","position":2,"url":"https://www.layerweaver.com/shop/products/cute-wobble-penguin-desk-toy/"},{"@type":"ListItem","position":3,"url":"https://www.layerweaver.com/shop/products/single-key-keyboard/"},{"@type":"ListItem","position":4,"url":"https://www.layerweaver.com/shop/products/cone-fidget/"},{"@type":"ListItem","position":5,"url":"https://www.layerweaver.com/shop/products/infinity-cube/"},{"@type":"ListItem","position":6,"url":"https://www.layerweaver.com/shop/products/coffee-mug-clicker-one-piece-red-or-white-mug/"},{"@type":"ListItem","position":7,"url":"https://www.layerweaver.com/shop/products/articulated-octopus/"},{"@type":"ListItem","position":8,"url":"https://www.layerweaver.com/shop/products/personalized-name-clicker/"},{"@type":"ListItem","position":9,"url":"https://www.layerweaver.com/shop/products/wobble-santa/"},{"@type":"ListItem","position":10,"url":"https://www.layerweaver.com/shop/products/tetris-balance-game/"},{"@type":"ListItem","position":11,"url":"https://www.layerweaver.com/shop/products/cupcake-clicker-one-piece/"},{"@type":"ListItem","position":12,"url":"https://www.layerweaver.com/shop/products/wobble-cat-lazy-black-cat-on-a-ball/"},{"@type":"ListItem","position":13,"url":"https://www.layerweaver.com/shop/products/santa-hat-spiral-fidget/"},{"@type":"ListItem","position":14,"url":"https://www.layerweaver.com/shop/products/snowman-clicker/"},{"@type":"ListItem","position":15,"url":"https://www.layerweaver.com/shop/products/wobble-snowman/"},{"@type":"ListItem","position":16,"url":"https://www.layerweaver.com/shop/products/snowman-with-articulated-legs/"},{"@type":"ListItem","position":17,"url":"https://www.layerweaver.com/shop/products/skull-brain-clicker-keychain/"}]}]}</script>
     <link rel="icon" href="../../../images/spider-fevicon.svg" type="image/svg+xml">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="../../../images/spider-fevicon.svg">
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="../../../styles.css">
-    <link rel="stylesheet" href="../../shop.css?v=1796222971128">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+    <link rel="stylesheet" href="../../shop.css?v=1796442227412">
+    <link rel="preload" href="../../../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../../icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;
@@ -86,7 +107,7 @@
         <div class="container">
             <div class="logo-container">
                 <a href="../../../" class="logo-link">
-                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <span class="logo-text"><span class="logo-word">Layer</span><span class="logo-word">Weaver</span></span>
                 </a>
                 <a href="../../collections/christmas/" class="logo-christmas-ribbon">Christmas gifts 🎄</a>
@@ -94,7 +115,7 @@
             <div class="search-container" data-index-url="../../search-index.json" data-products-url="../../products/">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="search" class="search-input" placeholder="Search products…" autocomplete="off" spellcheck="false">
+                    <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off" spellcheck="false">
                     <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="search-dropdown" role="listbox"></div>
@@ -107,7 +128,7 @@
     <div class="header-spacer"></div>
     
     <div class="shop-trust-strip">
-        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../workshop/"><i class="fa-solid fa-chalkboard-user" style="color:#FF7043"></i> 3D Printing Workshops for All Ages</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
+        <div class="trust-marquee-track"><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../shipping-policy/"><i class="fa-solid fa-truck-fast" style="color:#2196F3"></i> Free Shipping Above ₹299</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../faq/#material"><i class="fa-solid fa-leaf" style="color:#4CAF50"></i> Plant-based. Printed to order in Pune.</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../return-and-exchange-policy/"><i class="fa-solid fa-rotate-left" style="color:#2196F3"></i> Easy Returns &amp; Exchanges</a><span class="trust-sep">✦</span><a class="trust-item" href="https://wa.me/917558783018" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Chat with Us on WhatsApp</a><span class="trust-sep">✦</span><a class="trust-item" href="https://instagram.com/thelayerweaver" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" style="color:#E1306C"></i> Follow Us for Exciting Builds &amp; Offers</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../#testimonials"><i class="fa-solid fa-star" style="color:#FFC107"></i> Customer Reviews</a><span class="trust-sep">✦</span><a class="trust-item" href="../../../services/on-demand/"><i class="fa-solid fa-pen-ruler" style="color:#A083D5"></i> Custom Orders Welcome</a><span class="trust-sep">✦</span></div>
     </div>
 
     <section class="collection-topbar">
@@ -191,7 +212,7 @@
           <div class="mobile-inline-search" data-index-url="../../search-index.json" data-products-url="../../products/">
               <div class="search-bar">
                   <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                  <input type="search" class="search-input" placeholder="Search…" autocomplete="off" spellcheck="false">
+                  <input type="search" class="search-input" placeholder="Search…" aria-label="Search products" autocomplete="off" spellcheck="false">
                   <button class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
               </div>
               <div class="search-dropdown" role="listbox"></div>
@@ -205,19 +226,19 @@
     <div class="collection-banner">
         <div class="banner-collage">
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=800" alt="Santa Hat Spiral Fidget" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=800 800w" sizes="(max-width: 768px) 164px, 237px" width="400" height="440" alt="Santa Hat Spiral Fidget" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=800" alt="Fidgets & Clickers" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=800 800w" sizes="(max-width: 768px) 180px, 260px" width="400" height="400" alt="Snowman Clicker" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=800" alt="Snowman with Articulated Legs" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=800 800w" sizes="(max-width: 768px) 146px, 232px" width="400" height="533" alt="Fidgets &amp; Clickers" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=800" alt="Fidgets & Clickers" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=800 800w" sizes="(max-width: 768px) 146px, 232px" width="400" height="533" alt="Snowman with Articulated Legs" loading="lazy">
             </div>
             <div class="banner-cell">
-                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=800" alt="Wobble Cat, black cat lying on a yellow ball" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=150 150w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=800 800w" sizes="(max-width: 768px) 158px, 232px" width="400" height="457" alt="Fidgets &amp; Clickers" loading="lazy">
             </div>
         </div>
         <div class="collection-banner-overlay">
@@ -235,7 +256,7 @@
       <div class="shop-product-card">
           <a href="../../products/articulated-cute-spider/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-cute-spider-1.png?v=1783951621&width=500" alt="Articulated Cute Spider" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-cute-spider-1.png?v=1783951621&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-cute-spider-1.png?v=1783951621&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-cute-spider-1.png?v=1783951621&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-cute-spider-1.png?v=1783951621&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-cute-spider-1.png?v=1783951621&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-cute-spider-1.png?v=1783951621&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Articulated Cute Spider" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -283,7 +304,7 @@
       <div class="shop-product-card">
           <a href="../../products/cute-wobble-penguin-desk-toy/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Jul_18_2026_07_11_05_PM.png?v=1784386654&width=500" alt="Cute Wobble Penguin Desk Toy" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Jul_18_2026_07_11_05_PM.png?v=1784386654&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Jul_18_2026_07_11_05_PM.png?v=1784386654&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Jul_18_2026_07_11_05_PM.png?v=1784386654&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Jul_18_2026_07_11_05_PM.png?v=1784386654&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Jul_18_2026_07_11_05_PM.png?v=1784386654&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Jul_18_2026_07_11_05_PM.png?v=1784386654&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Cute Wobble Penguin Desk Toy" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -367,7 +388,7 @@
       <div class="shop-product-card">
           <a href="../../products/single-key-keyboard/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=500" alt="Single Key Keyboard Clicker" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/single-key-keyboard-1.png?v=1783875128&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="300" alt="Single Key Keyboard Clicker" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -463,7 +484,7 @@
       <div class="shop-product-card">
           <a href="../../products/cone-fidget/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cone-fidget-1.png?v=1783875026&width=500" alt="Cone Fidget" loading="eager" fetchpriority="high">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cone-fidget-1.png?v=1783875026&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cone-fidget-1.png?v=1783875026&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cone-fidget-1.png?v=1783875026&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cone-fidget-1.png?v=1783875026&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cone-fidget-1.png?v=1783875026&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cone-fidget-1.png?v=1783875026&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Cone Fidget" loading="eager" fetchpriority="high">
                   
                   
                   <button class="wishlist-btn"
@@ -499,7 +520,7 @@
       <div class="shop-product-card">
           <a href="../../products/infinity-cube/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/infinity-cube-1.png?v=1783875076&width=500" alt="Infinity Cube" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/infinity-cube-1.png?v=1783875076&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/infinity-cube-1.png?v=1783875076&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/infinity-cube-1.png?v=1783875076&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/infinity-cube-1.png?v=1783875076&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/infinity-cube-1.png?v=1783875076&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/infinity-cube-1.png?v=1783875076&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Infinity Cube" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -535,7 +556,7 @@
       <div class="shop-product-card">
           <a href="../../products/coffee-mug-clicker-one-piece-red-or-white-mug/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=500" alt="Coffee Mug Clicker Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/coffee-mug-clicker-one-piece-red-or-white-mug-1.png?v=1783875034&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Coffee Mug Clicker Keychain" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -580,7 +601,7 @@
       <div class="shop-product-card">
           <a href="../../products/articulated-octopus/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-octopus-1.jpg?v=1783875085&width=500" alt="Articulated Octopus" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-octopus-1.jpg?v=1783875085&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-octopus-1.jpg?v=1783875085&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-octopus-1.jpg?v=1783875085&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-octopus-1.jpg?v=1783875085&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-octopus-1.jpg?v=1783875085&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/articulated-octopus-1.jpg?v=1783875085&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Articulated Octopus" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -634,7 +655,7 @@
       <div class="shop-product-card">
           <a href="../../products/personalized-name-clicker/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=500" alt="Personalized Name Clicker" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/productAug4_2026_06_20_09PM.png?v=1785847862&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="225" alt="Personalized Name Clicker" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -667,9 +688,45 @@
       </div>
 
       <div class="shop-product-card">
+          <a href="../../products/wobble-santa/" class="product-card-link">
+              <div class="product-image-wrap">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Wobble Santa" loading="lazy">
+                  
+                  
+                  <button class="wishlist-btn"
+                          data-handle="wobble-santa"
+                          data-title="Wobble Santa"
+                          data-price="₹599"
+                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026"
+                          data-url="https://www.layerweaver.com/shop/products/wobble-santa/"
+                          aria-label="Add to wishlist">
+                      <i class="fa-regular fa-heart"></i>
+                  </button>
+              </div>
+              <div class="product-card-info">
+                  <h3>Wobble Santa</h3>
+                  <div class="product-stars product-stars--sm">
+    <span class="stars-visual" style="--pct:80.0%"></span>
+    <span class="review-count">4.0 (1)</span>
+  </div>
+                  <p class="product-price">₹599</p>
+              </div>
+          </a>
+          <div class="product-card-actions">
+                  
+                  <div class="product-card-actions-row">
+                      <button class="listing-add-to-cart"
+                                 data-variant-gid="gid://shopify/ProductVariant/49448431943902">
+                                 Add to Cart
+                             </button>
+                  </div>
+              </div>
+      </div>
+
+      <div class="shop-product-card">
           <a href="../../products/tetris-balance-game/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/tetris-balance-game-1.png?v=1783875121&width=500" alt="Tetris Balance Game" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/tetris-balance-game-1.png?v=1783875121&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/tetris-balance-game-1.png?v=1783875121&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/tetris-balance-game-1.png?v=1783875121&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/tetris-balance-game-1.png?v=1783875121&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/tetris-balance-game-1.png?v=1783875121&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/tetris-balance-game-1.png?v=1783875121&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="301" alt="Tetris Balance Game" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -702,7 +759,7 @@
       <div class="shop-product-card">
           <a href="../../products/cupcake-clicker-one-piece/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=500" alt="Cupcake Clicker - Cupcake Clicker (One piece)" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/cupcake-clicker-one-piece-1.png?v=1783875030&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Cupcake Clicker - Cupcake Clicker (One piece)" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -745,68 +802,32 @@
       </div>
 
       <div class="shop-product-card">
-          <a href="../../products/wobble-santa/" class="product-card-link">
+          <a href="../../products/wobble-cat-lazy-black-cat-on-a-ball/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026&width=500" alt="Wobble Santa" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="366" alt="Wobble Cat: Lazy Black Cat On A Ball - Wobble Cat, black cat lying on a yellow ball" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
-                          data-handle="wobble-santa"
-                          data-title="Wobble Santa"
-                          data-price="₹599"
-                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cute3DPrintedSantaFigure.png?v=1794762026"
-                          data-url="https://www.layerweaver.com/shop/products/wobble-santa/"
+                          data-handle="wobble-cat-lazy-black-cat-on-a-ball"
+                          data-title="Wobble Cat: Lazy Black Cat on a Ball"
+                          data-price="₹499"
+                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749"
+                          data-url="https://www.layerweaver.com/shop/products/wobble-cat-lazy-black-cat-on-a-ball/"
                           aria-label="Add to wishlist">
                       <i class="fa-regular fa-heart"></i>
                   </button>
               </div>
               <div class="product-card-info">
-                  <h3>Wobble Santa</h3>
-                  <div class="product-stars product-stars--sm">
-    <span class="stars-visual" style="--pct:80.0%"></span>
-    <span class="review-count">4.0 (1)</span>
-  </div>
-                  <p class="product-price">₹599</p>
+                  <h3>Wobble Cat: Lazy Black Cat On A Ball</h3>
+                  
+                  <p class="product-price">₹499</p>
               </div>
           </a>
           <div class="product-card-actions">
                   
                   <div class="product-card-actions-row">
                       <button class="listing-add-to-cart"
-                                 data-variant-gid="gid://shopify/ProductVariant/49448431943902">
-                                 Add to Cart
-                             </button>
-                  </div>
-              </div>
-      </div>
-
-      <div class="shop-product-card">
-          <a href="../../products/snowman-clicker/" class="product-card-link">
-              <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=500" alt="Snowman Clicker" loading="lazy">
-                  
-                  
-                  <button class="wishlist-btn"
-                          data-handle="snowman-clicker"
-                          data-title="Snowman Clicker"
-                          data-price="₹349"
-                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261"
-                          data-url="https://www.layerweaver.com/shop/products/snowman-clicker/"
-                          aria-label="Add to wishlist">
-                      <i class="fa-regular fa-heart"></i>
-                  </button>
-              </div>
-              <div class="product-card-info">
-                  <h3>Snowman Clicker</h3>
-                  
-                  <p class="product-price">₹349</p>
-              </div>
-          </a>
-          <div class="product-card-actions">
-                  
-                  <div class="product-card-actions-row">
-                      <button class="listing-add-to-cart"
-                                 data-variant-gid="gid://shopify/ProductVariant/49340174827742">
+                                 data-variant-gid="gid://shopify/ProductVariant/49523992953054">
                                  Add to Cart
                              </button>
                   </div>
@@ -816,7 +837,7 @@
       <div class="shop-product-card">
           <a href="../../products/santa-hat-spiral-fidget/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=500" alt="Santa Hat Spiral Fidget" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Red-and-White_Spiral_Sculptures.png?v=1795109061&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="440" alt="Santa Hat Spiral Fidget" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -847,68 +868,32 @@
       </div>
 
       <div class="shop-product-card">
-          <a href="../../products/skull-brain-clicker-keychain/" class="product-card-link">
+          <a href="../../products/snowman-clicker/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=500" alt="Skull Brain Clicker Keychain" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="400" alt="Snowman Clicker" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
-                          data-handle="skull-brain-clicker-keychain"
-                          data-title="Skull Brain Clicker Keychain"
-                          data-price="₹250"
-                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332"
-                          data-url="https://www.layerweaver.com/shop/products/skull-brain-clicker-keychain/"
+                          data-handle="snowman-clicker"
+                          data-title="Snowman Clicker"
+                          data-price="₹349"
+                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Minimal_Aqua-Hatted_Snowman_Figurine.png?v=1793442261"
+                          data-url="https://www.layerweaver.com/shop/products/snowman-clicker/"
                           aria-label="Add to wishlist">
                       <i class="fa-regular fa-heart"></i>
                   </button>
               </div>
               <div class="product-card-info">
-                  <h3>Skull Brain Clicker Keychain</h3>
+                  <h3>Snowman Clicker</h3>
                   
-                  <p class="product-price">₹250</p>
+                  <p class="product-price">₹349</p>
               </div>
           </a>
           <div class="product-card-actions">
                   
                   <div class="product-card-actions-row">
                       <button class="listing-add-to-cart"
-                                 data-variant-gid="gid://shopify/ProductVariant/48801253032158">
-                                 Add to Cart
-                             </button>
-                  </div>
-              </div>
-      </div>
-
-      <div class="shop-product-card">
-          <a href="../../products/snowman-with-articulated-legs/" class="product-card-link">
-              <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=500" alt="Snowman With Articulated Legs" loading="lazy">
-                  
-                  
-                  <button class="wishlist-btn"
-                          data-handle="snowman-with-articulated-legs"
-                          data-title="Snowman with Articulated Legs"
-                          data-price="₹449"
-                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439"
-                          data-url="https://www.layerweaver.com/shop/products/snowman-with-articulated-legs/"
-                          aria-label="Add to wishlist">
-                      <i class="fa-regular fa-heart"></i>
-                  </button>
-              </div>
-              <div class="product-card-info">
-                  <h3>Snowman With Articulated Legs</h3>
-                  <div class="product-stars product-stars--sm">
-    <span class="stars-visual" style="--pct:100.0%"></span>
-    <span class="review-count">5.0 (1)</span>
-  </div>
-                  <p class="product-price">₹449</p>
-              </div>
-          </a>
-          <div class="product-card-actions">
-                  
-                  <div class="product-card-actions-row">
-                      <button class="listing-add-to-cart"
-                                 data-variant-gid="gid://shopify/ProductVariant/49454263795934">
+                                 data-variant-gid="gid://shopify/ProductVariant/49340174827742">
                                  Add to Cart
                              </button>
                   </div>
@@ -918,7 +903,7 @@
       <div class="shop-product-card">
           <a href="../../products/wobble-snowman/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=500" alt="Wobble Snowman" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Cheerful_3D-Printed_Snowman_Figurine.png?v=1794762241&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Wobble Snowman" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
@@ -952,32 +937,68 @@
       </div>
 
       <div class="shop-product-card">
-          <a href="../../products/wobble-cat-lazy-black-cat-on-a-ball/" class="product-card-link">
+          <a href="../../products/snowman-with-articulated-legs/" class="product-card-link">
               <div class="product-image-wrap">
-                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749&width=500" alt="Wobble Cat: Lazy Black Cat On A Ball - Wobble Cat, black cat lying on a yellow ball" loading="lazy">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="533" alt="Snowman With Articulated Legs" loading="lazy">
                   
                   
                   <button class="wishlist-btn"
-                          data-handle="wobble-cat-lazy-black-cat-on-a-ball"
-                          data-title="Wobble Cat: Lazy Black Cat on a Ball"
-                          data-price="₹499"
-                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Black_Cat_Draped_Over_Yellow_Ball.png?v=1795975749"
-                          data-url="https://www.layerweaver.com/shop/products/wobble-cat-lazy-black-cat-on-a-ball/"
+                          data-handle="snowman-with-articulated-legs"
+                          data-title="Snowman with Articulated Legs"
+                          data-price="₹449"
+                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Snowman_Figurine_on_Kraft_Box.png?v=1794839439"
+                          data-url="https://www.layerweaver.com/shop/products/snowman-with-articulated-legs/"
                           aria-label="Add to wishlist">
                       <i class="fa-regular fa-heart"></i>
                   </button>
               </div>
               <div class="product-card-info">
-                  <h3>Wobble Cat: Lazy Black Cat On A Ball</h3>
-                  
-                  <p class="product-price">₹499</p>
+                  <h3>Snowman With Articulated Legs</h3>
+                  <div class="product-stars product-stars--sm">
+    <span class="stars-visual" style="--pct:100.0%"></span>
+    <span class="review-count">5.0 (1)</span>
+  </div>
+                  <p class="product-price">₹449</p>
               </div>
           </a>
           <div class="product-card-actions">
                   
                   <div class="product-card-actions-row">
                       <button class="listing-add-to-cart"
-                                 data-variant-gid="gid://shopify/ProductVariant/49523992953054">
+                                 data-variant-gid="gid://shopify/ProductVariant/49454263795934">
+                                 Add to Cart
+                             </button>
+                  </div>
+              </div>
+      </div>
+
+      <div class="shop-product-card">
+          <a href="../../products/skull-brain-clicker-keychain/" class="product-card-link">
+              <div class="product-image-wrap">
+                  <img src="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=400" srcset="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=200 200w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=300 300w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=400 400w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=600 600w, https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332&width=800 800w" sizes="(max-width: 480px) 50vw, (max-width: 768px) 48vw, 380px" width="400" height="457" alt="Skull Brain Clicker Keychain" loading="lazy">
+                  
+                  
+                  <button class="wishlist-btn"
+                          data-handle="skull-brain-clicker-keychain"
+                          data-title="Skull Brain Clicker Keychain"
+                          data-price="₹250"
+                          data-image="https://cdn.shopify.com/s/files/1/0784/9404/0286/files/product_Sep_8_2026_01_24_52_PM.png?v=1788854332"
+                          data-url="https://www.layerweaver.com/shop/products/skull-brain-clicker-keychain/"
+                          aria-label="Add to wishlist">
+                      <i class="fa-regular fa-heart"></i>
+                  </button>
+              </div>
+              <div class="product-card-info">
+                  <h3>Skull Brain Clicker Keychain</h3>
+                  
+                  <p class="product-price">₹250</p>
+              </div>
+          </a>
+          <div class="product-card-actions">
+                  
+                  <div class="product-card-actions-row">
+                      <button class="listing-add-to-cart"
+                                 data-variant-gid="gid://shopify/ProductVariant/48801253032158">
                                  Add to Cart
                              </button>
                   </div>
@@ -992,7 +1013,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo">
+                    <img src="../../../images/layerweaver-logo-white.svg" alt="LayerWeaver Logo" class="logo" width="368" height="470">
                     <div class="footer-text">
                         <h2>LayerWeaver</h2>
                         <p>3D printed gifts and decor · Pune, India</p>
@@ -1002,7 +1023,8 @@
                     <a href="../../../">Home</a>
                     <a href="../../../shop/">Shop</a>
                     <a href="../../../gallery/">Gallery</a>
-                    <a href="../../../workshop/">Workshops</a>
+                    <a href="../../../services/on-demand/">Custom Printing</a>
+                    <a href="../../../services/3d-design/">3D Design</a>
                     <a href="../../../#about">About</a>
                     <a href="../../../connect/">Contact Us</a>
                     <a href="../../../faq/">FAQ</a>
@@ -1022,12 +1044,12 @@
         </div>
     </footer>
     <script>window.LW_SWATCHES = {"articulated-cute-spider":{"Brown":"#9a5630","Purple":"#a54dcf"},"cute-wobble-penguin-desk-toy":{"Blue":"#005bd3","Pink":"#ffc0cb","light blue":"#9bd3e8","Red":"#f61f1f","Purple":"#a54dcf","Yellow":"#ffe500","Black":"#000000","dark grey":"#808080"},"single-key-keyboard":{"Green":"#05aa3d","Black":"#000000","White":"#ffffff","Orange":"#ff8a00","Pink":"#ffc0cb","Purple":"#a54dcf","Red":"#f61f1f","Blue":"#005bd3","Yellow":"#ffe500","Brown":"#9a5630"},"coffee-mug-clicker-one-piece-red-or-white-mug":{"Pink":"#ffc0cb","White":"#ffffff"},"articulated-octopus":{"Purple":"#a54dcf","Yellow":"#ffe500","Pink":"#ffc0cb"},"cupcake-clicker-one-piece":{"Purple":"#a54dcf","Beige":"#ead8ab"}};</script>
-    <script src="../../auth.js?v=1796222971128"></script>
-    <script src="/holiday.js?v=1796222971128"></script>
-    <script src="../../promise-row.js?v=1796222971128"></script>
-    <script src="../../cart.js?v=1796222971128"></script>
-    <script src="../../search.js?v=1796222971128"></script>
-    <script src="../../wishlist.js?v=1796222971128"></script>
+    <script src="../../auth.js?v=1796442227412"></script>
+    <script src="/holiday.js?v=1796442227412"></script>
+    <script src="../../promise-row.js?v=1796442227412"></script>
+    <script src="../../cart.js?v=1796442227412"></script>
+    <script src="../../search.js?v=1796442227412"></script>
+    <script src="../../wishlist.js?v=1796442227412"></script>
     <script src="../../../script.js"></script>
 </body>
 </html>
