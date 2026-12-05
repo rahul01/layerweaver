@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -1087,12 +1087,19 @@ const COLLECTION_NAV = [
 // picks the products for that collection's banner collage and hero slide, in
 // order; without it they use the collection's last 5 products.
 // Remove an entry when its season ends.
+// Old product addresses -> current handle, for handles changed in Shopify.
+// Shopify keeps its own redirect on shop.layerweaver.com; this keeps the old
+// www.layerweaver.com/shop/products/<old>/ page as a redirect. Keep entries.
+const PRODUCT_REDIRECTS = {
+  'glowing-halloween-pumpkin-lantern-🎃': 'glowing-halloween-pumpkin-lantern', // Dec 5 2026, emoji out of the address
+};
+
 const SEASONAL_THEMES = {
   halloween: {
     theme: 'halloween',
     icon: '🎃',
     eyebrow: 'Spooky season',
-    featured: ['glowing-halloween-pumpkin-lantern-🎃', 'ghost-balloon-lamp', 'pumpkin-articulated-legs', 'articulated-cute-spider', 'skull-brain-clicker-keychain'],
+    featured: ['glowing-halloween-pumpkin-lantern', 'ghost-balloon-lamp', 'pumpkin-articulated-legs', 'articulated-cute-spider', 'skull-brain-clicker-keychain'],
   },
   christmas: {
     theme: 'christmas',
@@ -2772,6 +2779,12 @@ async function main() {
       fs.rmSync(path.join(productsDir, entry), { recursive: true, force: true });
       console.log(`Removed stale shop/products/${entry}`);
     }
+  }
+  for (const [from, to] of Object.entries(PRODUCT_REDIRECTS)) {
+    if (productHandles.has(from) || !productHandles.has(to)) continue;
+    fs.mkdirSync(path.join(productsDir, from), { recursive: true });
+    fs.writeFileSync(path.join(productsDir, from, 'index.html'), redirectPageHtml(`${SITE_URL}/shop/products/${to}/`));
+    console.log(`Wrote redirect shop/products/${from}/ -> ${to}`);
   }
   const collectionHandles = new Set(collections.map(c => c.handle));
   for (const entry of fs.readdirSync(collectionsDir)) {
