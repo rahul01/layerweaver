@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -170,6 +170,7 @@ async function fetchProducts() {
           node {
             id title handle tags productType description descriptionHtml updatedAt isGiftCard
             seo { title description }
+            category { name ancestors { name } }
             sizeField: metafield(namespace: "custom", key: "size") { value }
             priceRange {
               minVariantPrice { amount currencyCode }
@@ -642,7 +643,8 @@ function bundleComponents(product) {
 // base:     path from this file back to site root  (e.g. '../' or '../../../')
 // shopBase: path from this file back to shop/       (e.g. './'  or '../../')
 
-function headHtml(base, shopBase, { title, description, ogImage, ogUrl, structuredData }) {
+// ogType 'product' (product pages) also writes the shown price as product:price:*.
+function headHtml(base, shopBase, { title, description, ogImage, ogUrl, structuredData, ogType = 'website', ogPrice }) {
   return `
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
@@ -702,7 +704,9 @@ function headHtml(base, shopBase, { title, description, ogImage, ogUrl, structur
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
     <meta property="og:url" content="${ogUrl}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="${ogType}">${ogPrice ? `
+    <meta property="product:price:amount" content="${Number(ogPrice.amount).toFixed(2)}">
+    <meta property="product:price:currency" content="${ogPrice.currencyCode}">` : ''}
     <link rel="canonical" href="${ogUrl}">
     ${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
     ${structuredData ? `<script type="application/ld+json">${jsonLdScriptContent(structuredData)}</script>` : ''}
@@ -889,7 +893,8 @@ function collectionMetaDescription(collection, text) {
 // altText) so images aren't left with bare, non-descriptive alt text like "Red".
 function productImageAlt(product, descriptor) {
   const title = toTitleCase(product.title);
-  return descriptor && descriptor !== product.title ? `${title} - ${descriptor}` : title;
+  const label = variantLabel(descriptor);
+  return label && descriptor !== product.title ? `${title} - ${label}` : title;
 }
 
 function footerHtml(base) {
@@ -1363,6 +1368,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
                    : [{ '@type': 'ListItem', position: 3, name: toTitleCase(product.title), item: `${SITE_URL}/shop/products/${product.handle}/` }]),
   ];
 
+  const shipping = sharedShippingAndReturns(variants.map(v => v.price.amount), { pageUrl: `${SITE_URL}/shop/products/${product.handle}/` });
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -1374,8 +1380,8 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
         images: images.map(i => i.url),
         aggregateRating: reviewData?.count ? {
           '@type': 'AggregateRating',
-          ratingValue: reviewData.rating.toFixed(1),
-          reviewCount: String(reviewData.count),
+          ratingValue: Number(reviewData.rating.toFixed(1)),
+          reviewCount: reviewData.count,
         } : null,
         hasVariants,
         variants: variants.map(v => ({
@@ -1389,7 +1395,8 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
         })),
         // Google merchant listings: shipping and returns (Oct 25, 2026).
         // A gift card is emailed, so it has neither.
-        offerExtras: giftCard ? undefined : price => ({ itemCondition: 'https://schema.org/NewCondition', ...offerShippingAndReturns(price) }),
+        // Written once per page (shipping.nodes below) and referenced by @id.
+        offerExtras: giftCard ? undefined : price => ({ itemCondition: 'https://schema.org/NewCondition', ...shipping.extras(price) }),
         // Contact-only products show no price (their Shopify price is a ₹1 placeholder).
         withOffers: !isContactOnly(product),
       }),
@@ -1397,6 +1404,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
         '@type': 'BreadcrumbList',
         itemListElement: breadcrumbItems,
       },
+      ...(giftCard || isContactOnly(product) ? [] : shipping.nodes),
     ].filter(Boolean),
   };
 
@@ -1520,6 +1528,9 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
       ogImage: resizedImageUrl(mainImage?.url, IMG_WIDTH_OG),
       ogUrl: `${SITE_URL}/shop/products/${product.handle}/`,
       structuredData,
+      ogType: 'product',
+      // Contact-only products show no price (₹1 placeholder in Shopify).
+      ogPrice: isContactOnly(product) ? null : firstAvailable.price,
     })}
 </head>
 <body>
@@ -2724,6 +2735,7 @@ async function main() {
   // Shopify theme's). Gift cards and GOOGLE_FEED_EXCLUDE stay out.
   // google-feed-test.xml holds GOOGLE_FEED_TEST only - submit it first to
   // check Merchant Center accepts www pages with checkout on shop.
+  const googleTaxonomy = parseGoogleTaxonomy(fs.readFileSync(path.join(__dirname, 'data', 'google-product-taxonomy.txt'), 'utf8'));
   const feedItem = product => {
     const variants = product.variants.edges.map(e => e.node);
     const first = variants.find(v => v.availableForSale) || variants[0];
@@ -2739,6 +2751,10 @@ async function main() {
       extraImages: images.filter(u => u !== (first.image?.url || images[0])),
       price: parseFloat(first.price.amount),
       available: variants.some(v => v.availableForSale),
+      // Our own type (Shopify's product type, else the breadcrumb collection) and
+      // Google's category (from the category set on the product in Shopify).
+      productType: product.productType || productCollectionMap[product.handle]?.title,
+      googleCategory: googleProductCategory(product.category, googleTaxonomy),
     };
   };
   const feedProducts = products.filter(p => !isGiftCard(p) && !GOOGLE_FEED_EXCLUDE.includes(p.handle) && p.images.edges.length);
