@@ -28,6 +28,8 @@ Includes: LED tea light (replaceable batteries) | Great for: Halloween décor, n
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>505826</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -51,6 +53,8 @@ Includes: LED light | Great for: Night lights, bedroom décor, unique gifts</g:d
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>4636</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -74,6 +78,8 @@ Great for: Fidget toys, stress relief</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>1253</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -98,6 +104,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Character Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -125,6 +133,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Character Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -147,6 +157,8 @@ Use: Keychain, bag charm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Character Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -171,6 +183,8 @@ Feature: Articulated, Fidget toy</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -201,6 +215,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>939</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -229,6 +245,8 @@ Type: Wind instrument | Great for: Musicians, collectors, music lovers</g:descri
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>1264</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -256,6 +274,8 @@ Great for: Gifts, home décor, flower lovers</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>984</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -278,6 +298,8 @@ Feature: Continuous folding motion | Great for: Fidget toys, stress relief</g:de
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>4011</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -300,6 +322,8 @@ Great for: keys, backpacks</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Character Keychains</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -323,6 +347,8 @@ Feature: Fully articulated legs | Great for: Desk toys, gifts, collectors</g:des
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -345,6 +371,8 @@ Feature: Articulated walking legs</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Buddies</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -368,6 +396,8 @@ Feature: Articulated walking legs | Great for: Halloween décor, gifts</g:descri
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Buddies</g:product_type>
+      <g:google_product_category>3515</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -389,6 +419,8 @@ Feature: Articulated legs</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Buddies</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -420,6 +452,8 @@ Use: Pen holder, toothbrush holder, organiser | Great for: Kids, desk setups, gi
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>939</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -444,6 +478,8 @@ Great for: Dinosaur fans, kids, fidgeting</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -466,6 +502,8 @@ Fully customisable | Great for: Car enthusiasts, personalised gifts</g:descripti
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Personalized Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -488,6 +526,8 @@ Great for: Game nights, desk toys, gifts</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Games &amp; Puzzles</g:product_type>
+      <g:google_product_category>6054</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -519,6 +559,8 @@ Fits: Standard card deck of relevant game | Great for: Card game fans, gifts</g:
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Games &amp; Puzzles</g:product_type>
+      <g:google_product_category>6853</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -543,6 +585,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Character Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -568,6 +612,8 @@ Use: Cute cable identifier</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>3764</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -591,6 +637,8 @@ Lightweight yet sturdy, this 3D printed bookmark is both functional and whimsica
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Bookmarks</g:product_type>
+      <g:google_product_category>93</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -613,6 +661,8 @@ Slim, lightweight, and durable, it’s a playful bookmark for readers who love c
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Bookmarks</g:product_type>
+      <g:google_product_category>93</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -635,6 +685,8 @@ Lightweight, durable, and full of charm, it’s perfect for dog lovers, readers,
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Bookmarks</g:product_type>
+      <g:google_product_category>93</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -657,6 +709,8 @@ Use: Keychain, bag charm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Character Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -681,6 +735,8 @@ What’s Included
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>2363</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -702,6 +758,8 @@ What’s Included
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Toy</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -731,6 +789,8 @@ Note: flowers not included.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>602</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -754,6 +814,8 @@ Note: flowers not included.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>505797</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -781,6 +843,8 @@ Note: flowers not included.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Aquarium Tech</g:product_type>
+      <g:google_product_category>500062</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -803,6 +867,8 @@ Fully customizable</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>2435</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -825,6 +891,8 @@ Fully customizable</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>4131</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -846,6 +914,8 @@ Fully customizable</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Aquarium Tech</g:product_type>
+      <g:google_product_category>5019</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -872,6 +942,8 @@ Fully customizable</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Personalized Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -894,6 +966,8 @@ Note : Die-cast car not included</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Everyday Carry Accessories</g:product_type>
+      <g:google_product_category>5707</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -919,6 +993,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Keychains &amp; Pocket Charms</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -948,6 +1024,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>4636</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -971,6 +1049,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -994,6 +1074,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>4470</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -1024,6 +1106,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>3074</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1057,6 +1141,8 @@ Finish: embossed flowers, in pink or purple</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Everyday Carry Accessories</g:product_type>
+      <g:google_product_category>2619</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1078,6 +1164,8 @@ Note: Airline tubing and air pump are not included.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Aquarium Tech</g:product_type>
+      <g:google_product_category>5019</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1101,6 +1189,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Stationery</g:product_type>
+      <g:google_product_category>939</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1124,6 +1214,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1147,6 +1239,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1169,6 +1263,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1191,6 +1287,8 @@ Use: Pen/pencil holder, desk organizer</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1214,6 +1312,8 @@ Note: Cars not included.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Accessories</g:product_type>
+      <g:google_product_category>5970</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1236,6 +1336,8 @@ Note: Cars not included.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Accessories</g:product_type>
+      <g:google_product_category>8008</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1258,6 +1360,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Personalized Keychains</g:product_type>
+      <g:google_product_category>175</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -1278,6 +1382,7 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Personalized Keychains</g:product_type>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1300,6 +1405,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1323,6 +1430,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Dinosaurs &amp; Prehistoric</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1345,6 +1454,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Dinosaurs &amp; Prehistoric</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1368,6 +1479,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Fidgets &amp; Clickers</g:product_type>
+      <g:google_product_category>1253</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -1389,6 +1502,8 @@ uses blue mechanical key switches</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Yarn and threads</g:product_type>
+      <g:google_product_category>6153</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1412,6 +1527,8 @@ Base is filled with dry clay for better stability.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Yarn and threads</g:product_type>
+      <g:google_product_category>6153</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1440,6 +1557,8 @@ Base is filled with dry clay for better stability.</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Home Decor</g:product_type>
+      <g:google_product_category>5974</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1462,6 +1581,8 @@ Comes with 1 LED tea light</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>596</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1484,6 +1605,8 @@ Comes with 1 LED tea light</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Dinosaurs &amp; Prehistoric</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1506,6 +1629,8 @@ Comes with 1 LED tea light</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Dinosaurs &amp; Prehistoric</g:product_type>
+      <g:google_product_category>6058</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1531,6 +1656,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>505826</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1555,6 +1682,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>2784</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1578,6 +1707,8 @@ Floats on water</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Home Decor</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1601,6 +1732,8 @@ A flat 3D printed bookmark with the One Wish Willow box art in retro red and whi
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Gamers &amp; Geek Gifts</g:product_type>
+      <g:google_product_category>93</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -1626,6 +1759,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>2784</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1650,6 +1785,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>696</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1674,6 +1811,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>696</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1699,6 +1838,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>505826</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1719,6 +1860,7 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Bundles</g:product_type>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1739,6 +1881,7 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Bundles</g:product_type>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1762,6 +1905,7 @@ Click: blue mechanical key switch</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1790,6 +1934,8 @@ Colours: Red, Green</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>3144</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -1813,6 +1959,8 @@ Finish: white with a red scarf, an orange nose, brown twig arms, black buttons a
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1838,6 +1986,8 @@ Size: about 22 cm long, 14 cm wide, 15 cm tall</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>4636</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1861,6 +2011,8 @@ Finish: red, white and black, with a gold buckle</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1885,6 +2037,8 @@ Finish: white body, red beanie and scarf, black boots and buttons, orange nose</
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Buddies</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1909,6 +2063,7 @@ Finish: red cap with white trim, green box with red ribbon</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -1937,6 +2092,7 @@ Finish: white</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1961,6 +2117,8 @@ Finish: red, white, black and skin tone</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>596</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -1987,6 +2145,8 @@ Finish: red and white</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Articulated Fidgets</g:product_type>
+      <g:google_product_category>1253</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -2012,6 +2172,8 @@ Finish: black base with a pink, teal and white logo</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Accessories</g:product_type>
+      <g:google_product_category>1505</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -2038,6 +2200,8 @@ Finish: textured frame with a hanging loop</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>3144</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>49.00 INR</g:price>
@@ -2063,6 +2227,8 @@ Size: 9 cm tall, fits in your palm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk Toys &amp; Figurines</g:product_type>
+      <g:google_product_category>5609</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>

@@ -28,6 +28,8 @@ Includes: LED tea light (replaceable batteries) | Great for: Halloween décor, n
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>505826</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -57,6 +59,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Decor</g:product_type>
+      <g:google_product_category>4636</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -85,6 +89,8 @@ Base: 19 x 22 cm | Height: 25 cm</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Home Decor</g:product_type>
+      <g:google_product_category>5974</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -109,6 +115,8 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps &amp; Lighting</g:product_type>
+      <g:google_product_category>696</g:google_product_category>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
@@ -129,6 +137,7 @@ Includes: LED tea light (replaceable batteries)</g:description>
       <g:brand>LayerWeaver</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Bundles</g:product_type>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
