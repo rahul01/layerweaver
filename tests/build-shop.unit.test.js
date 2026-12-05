@@ -435,7 +435,10 @@ describe('offerShippingAndReturns', () => {
     expect(o.shippingDetails.shippingRate).toEqual({ '@type': 'MonetaryAmount', value: '0.00', currency: 'INR' });
     expect(o.shippingDetails.shippingDestination.addressCountry).toBe('IN');
     expect(o.shippingDetails.deliveryTime.handlingTime).toMatchObject({ minValue: 1, maxValue: 2, unitCode: 'DAY' });
-    expect(o.shippingDetails.deliveryTime.transitTime).toMatchObject({ minValue: 3, maxValue: 7, unitCode: 'DAY' });
+    expect(o.shippingDetails.deliveryTime.transitTime).toMatchObject({ minValue: 2, maxValue: 6, unitCode: 'DAY' });
+    // Handling + transit = the 3 to 8 days order-to-door in the hero, FAQ and shipping policy.
+    const { handlingTime: h, transitTime: t } = o.shippingDetails.deliveryTime;
+    expect([h.minValue + t.minValue, h.maxValue + t.maxValue]).toEqual([3, 8]);
     expect(o.hasMerchantReturnPolicy).toEqual({
       '@type': 'MerchantReturnPolicy', applicableCountry: 'IN',
       returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7,
@@ -468,6 +471,8 @@ describe('buildGoogleFeedXml', () => {
     expect(xml).toContain('<g:additional_image_link>https://cdn.shopify.com/b.png</g:additional_image_link>');
     expect(xml).toContain('Glows - all evening &amp; more &lt;3');
     expect(xml).toMatch(/<g:shipping>\s*<g:country>IN<\/g:country>\s*<g:price>0.00 INR<\/g:price>/);
+    expect(xml).toContain('<g:min_transit_time>2</g:min_transit_time>');
+    expect(xml).toContain('<g:max_transit_time>6</g:max_transit_time>');
     expect(xml).not.toContain('—');
   });
   it('charges ₹49 shipping on a sub-₹299 item and marks sold-out items', () => {

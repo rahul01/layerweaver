@@ -386,7 +386,9 @@ function handlingDays(today) {
   const d = Math.max(1, Math.round((Date.parse(HOLIDAY.shipDate) - Date.parse(t)) / 86_400_000));
   return [d, d];
 }
-const TRANSIT_DAYS = [3, 7];
+// Courier days after we ship (Delhivery, from real delivered orders): 2-3 Pune/Mumbai up to 5-6 rest
+// of India. With HANDLING_DAYS (1-2) that is the 3 to 8 days order-to-door the site promises.
+const TRANSIT_DAYS = [2, 6];
 const RETURN_DAYS = 7;
 const RETURN_POLICY_URL = 'https://www.layerweaver.com/return-and-exchange-policy/';
 // One policy for every product (the homepage Organization JSON-LD carries the same one).
