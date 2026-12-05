@@ -830,7 +830,7 @@ function productCustomerPhotosHtml(product, reviews) {
 
 function shopTrustStripHtml(base) {
   const items = [
-    { href: `${base}shipping-policy/`,           icon: 'fa-truck-fast',       color: '#2196F3', label: 'Free Shipping Above ₹299' },
+    { href: `${base}shipping-policy/`,           icon: 'fa-truck-fast',       color: '#2196F3', label: 'Free Shipping from ₹299' },
     { href: `${base}faq/#material`,                icon: 'fa-leaf',             color: '#4CAF50', label: 'Plant-based. Printed to order in Pune.' },
     { href: `${base}return-and-exchange-policy/`,icon: 'fa-rotate-left',      color: '#2196F3', label: 'Easy Returns &amp; Exchanges' },
     { href: `https://wa.me/917558783018`,        icon: 'fa-whatsapp',         color: '#25D366', label: 'Chat with Us on WhatsApp', target: '_blank', brand: true },
@@ -2100,7 +2100,7 @@ const HERO_EVERGREEN_SLIDES = 6;
 
 const HERO_DELIVERY_LINE = 'Printed to order in Pune. Arrives in 3 to 8 days anywhere in India.';
 const HERO_TRUST_ITEMS = [
-  { faIcon: 'fa-truck-fast', text: 'Free shipping over ₹299' },
+  { faIcon: 'fa-truck-fast', text: 'Free shipping from ₹299' },
 ];
 
 // The H1 is the brand and category line (HERO_H1, styled as the small eyebrow); the big seasonal

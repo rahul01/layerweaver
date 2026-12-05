@@ -37,8 +37,8 @@ describe('homepage H1 and answer block', () => {
   });
 
   it('uses the same shipping and delivery facts as the shipping policy, FAQ and hero', () => {
-    expect(words).toContain('free over ₹299 and a flat ₹49');
-    expect(read('shipping-policy/index.html')).toContain('Free shipping on orders above ₹299. For orders below ₹299, shipping is a flat ₹49');
+    expect(words).toContain('free from ₹299 and a flat ₹49');
+    expect(read('shipping-policy/index.html')).toContain('Free shipping on orders of ₹299 or more. For orders below ₹299, shipping is a flat ₹49');
     expect(words).toContain('leave the studio within 2 days');
     expect(read('faq/index.html')).toContain('most orders leave our studio within 2 days');
     expect(words).toContain('3 to 8 days anywhere in India');
