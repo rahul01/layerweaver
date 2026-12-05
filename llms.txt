@@ -24,7 +24,7 @@ Orders are placed on the website. Questions and custom requests go through Whats
 
 ## Services
 
-- [Custom 3D printing](https://www.layerweaver.com/services/on-demand/): send an STL file or describe the idea; quote and timeline by WhatsApp, no fixed prices
+- [Custom 3D printing](https://www.layerweaver.com/services/on-demand/): send an STL file, a photo or a description of the idea; quoted on WhatsApp, no fixed prices; finishes matte, silk, glow-in-the-dark and flexible; most custom prints ship within a week of the quote being accepted
 - [3D design](https://www.layerweaver.com/services/3d-design/): a print-ready 3D model from an idea, sketch or reference images; details agreed on WhatsApp
 
 ## Policies and help
