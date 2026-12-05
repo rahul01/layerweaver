@@ -71,6 +71,8 @@
 :root {
     /* Colors from the logo */
     --primary: #A083D5; /* Purple from logo */
+    /* Same purple, darkened for text on light backgrounds (5.2:1 on white, WCAG AA) */
+    --primary-text: #7A5BB8;
     --secondary: #EFCF20; /* Yellow from logo */
     --dark: #000000; /* Black from logo */
 
@@ -149,7 +151,7 @@ p {
 
 a {
     text-decoration: none;
-    color: var(--primary);
+    color: var(--primary-text);
     transition: all 0.3s ease;
 }
 
@@ -498,7 +500,7 @@ header .container {
     line-height: 1.6;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--primary);
+    color: var(--primary-text);
     margin: 0;
 }
 
@@ -544,7 +546,7 @@ header .container {
 }
 
 .hero-service-link:hover {
-    color: var(--primary);
+    color: var(--primary-text);
     transform: translateX(3px);
 }
 
@@ -561,7 +563,7 @@ header .container {
 
 .hero-service-icon i {
     font-size: 21px;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 /* Festive hero (HERO_FESTIVE in scripts/build-shop.js) */
@@ -734,7 +736,7 @@ header .container {
     text-decoration: none;
     transition: color 0.2s ease;
 }
-.hero-delivery i { color: var(--primary); font-size: 0.85rem; }
+.hero-delivery i { color: var(--primary-text); font-size: 0.85rem; }
 .hero-delivery:hover { color: var(--dark); }
 
 .hero-trust {
@@ -757,7 +759,7 @@ header .container {
     font-weight: 600;
     color: var(--dark);
 }
-.hero-trust-item i { color: var(--primary); }
+.hero-trust-item i { color: var(--primary-text); }
 
 /* Hero Carousel */
 .hero-right {
@@ -1167,7 +1169,7 @@ section {
 .filter-btn {
     background-color: var(--light);
     border: 2px solid var(--primary);
-    color: var(--primary);
+    color: var(--primary-text);
     padding: 8px 20px;
     border-radius: 30px;
     font-family: var(--font-primary);
@@ -1504,7 +1506,7 @@ section {
     font-family: var(--font-primary);
     font-weight: 700;
     font-size: 0.95rem;
-    color: var(--primary);
+    color: var(--primary-text);
     margin: 0;
 }
 
@@ -1621,7 +1623,7 @@ section {
 
 .contact-icon i {
     font-size: 36px;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .contact-card h3 {
@@ -2049,7 +2051,7 @@ footer {
 
 .course-details i {
     margin-right: 8px;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .course-description {
@@ -2068,7 +2070,7 @@ footer {
 .course-outcomes h4, .course-mode h4, .course-syllabus h4 {
     margin-bottom: 15px;
     font-size: 1.3rem;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .course-outcomes ul, .course-mode ul {
@@ -2120,7 +2122,7 @@ footer {
 
 .accordion-icon {
     font-size: 1.2rem;
-    color: var(--primary);
+    color: var(--primary-text);
     transition: transform 0.3s ease;
 }
 
@@ -2183,7 +2185,7 @@ footer {
 }
 
 .course-card-chevron {
-    color: var(--primary);
+    color: var(--primary-text);
     font-size: 1rem;
     flex-shrink: 0;
     transition: transform 0.35s ease;
@@ -2197,7 +2199,7 @@ footer {
     background: none;
     border: 2px solid var(--primary);
     cursor: pointer;
-    color: var(--primary);
+    color: var(--primary-text);
     font-family: var(--font-primary);
     font-weight: 600;
     font-size: 0.75rem;
@@ -2272,7 +2274,7 @@ footer {
 
 .placeholder-icon {
     font-size: 5rem;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .coming-soon-text {
@@ -2595,7 +2597,7 @@ footer {
 }
 
 .phone-card .connect-card-icon i {
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .catalog-card .connect-card-icon {
@@ -2725,7 +2727,7 @@ footer {
 
 .quick-info-icon i {
     font-size: 28px;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .quick-info-item h3 {
@@ -2851,7 +2853,7 @@ footer {
 
 .service-page-icon i {
     font-size: 32px;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .service-page-hero h1 {
@@ -2907,7 +2909,7 @@ footer {
 }
 
 .service-feature-list li i {
-    color: var(--primary);
+    color: var(--primary-text);
     font-size: 0.85rem;
     margin-top: 3px;
     flex-shrink: 0;
@@ -2926,7 +2928,7 @@ footer {
 }
 
 .service-note i {
-    color: var(--primary);
+    color: var(--primary-text);
     flex-shrink: 0;
     margin-top: 2px;
 }
@@ -2999,7 +3001,7 @@ footer {
 }
 
 .req {
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .radio-group {

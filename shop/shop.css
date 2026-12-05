@@ -157,7 +157,7 @@
 }
 
 .shop-nav-link:hover {
-    color: var(--primary);
+    color: var(--primary-text);
     background: rgba(160, 131, 213, 0.08);
 }
 
@@ -188,7 +188,7 @@
 
 .collection-nav-chip:hover {
     border-color: var(--primary);
-    color: var(--primary);
+    color: var(--primary-text);
     background: rgba(160, 131, 213, 0.06);
 }
 
@@ -258,7 +258,7 @@
 .collection-nav-menu-item:hover { background: rgba(160, 131, 213, 0.06); }
 
 .collection-nav-menu-item.active {
-    color: var(--primary);
+    color: var(--primary-text);
     background: rgba(160, 131, 213, 0.08);
 }
 
@@ -371,7 +371,7 @@
 .collection-filter-btn:hover,
 .collection-filter-btn[aria-expanded="true"] {
     border-color: var(--primary);
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .collection-filter-chevron {
@@ -431,7 +431,7 @@
 .collection-dropdown-item:hover { background: rgba(160, 131, 213, 0.06); }
 
 .collection-dropdown-item.active {
-    color: var(--primary);
+    color: var(--primary-text);
     background: rgba(160, 131, 213, 0.08);
 }
 
@@ -583,7 +583,7 @@
     align-items: center;
     justify-content: center;
     font-size: 3rem;
-    color: var(--primary);
+    color: var(--primary-text);
     opacity: 0.4;
 }
 
@@ -618,7 +618,7 @@
     font-family: var(--font-primary);
     font-weight: 700;
     font-size: 1.1rem;
-    color: var(--primary);
+    color: var(--primary-text);
     margin: 0;
 }
 
@@ -880,7 +880,7 @@
 }
 
 .breadcrumb a {
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .breadcrumb a:hover {
@@ -1057,7 +1057,7 @@
 .variant-btn:hover:not(:disabled),
 .option-btn:hover:not(:disabled) {
     border-color: var(--primary);
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .variant-btn.active,
@@ -1172,7 +1172,7 @@
 .variants-label #selected-variant-label,
 .variants-label .option-label {
     font-weight: 700;
-    color: var(--primary);
+    color: var(--primary-text);
     text-transform: capitalize;
 }
 
@@ -1424,7 +1424,7 @@
     width: 100%;
     font-size: 0.75rem;
     font-weight: 600;
-    color: #A083D5;
+    color: var(--primary-text);
     text-decoration: none;
     letter-spacing: 0.2px;
 }
@@ -1530,7 +1530,7 @@
     min-width: 0;
 }
 
-.cart-line-link:hover .line-title { color: var(--primary); }
+.cart-line-link:hover .line-title { color: var(--primary-text); }
 
 .line-image {
     width: 72px;
@@ -1584,7 +1584,7 @@
     font-family: var(--font-primary);
     font-weight: 700;
     font-size: 0.95rem;
-    color: var(--primary);
+    color: var(--primary-text);
     margin: 0;
 }
 
@@ -1810,7 +1810,7 @@
     font-size: 1rem;
 }
 
-#cart-total-price { color: var(--primary); font-size: 1.2rem; }
+#cart-total-price { color: var(--primary-text); font-size: 1.2rem; }
 
 #cart-checkout-btn {
     text-align: center;
@@ -1840,7 +1840,7 @@
 }
 
 .cart-policy-links a:hover {
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 /* Add to Cart button */
@@ -2012,7 +2012,7 @@
 
 .wishlist-item:last-child { border-bottom: none; }
 
-.wishlist-item:hover .wishlist-item-title { color: var(--primary); }
+.wishlist-item:hover .wishlist-item-title { color: var(--primary-text); }
 
 .wishlist-item-image {
     width: 72px;
@@ -2025,7 +2025,7 @@
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .wishlist-item-image i { opacity: 0.5; }
@@ -2056,7 +2056,7 @@
     font-family: var(--font-primary);
     font-weight: 700;
     font-size: 0.95rem;
-    color: var(--primary);
+    color: var(--primary-text);
     margin: 0;
 }
 
@@ -2262,7 +2262,7 @@
     margin-bottom: 20px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #A083D5;
+    color: var(--primary-text);
     text-decoration: none;
     letter-spacing: 0.2px;
 }
@@ -2282,7 +2282,7 @@
 
 .account-state > i {
     font-size: 3rem;
-    color: var(--primary);
+    color: var(--primary-text);
     opacity: 0.6;
 }
 
@@ -2461,7 +2461,7 @@
     color: #555;
 }
 
-.orders-shopify-link i { font-size: 2rem; color: var(--primary); opacity: 0.7; }
+.orders-shopify-link i { font-size: 2rem; color: var(--primary-text); opacity: 0.7; }
 .orders-shopify-link p { margin: 0; }
 
 .orders-empty {
@@ -2547,7 +2547,7 @@
 }
 
 .search-container:focus-within .search-icon {
-    color: var(--primary);
+    color: var(--primary-text);
 }
 
 .search-input {
@@ -2656,7 +2656,7 @@
 
 .sr-price {
     font-size: 0.78rem;
-    color: var(--primary);
+    color: var(--primary-text);
     font-weight: 600;
 }
 
@@ -2722,7 +2722,7 @@
     gap: 6px;
     font-size: 0.82rem;
     font-weight: 600;
-    color: var(--primary);
+    color: var(--primary-text);
     padding: 0 22px;
     text-decoration: none;
     transition: opacity 0.15s;
@@ -2743,7 +2743,7 @@
     color: #999;
 }
 .trust-sep {
-    color: var(--primary);
+    color: var(--primary-text);
     opacity: 0.3;
     font-size: 0.65rem;
     flex-shrink: 0;
@@ -3020,7 +3020,7 @@
     font-family: var(--font-primary);
     font-weight: 600;
     font-size: 0.75rem;
-    color: var(--primary);
+    color: var(--primary-text);
     margin-bottom: 3px;
 }
 
@@ -3125,7 +3125,7 @@
     font-family: var(--font-primary);
     font-weight: 700;
     font-size: 0.85rem;
-    color: var(--primary);
+    color: var(--primary-text);
     margin: 0;
 }
 
@@ -3368,8 +3368,8 @@ body.seasonal--christmas {
     text-decoration: none;
     border-radius: 8px;
 }
-.promise-icons a:hover { color: var(--primary); }
-.promise-icons i { font-size: 1.3rem; color: var(--primary); }
+.promise-icons a:hover { color: var(--primary-text); }
+.promise-icons i { font-size: 1.3rem; color: var(--primary-text); }
 /* Promise row under the pincode box on product pages (shop/promise-row.js), shown when PRODUCT_ICON_ROW is off */
 .promise-row {
     list-style: none;
@@ -3380,7 +3380,7 @@ body.seasonal--christmas {
     color: var(--gray-medium);
 }
 .promise-row li { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 6px; }
-.promise-row i { color: var(--primary); width: 16px; text-align: center; margin-top: 2px; flex-shrink: 0; }
+.promise-row i { color: var(--primary-text); width: 16px; text-align: center; margin-top: 2px; flex-shrink: 0; }
 .promise-row a, .cart-returns-note a { color: inherit; text-decoration: underline; }
 .promise-row + .age-warning { margin-top: 0; }
 /* Age warning under the pincode box, on a few product pages (ageWarningFor in build-shop-utils.js) */
@@ -3396,7 +3396,7 @@ body.seasonal--christmas {
     margin-bottom: 8px;
     color: var(--dark);
 }
-.orderby-label i { color: var(--primary); margin-right: 6px; }
+.orderby-label i { color: var(--primary-text); margin-right: 6px; }
 .orderby-row { display: flex; gap: 8px; }
 .orderby-row input {
     flex: 1;
@@ -3413,7 +3413,7 @@ body.seasonal--christmas {
     border: 1px solid var(--primary);
     border-radius: 50px;
     background: transparent;
-    color: var(--primary);
+    color: var(--primary-text);
     font-weight: 600;
     cursor: pointer;
 }
@@ -3468,7 +3468,7 @@ body.seasonal--christmas {
 .giftcard-recipient textarea.field-error { border-color: #e53e3e; animation: shake 0.3s ease; }
 .giftcard-error { color: #b23a3a; font-size: 0.9rem; margin: 0 0 14px; }
 .giftcard-delivery { margin: -16px 0 32px; font-size: 0.95rem; color: var(--dark); }
-.giftcard-delivery i { color: var(--primary); margin-right: 6px; }
+.giftcard-delivery i { color: var(--primary-text); margin-right: 6px; }
 
 /* Sticky Add to Cart bar on product pages, phones only (wireStickyBar in cart.js).
    Below the cart/wishlist overlays (1002) and the photo viewer (1003). */
@@ -3492,7 +3492,7 @@ body.seasonal--christmas {
     .sticky-add-img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
     .sticky-add-info { display: flex; flex-direction: column; line-height: 1.2; }
     .sticky-add-ship { font-size: 0.72rem; color: var(--gray-medium); white-space: nowrap; }
-    .sticky-add-price { font-weight: 700; color: var(--primary); font-size: 1.1rem; white-space: nowrap; }
+    .sticky-add-price { font-weight: 700; color: var(--primary-text); font-size: 1.1rem; white-space: nowrap; }
     .sticky-add-btn { flex: 1; justify-content: center; min-height: 48px; margin: 0; padding: 0 16px; }
     html.has-sticky-add body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     /* The bar is always there (Dec 5), so the page's own button would be a second copy. */
@@ -3557,5 +3557,5 @@ body.seasonal--christmas {
 
 /* Holiday notice (ship date, /holiday.js): product page note and cart note */
 .holiday-note { margin: 0 0 14px; max-width: 420px; font-size: 0.9rem; font-weight: 600; color: var(--dark); }
-.holiday-note i { color: var(--primary); margin-right: 6px; }
+.holiday-note i { color: var(--primary-text); margin-right: 6px; }
 .holiday-note[hidden] { display: none; }
