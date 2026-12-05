@@ -368,8 +368,11 @@ function rankTestimonials(reviews, hasPhoto = () => false) {
 // - shipping: flat ₹49 anywhere in India below ₹299, free from ₹299 (shipping
 //   policy; the cart, made to order in 1-2 days, then
 //   3-7 days in transit ("usually arrives in 4-9 days" across India).
-// - returns: 7 days from delivery (return-and-exchange-policy), except
-//   personalised or custom-made items, which can't be returned.
+// - returns: 7 days from delivery for damaged or wrong items, personalised ones
+//   included (return-and-exchange-policy); replacement or full refund, and we pay
+//   the courier when the item comes back. No change-of-mind returns on any item.
+//   Google has no "damaged or wrong only" category, so this is a 7-day window with
+//   the policy page linked (Dec 5, 2026).
 const SHIPPING_FEE = 49;
 const FREE_SHIPPING_FROM = 299;
 const HANDLING_DAYS = [1, 2];
@@ -385,6 +388,18 @@ function handlingDays(today) {
 }
 const TRANSIT_DAYS = [3, 7];
 const RETURN_DAYS = 7;
+const RETURN_POLICY_URL = 'https://www.layerweaver.com/return-and-exchange-policy/';
+// One policy for every product (the homepage Organization JSON-LD carries the same one).
+const MERCHANT_RETURN_POLICY = Object.freeze({
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'IN',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: RETURN_DAYS,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/FreeReturn',
+  refundType: 'https://schema.org/FullRefund',
+  merchantReturnLink: RETURN_POLICY_URL,
+});
 
 function shippingPriceFor(price) {
   return Number(price) >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
@@ -494,7 +509,7 @@ function sizeFor(product, { fallback = true } = {}) {
 }
 
 // schema.org OfferShippingDetails + MerchantReturnPolicy for one offer.
-function offerShippingAndReturns(price, { personalised = false, today } = {}) {
+function offerShippingAndReturns(price, { today } = {}) {
   const handling = handlingDays(today);
   const days = ([min, max]) => ({ '@type': 'QuantitativeValue', minValue: min, maxValue: max, unitCode: 'DAY' });
   return {
@@ -504,9 +519,7 @@ function offerShippingAndReturns(price, { personalised = false, today } = {}) {
       shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
       deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(handling), transitTime: days(TRANSIT_DAYS) },
     },
-    hasMerchantReturnPolicy: personalised
-      ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'IN', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }
-      : { '@type': 'MerchantReturnPolicy', applicableCountry: 'IN', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: RETURN_DAYS },
+    hasMerchantReturnPolicy: { ...MERCHANT_RETURN_POLICY },
   };
 }
 
@@ -632,4 +645,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

@@ -9,7 +9,7 @@ const KEYCHAIN = P('personalized-number-plate-keychain');
 const GIFT = P('layerweaver-e-gift-card');
 const LAMP = P('chill-guy-lamp');
 const DELIVERY = 'Delivery ₹49, free on orders above ₹299.';
-const RETURNS = "7-day easy returns. Damaged in transit? We'll make it right. Return policy";
+const RETURNS = "7-day easy returns on damaged or wrong items. We'll make it right. Return policy";
 const PERSONAL = 'Made just for you. See our return policy.';
 const BIG = P('ghost-balloon-lamp');                 // Rs 299 or more
 const HOODIE = P('hoodie-pen-pot-with-personalisation');
@@ -63,7 +63,7 @@ for (const vp of WIDTHS) {
       await expect(page.locator('.promise-icons a').nth(0)).toHaveAttribute('href', /\/shipping-policy\/$/);
       await expect(page.locator('.promise-icons a').nth(1)).toHaveAttribute('href', /\/return-and-exchange-policy\/$/);
       await expect(page.locator('.promise-icons a').nth(2)).toHaveAttribute('href', /\/faq\/$/);
-      await expect(page.locator('.promise-icons a').nth(1)).toHaveAttribute('title', "Damaged in transit? We'll make it right.");
+      await expect(page.locator('.promise-icons a').nth(1)).toHaveAttribute('title', "Damaged or wrong item? We'll make it right.");
       // evenly spaced thirds of the row
       const lefts = await page.locator('.promise-icons li').evaluateAll(els => els.map(e => e.getBoundingClientRect()));
       const gaps = [lefts[1].left - lefts[0].right, lefts[2].left - lefts[1].right];
@@ -165,7 +165,7 @@ for (const vp of WIDTHS) {
       await expect(page.locator('#cart-delivery-price')).toHaveText('₹49');
       await expect(page.locator('#cart-total-label')).toHaveText('Total with delivery');
       await expect(page.locator('#cart-total-price')).toHaveText('₹298');
-      await expect(page.locator('#cart-returns-note')).toHaveText('7-day easy returns. Return policy');
+      await expect(page.locator('#cart-returns-note')).toHaveText('7-day easy returns on damaged or wrong items. Return policy');
       const href = await page.locator('#cart-checkout-btn').getAttribute('href');
       expect(href).toMatch(/^https:\/\/.+/);
       await shot(page, `cart-under299-${vp.name}`, page.locator('#cart-drawer'));

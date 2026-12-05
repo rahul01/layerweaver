@@ -1389,7 +1389,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
         })),
         // Google merchant listings: shipping and returns (Oct 25, 2026).
         // A gift card is emailed, so it has neither.
-        offerExtras: giftCard ? undefined : price => ({ itemCondition: 'https://schema.org/NewCondition', ...offerShippingAndReturns(price, { personalised: isPersonalised(product) }) }),
+        offerExtras: giftCard ? undefined : price => ({ itemCondition: 'https://schema.org/NewCondition', ...offerShippingAndReturns(price) }),
         // Contact-only products show no price (their Shopify price is a ₹1 placeholder).
         withOffers: !isContactOnly(product),
       }),
