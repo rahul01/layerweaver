@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml } from '../scripts/build-shop-utils.js';
 import { readFileSync } from 'node:fs';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
@@ -800,3 +800,20 @@ describe('jsonLdScriptContent', () => {
     expect(JSON.parse(out).name).toBe('Bad </script><b>');
   });
 });
+
+describe('redirectPageHtml', () => {
+  it('sends people and crawlers to the new address and keeps the old page out of search', () => {
+    const url = 'https://www.layerweaver.com/shop/products/glowing-halloween-pumpkin-lantern/';
+    const html = redirectPageHtml(url);
+    expect(html).toContain(`<link rel="canonical" href="${url}">`);
+    expect(html).toContain(`<meta http-equiv="refresh" content="0; url=${url}">`);
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).toContain(`location.replace("${url}")`);
+  });
+  it('escapes the address', () => {
+    const html = redirectPageHtml('https://x.test/a"b</script>');
+    expect(html).not.toContain('a"b');
+    expect(html).not.toContain('</script>"');
+  });
+});
+
