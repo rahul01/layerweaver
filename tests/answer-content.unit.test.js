@@ -62,4 +62,26 @@ describe('FAQ structured data', () => {
     expect(faq).toContain('id="moving"');
     expect(faq).toContain('id="layer-lines"');
   });
+
+  // PR 13 part 2: Rahul's answers (Dec 5, 2026). Aquarium pieces are freshwater only with no
+  // coating; personalised and custom orders mostly ship within a week. No food-contact claim.
+  const answer = id => visible[[...faq.matchAll(/<details class="faq-item" id="([^"]+)"/g)].map(m => m[1]).indexOf(id)].a;
+
+  it('says aquarium pieces are for freshwater tanks only, uncoated', () => {
+    expect(answer('aquarium')).toMatch(/freshwater/);
+    expect(answer('aquarium')).toMatch(/no paint or coating/);
+    expect(answer('aquarium')).toMatch(/saltwater/);
+  });
+
+  it('gives the same dispatch time for personalised and custom orders in the FAQ and shipping policy', () => {
+    expect(answer('delivery')).toContain('Personalised and custom pieces take longer: most ship within a week.');
+    expect(answer('custom')).toContain('Most custom prints ship within a week of you accepting the quote.');
+    const policy = text(read('shipping-policy/index.html'));
+    expect(policy).toContain('Personalised and custom pieces take longer: most ship within a week.');
+    expect(policy).not.toContain('can take a little longer');
+  });
+
+  it('makes no food-contact claim', () => {
+    expect(text(faq)).not.toMatch(/food[- ](safe|contact|grade)/i);
+  });
 });
