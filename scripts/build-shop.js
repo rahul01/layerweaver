@@ -10,7 +10,7 @@ const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
+const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -637,7 +637,6 @@ function headHtml(base, shopBase, { title, description, ogImage, ogUrl, structur
   return `
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -650,19 +649,44 @@ function headHtml(base, shopBase, { title, description, ogImage, ogUrl, structur
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${title}</title>
     <meta name="description" content="${description}">
@@ -679,10 +703,9 @@ function headHtml(base, shopBase, { title, description, ogImage, ogUrl, structur
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="${base}styles.css">
     <link rel="stylesheet" href="${shopBase}shop.css?v=${BUILD_VER}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    ${fontAwesomeLinkHtml()}
+    <link rel="preload" href="${base}fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="${base}fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="${base}icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;
@@ -2065,11 +2088,12 @@ function heroCarouselSlidesHtml(collections) {
       .filter(({ img }) => img?.url && !seen.has(img.url) && seen.add(img.url))
       .slice(0, 5);
 
-    // The first slide is the biggest thing on screen: load it first, the others lazily.
-    const loading = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-    const cells = imgs.map(({ img, title }) => `
+    // The first slide is the biggest thing on screen: load it eagerly, the others lazily.
+    // Only its first image gets fetchpriority="high"; five high-priority images would just
+    // compete with each other and with the CSS.
+    const cells = imgs.map(({ img, title }, j) => `
                         <div class="banner-cell">
-                            <img src="${resizedImageUrl(img.url, IMG_WIDTH_BANNER)}" alt="${escAttr(title || img.altText || collection.title)}" ${loading}>
+                            <img src="${resizedImageUrl(img.url, IMG_WIDTH_BANNER)}" alt="${escAttr(title || img.altText || collection.title)}" ${heroSlideImageLoading(i, j)}>
                         </div>`).join('');
 
     return `
@@ -2230,7 +2254,6 @@ function generateAccountPage() {
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -2243,19 +2266,44 @@ function generateAccountPage() {
     <!-- Meta Pixel Code -->
     <script>
     if (location.hostname === 'www.layerweaver.com') {
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    // Meta's queue only; fbevents.js loads after the page (see below).
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    n.queue=[]}(window);
     fbq('init', '1677071140197155');
     fbq('track', 'PageView');
     }
     </script>
     <!-- End Meta Pixel Code -->
+    <!-- gtag.js and the Meta Pixel load once the page has loaded and gone idle, or on the first
+         tap, key or scroll, so they don't hold up the first render. gtag() and fbq() queue
+         events until then. -->
+    <script>
+    if (location.hostname === 'www.layerweaver.com') {
+      (function () {
+        var started = false;
+        function loadTags() {
+          if (started) return;
+          started = true;
+          ['https://www.googletagmanager.com/gtag/js?id=GT-NC682MJG',
+           'https://connect.facebook.net/en_US/fbevents.js'].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (type) {
+          addEventListener(type, loadTags, { once: true, passive: true });
+        });
+        addEventListener('load', function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadTags, { timeout: 2000 });
+          else setTimeout(loadTags, 200);
+        });
+      })();
+    }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Account – LayerWeaver</title>
     <meta name="robots" content="noindex">
@@ -2266,8 +2314,9 @@ function generateAccountPage() {
     <meta name="theme-color" content="#A083D5">
     <link rel="stylesheet" href="${base}styles.css">
     <link rel="stylesheet" href="${shopBase}shop.css?v=${BUILD_VER}">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Science+Gothic:wght@400;700&display=swap" rel="stylesheet">
-    ${fontAwesomeLinkHtml()}
+    <link rel="preload" href="${base}fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="${base}fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="${base}icons.css">
     <script>
         window.addEventListener('load', () => {
             if (location.hostname !== 'www.layerweaver.com') return;

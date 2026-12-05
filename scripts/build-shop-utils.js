@@ -222,13 +222,12 @@ function computeRelatedProducts(product, allProducts, index, { baseMax = 5, hard
   return scored.map(s => s.product);
 }
 
-function fontAwesomeLinkHtml() {
-  const href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
-  const integrity = 'sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==';
-  const attrs = `integrity="${integrity}" crossorigin="anonymous" referrerpolicy="no-referrer"`;
-  return `
-    <link rel="preload" as="style" href="${href}" ${attrs} onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="${href}" ${attrs}></noscript>`;
+// Loading attributes for image `imageIndex` of homepage hero slide `slideIndex`. The first
+// slide shows on load, so its images load eagerly; only its first image is fetchpriority="high"
+// (the LCP candidate), so the browser doesn't split its bandwidth five ways. Later slides are lazy.
+function heroSlideImageLoading(slideIndex, imageIndex) {
+  if (slideIndex !== 0) return 'loading="lazy"';
+  return imageIndex === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="eager"';
 }
 
 // Shopify's updatedAt is a full ISO datetime; sitemap <lastmod> wants just the date.
@@ -597,4 +596,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };

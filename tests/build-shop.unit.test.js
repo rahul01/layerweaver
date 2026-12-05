@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, fontAwesomeLinkHtml, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
 
@@ -212,34 +212,6 @@ describe('seoMetaDescription', () => {
     expect(d.length).toBeLessThanOrEqual(155);
     expect(d.endsWith('.')).toBe(true);
     expect(d).not.toContain('…');
-  });
-});
-
-// ── fontAwesomeLinkHtml ────────────────────────────────────────────────────────
-
-describe('fontAwesomeLinkHtml', () => {
-  const html = fontAwesomeLinkHtml();
-
-  it('preloads the stylesheet and swaps it in via onload', () => {
-    expect(html).toContain('rel="preload"');
-    expect(html).toContain('as="style"');
-    expect(html).toContain(`onload="this.onload=null;this.rel='stylesheet'"`);
-  });
-
-  it('includes a noscript fallback so Font Awesome still loads without JS', () => {
-    expect(html).toMatch(/<noscript><link rel="stylesheet"[^>]*><\/noscript>/);
-  });
-
-  it('carries the integrity/crossorigin attributes on both the preload and fallback links', () => {
-    const matches = html.match(/integrity="sha512-[^"]+"/g) || [];
-    expect(matches).toHaveLength(2);
-    expect(matches[0]).toBe(matches[1]);
-    expect(html.match(/crossorigin="anonymous"/g)).toHaveLength(2);
-  });
-
-  it('points at the same Font Awesome 6.5.1 CDN URL in both links', () => {
-    const matches = html.match(/https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/6\.5\.1\/css\/all\.min\.css/g) || [];
-    expect(matches).toHaveLength(2);
   });
 });
 
