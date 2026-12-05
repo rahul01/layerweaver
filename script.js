@@ -114,15 +114,19 @@ document.addEventListener('DOMContentLoaded', function() {
         const testimonialSlider = document.querySelector('.testimonial-slider');
         if (testimonialSlider) {
             // Create previous arrow
-            const prevArrow = document.createElement('div');
+            const prevArrow = document.createElement('button');
+            prevArrow.type = 'button';
+            prevArrow.setAttribute('aria-label', 'Previous review');
             prevArrow.className = 'testimonial-arrow testimonial-prev';
-            prevArrow.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            prevArrow.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
             testimonialSlider.appendChild(prevArrow);
             
             // Create next arrow
-            const nextArrow = document.createElement('div');
+            const nextArrow = document.createElement('button');
+            nextArrow.type = 'button';
+            nextArrow.setAttribute('aria-label', 'Next review');
             nextArrow.className = 'testimonial-arrow testimonial-next';
-            nextArrow.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            nextArrow.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
             testimonialSlider.appendChild(nextArrow);
             
             // Add click events to arrows

@@ -846,22 +846,32 @@ header .container {
     bottom: 18px;
     right: 20px;
     display: flex;
-    gap: 8px;
+    gap: 0;
     z-index: 2;
 }
 
+/* 24px tap target (WCAG 2.2 target size) around a 10px dot */
 .hero-dot {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: none;
+}
+
+.hero-dot::before {
+    content: '';
     width: 10px;
     height: 10px;
     border-radius: 50%;
     background: rgba(255,255,255,0.35);
-    cursor: pointer;
     transition: background 0.25s, transform 0.25s;
-    border: none;
-    padding: 0;
 }
 
-.hero-dot.active {
+.hero-dot.active::before {
     background: #fff;
     transform: scale(1.35);
 }
@@ -1467,6 +1477,9 @@ section {
 }
 
 .testimonial-arrow {
+    border: none;
+    padding: 0;
+    font: inherit;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -1497,17 +1510,28 @@ section {
     right: -5px;
 }
 
+/* 24px tap target (WCAG 2.2 target size) around a 10px dot */
 .dot {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.dot::before {
+    content: '';
     width: 10px;
     height: 10px;
     border-radius: 50%;
     background-color: rgba(160, 131, 213, 0.3);
-    margin: 0 5px;
-    cursor: pointer;
     transition: all 0.3s ease;
 }
 
-.dot.active {
+.dot.active::before {
     background-color: var(--primary);
 }
 

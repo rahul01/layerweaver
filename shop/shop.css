@@ -1131,6 +1131,15 @@
     transition: outline-color 0.2s, transform 0.15s;
 }
 
+/* 44px tap target around the 36px dot, without moving anything */
+.variant-btn.color-swatch::after,
+.option-btn.color-swatch::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+}
+
 .variant-btn.color-swatch:hover:not(:disabled),
 .option-btn.color-swatch:hover:not(:disabled) {
     outline-color: var(--gray-medium);
@@ -1352,10 +1361,12 @@
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    /* closed: hidden, so its shadow doesn't show as a grey strip on the right edge */
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
 }
 
-#cart-drawer.open { transform: translateX(0); }
+#cart-drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
 
 .cart-header {
     display: flex;
@@ -1928,10 +1939,12 @@
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    /* closed: hidden, so its shadow doesn't show as a grey strip on the right edge */
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
 }
 
-#wishlist-drawer.open { transform: translateX(0); }
+#wishlist-drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
 
 .wishlist-header {
     display: flex;
@@ -2103,6 +2116,54 @@
         text-align: center;
         justify-content: center;
     }
+}
+
+/* Phones: price, colour and Add to Cart in the first screen (375x812).
+   The breadcrumb stays on one line, the gallery is a little shorter, and the
+   customer photos move below the buy box: .product-images lets its children
+   join the column (display: contents) and the photos are ordered last. */
+@media (max-width: 768px) {
+    .product-page { padding-top: 12px; }
+
+    .breadcrumb {
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        overflow: hidden;
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+        gap: 6px;
+    }
+    .breadcrumb > * { flex: 0 0 auto; }
+    /* the middle item (collection) and the product name give way first */
+    .breadcrumb > a:nth-of-type(3),
+    .breadcrumb > span:last-child {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .breadcrumb > a:nth-of-type(3) { flex-shrink: 2; }
+
+    .product-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+    .product-images { display: contents; }
+    .main-image-wrap {
+        aspect-ratio: auto;
+        height: min(calc(100vw - 40px), 33svh, 420px);
+        margin-bottom: 8px;
+    }
+    .thumbnails { margin-bottom: 14px; }
+    .thumbnail,
+    .video-thumb { width: 56px; height: 56px; }
+    .product-layout .customer-photos { order: 1; margin: 0 0 24px; }
+
+    .product-details h1 { margin-bottom: 6px; }
+    .product-details .product-price { margin-bottom: 14px; }
+    .variants-section { margin-bottom: 18px; }
 }
 
 @media (max-width: 480px) {
@@ -2907,6 +2968,15 @@
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 10px;
+}
+
+.review-picture {
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 0;
 }
 
 .review-pictures img {
