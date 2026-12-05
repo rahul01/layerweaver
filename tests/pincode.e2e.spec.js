@@ -51,7 +51,7 @@ for (const vp of WIDTHS) {
       });
 
       test('cart', async ({ page }) => {
-        await page.click('#add-to-cart-btn');
+        await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click();
         await page.waitForFunction(() => {
           const b = document.getElementById('cart-badge');
           return b && getComputedStyle(b).display !== 'none';

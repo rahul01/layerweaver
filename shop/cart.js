@@ -1414,8 +1414,10 @@
   }
 
   // ── Sticky "Add to cart" bar (phones, product pages) ───────────────────────
-  // Appears at the bottom once the main Add to Cart button has scrolled up out of
-  // view; hidden while the cart or wishlist drawer is open. Its button reuses the
+  // Always at the bottom on phones (Rahul, Dec 5: was shown only once the main
+  // button scrolled away); the page's own Add to Cart button is hidden on phones
+  // while the bar is wired (html.sticky-add-always, shop.css), so a page where this
+  // doesn't run keeps its button. Hidden while the cart or wishlist drawer is open. Its button reuses the
   // page's own button (addBtn.click()), so the cart code and the personalisation
   // check run once, in one place. Not on gift cards or sold-out products (no bar,
   // rather than a disabled one). Off with STICKY_ADD_BAR = false; CSS shows it only
@@ -1423,7 +1425,7 @@
   const STICKY_ADD_BAR = true;
   function wireStickyBar() {
     const addBtn = document.getElementById('add-to-cart-btn');
-    if (!STICKY_ADD_BAR || !addBtn || addBtn.dataset.giftCard || addBtn.dataset.soldOut || !('IntersectionObserver' in window)) return;
+    if (!STICKY_ADD_BAR || !addBtn || addBtn.dataset.giftCard || addBtn.dataset.soldOut) return;
     const mainImg = document.getElementById('main-image');
     const priceEl = document.getElementById('product-price');
     const bar = document.createElement('div');
@@ -1455,18 +1457,13 @@
     if (priceEl) mo.observe(priceEl, { childList: true, characterData: true, subtree: true });
     if (mainImg) mo.observe(mainImg, { attributes: true, attributeFilter: ['src'] });
 
-    let pastButton = false;
     const update = () => {
-      const drawerOpen = !!document.querySelector('#cart-drawer.open, #wishlist-drawer.open');
-      const show = pastButton && !drawerOpen;
+      const show = !document.querySelector('#cart-drawer.open, #wishlist-drawer.open');
       bar.hidden = !show;
       document.documentElement.classList.toggle('has-sticky-add', show);
     };
-    new IntersectionObserver(([e]) => {
-      // only once it has gone off the top, not while it is still below the fold
-      pastButton = !e.isIntersecting && e.boundingClientRect.top < 0;
-      update();
-    }).observe(addBtn);
+    document.documentElement.classList.add('sticky-add-always');
+    update();
     const drawers = document.querySelectorAll('#cart-drawer, #wishlist-drawer');
     drawers.forEach(d => new MutationObserver(update).observe(d, { attributes: true, attributeFilter: ['class'] }));
 

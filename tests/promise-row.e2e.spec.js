@@ -45,8 +45,14 @@ for (const vp of WIDTHS) {
       expect(await noOverflow(page)).toBe(true);
       // order: price, Add to Cart, pincode box, age line, icon row, Product details, description
       const y = async s => (await page.locator(s).first().boundingBox()).y;
-      expect(await y('#product-price')).toBeLessThan(await y('#add-to-cart-btn'));
-      expect(await y('#add-to-cart-btn')).toBeLessThan(await y('[data-orderby]'));
+      // phones: Add to Cart lives in the sticky bar (Dec 5), so only desktop checks its place
+      if (await page.locator('#add-to-cart-btn').isVisible()) {
+        expect(await y('#product-price')).toBeLessThan(await y('#add-to-cart-btn'));
+        expect(await y('#add-to-cart-btn')).toBeLessThan(await y('[data-orderby]'));
+      } else {
+        await expect(page.locator('#sticky-add-bar')).toBeVisible();
+        expect(await y('#product-price')).toBeLessThan(await y('[data-orderby]'));
+      }
       expect(await y('[data-orderby]')).toBeLessThan(await y('.promise-icons'));
       expect(await y('.age-warning')).toBeLessThan(await y('.promise-icons'));
       expect(await y('.promise-icons')).toBeLessThan(await y('.product-facts'));
@@ -106,7 +112,7 @@ for (const vp of WIDTHS) {
         await Promise.all([page.waitForURL(re), page.locator('.promise-icons a').nth(i).click()]);
       }
       await fresh(page, OCTOPUS);
-      await page.click('#add-to-cart-btn'); await added(page); await openCart(page);
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page); await openCart(page);
       await page.locator('#cart-returns-note a').click();
       await expect(page).toHaveURL(/\/return-and-exchange-policy\/$/);
     });
@@ -146,7 +152,7 @@ for (const vp of WIDTHS) {
     test('cart footer links: Shipping Policy and FAQ (the FAQ works from every page depth), no second returns link', async ({ page }) => {
       for (const start of [OCTOPUS, '/shop/', '/shop/collections/diwali/']) {
         await fresh(page, start);
-        if (start === OCTOPUS) { await page.click('#add-to-cart-btn'); await added(page); }
+        if (start === OCTOPUS) { await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page); }
         await openCart(page);
         const links = page.locator('.cart-policy-links a');
         await expect(links).toHaveText([/Shipping Policy/, /FAQ/]);
@@ -160,7 +166,7 @@ for (const vp of WIDTHS) {
 
     test('cart under Rs 299: delivery Rs 49, total with delivery, returns note, checkout link intact', async ({ page }) => {
       await fresh(page, OCTOPUS);
-      await page.click('#add-to-cart-btn'); await added(page); await openCart(page);
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page); await openCart(page);
       await expect(page.locator('#cart-delivery-row')).toContainText('Delivery');
       await expect(page.locator('#cart-delivery-price')).toHaveText('₹49');
       await expect(page.locator('#cart-total-label')).toHaveText('Total with delivery');
@@ -175,7 +181,7 @@ for (const vp of WIDTHS) {
 
     test('cart from Rs 299: delivery free, total unchanged', async ({ page }) => {
       await fresh(page, OCTOPUS);
-      await page.click('#add-to-cart-btn'); await added(page); await openCart(page);
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page); await openCart(page);
       await page.click('.qty-inc'); await expect(page.locator('#cart-total-price')).toHaveText('₹498', { timeout: 8_000 });
       await expect(page.locator('#cart-delivery-price')).toHaveText('Free');
       await expect(page.locator('#cart-total-label')).toHaveText('Total with delivery');
@@ -185,7 +191,7 @@ for (const vp of WIDTHS) {
     test('cart with a personalised item: returns note excludes change-of-mind returns', async ({ page }) => {
       await fresh(page, KEYCHAIN);
       await page.fill('#custom-text', 'MH12AB1234');
-      await page.click('#add-to-cart-btn'); await added(page); await openCart(page);
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page); await openCart(page);
       await expect(page.locator('#cart-returns-note')).toHaveText(PERSONAL);
       await expect(page.locator('#cart-returns-note')).not.toContainText('easy returns');
       await expect(page.locator('#cart-total-label')).toHaveText('Total with delivery');
@@ -195,7 +201,7 @@ for (const vp of WIDTHS) {
     test('cart with only a gift card: plain total, no delivery, no returns note', async ({ page }) => {
       await fresh(page, GIFT);
       await page.fill('#gc-email', 'test@example.com');
-      await page.click('#add-to-cart-btn'); await added(page); await openCart(page);
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page); await openCart(page);
       await expect(page.locator('#cart-total-label')).toHaveText('Total');
       await expect(page.locator('#cart-delivery-row')).toBeHidden();
       await expect(page.locator('#cart-returns-note')).toBeHidden();
@@ -205,10 +211,10 @@ for (const vp of WIDTHS) {
     test('cart with a gift card and a product: total with delivery (the gift card does not make delivery free)', async ({ page }) => {
       await fresh(page, GIFT);
       await page.fill('#gc-email', 'test@example.com');
-      await page.click('#add-to-cart-btn'); await added(page);
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page);
       await page.goto(OCTOPUS);
       await page.waitForLoadState('networkidle');
-      await page.click('#add-to-cart-btn');
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click();
       await expect(page.locator('#add-to-cart-btn')).toContainText(/In Cart/i, { timeout: 10_000 });
       await openCart(page);
       await expect(page.locator('#cart-delivery-price')).toHaveText('₹49');
@@ -232,7 +238,7 @@ for (const vp of WIDTHS) {
     test('cart row works under Rs 299 (delivery added to the total)', async ({ page }) => {
       await page.clock.setFixedTime(new Date('2026-11-12T12:00:00+05:30'));
       await fresh(page, OCTOPUS);
-      await page.click('#add-to-cart-btn'); await added(page); await openCart(page);
+      await page.locator('#add-to-cart-btn:visible, #sticky-add-bar .sticky-add-btn:visible').first().click(); await added(page); await openCart(page);
       await expect(page.locator('#cart-total-price')).toHaveText('₹298');
       await shot(page, `cart-under299-${vp.name}`, page.locator('#cart-drawer'));
       await page.click('#cart-close');
