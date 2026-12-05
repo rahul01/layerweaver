@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
+import { listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml } from '../scripts/build-shop-utils.js';
 import { readFileSync } from 'node:fs';
 
 // ── resizedImageUrl ───────────────────────────────────────────────────────────
@@ -475,6 +475,62 @@ describe('buildGoogleFeedXml', () => {
     expect(xml).toContain('<g:availability>out_of_stock</g:availability>');
     expect(xml).toMatch(/<g:shipping>\s*<g:country>IN<\/g:country>\s*<g:price>49.00 INR<\/g:price>/);
   });
+  it('writes our product type and Google\'s category when the item has them', () => {
+    const xml = buildGoogleFeedXml([{ ...item, productType: 'Lamps & Decor', googleCategory: 4636 }], { siteUrl: 'https://www.layerweaver.com', today: '2026-10-01' });
+    expect(xml).toContain('<g:product_type>Lamps &amp; Decor</g:product_type>');
+    expect(xml).toContain('<g:google_product_category>4636</g:google_product_category>');
+    const bare = buildGoogleFeedXml([item], { siteUrl: 'https://www.layerweaver.com', today: '2026-10-01' });
+    expect(bare).not.toContain('g:product_type');
+    expect(bare).not.toContain('g:google_product_category');
+  });
+});
+
+describe('sharedShippingAndReturns', () => {
+  const pageUrl = 'https://www.layerweaver.com/shop/products/ghost-balloon-lamp/';
+  it('writes the return policy once and one shipping node per rate, referenced by @id', () => {
+    const { nodes, extras } = sharedShippingAndReturns(['399.00', '549.00', '199.00', '399.00'], { pageUrl, today: '2026-10-01' });
+    expect(nodes.map(n => n['@id'])).toEqual([`${pageUrl}#return-policy`, `${pageUrl}#shipping-free`, `${pageUrl}#shipping-paid`]);
+    expect(nodes[0]).toEqual({ '@id': `${pageUrl}#return-policy`, ...MERCHANT_RETURN_POLICY });
+    expect(nodes[1]).toEqual({ '@id': `${pageUrl}#shipping-free`, ...offerShippingAndReturns('399.00', { today: '2026-10-01' }).shippingDetails });
+    expect(nodes[2].shippingRate.value).toBe('49.00');
+    expect(extras('199')).toEqual({ shippingDetails: { '@id': `${pageUrl}#shipping-paid` }, hasMerchantReturnPolicy: { '@id': `${pageUrl}#return-policy` } });
+    expect(extras('399').shippingDetails['@id']).toBe(`${pageUrl}#shipping-free`);
+  });
+  it('a page whose prices all ship free has no paid shipping node', () => {
+    expect(sharedShippingAndReturns(['399', '499'], { pageUrl }).nodes).toHaveLength(2);
+  });
+});
+
+describe('variantLabel', () => {
+  it('drops "None" option values from a variant title', () => {
+    expect(variantLabel('Red / None')).toBe('Red');
+    expect(variantLabel('Red / Santa cap + gift box')).toBe('Red / Santa cap + gift box');
+    expect(variantLabel('None / Blue')).toBe('Blue');
+    expect(variantLabel('None')).toBe('');
+    expect(variantLabel(undefined)).toBe('');
+    expect(variantLabel('Nonesuch')).toBe('Nonesuch');
+  });
+});
+
+describe('googleProductCategory', () => {
+  const taxonomy = parseGoogleTaxonomy(readFileSync(new URL('../scripts/data/google-product-taxonomy.txt', import.meta.url), 'utf8'));
+  const cat = path => { const names = path.split(' > '); return { name: names.pop(), ancestors: names.reverse().map(name => ({ name })) }; };
+  it('reads Google\'s taxonomy file', () => {
+    expect(taxonomy.get('Home & Garden > Lighting > Lamps')).toBe(4636);
+    expect(taxonomy.size).toBeGreaterThan(5000);
+  });
+  it('takes the matching Google category, or its nearest ancestor Google has', () => {
+    expect(googleProductCategory(cat('Office Supplies > Book Accessories > Bookmarks'), taxonomy)).toBe(93);
+    expect(googleProductCategory(cat('Home & Garden > Lighting > Lamps > Table Lamps'), taxonomy)).toBe(4636);
+  });
+  it('maps the Shopify names that differ from Google\'s', () => {
+    expect(googleProductCategory(cat('Animals & Pet Supplies > Pet Supplies > Fish & Aquatic Supplies > Aquarium Decors > Bubbling Decorations'), taxonomy)).toBe(5019);
+  });
+  it('gives no category for none, "Uncategorized" or "Gift Cards"', () => {
+    expect(googleProductCategory(null, taxonomy)).toBeNull();
+    expect(googleProductCategory({ name: 'Uncategorized', ancestors: [] }, taxonomy)).toBeNull();
+    expect(googleProductCategory({ name: 'Gift Cards', ancestors: [] }, taxonomy)).toBeNull();
+  });
 });
 
 // ── ageWarningFor ─────────────────────────────────────────────────────────────
@@ -641,6 +697,8 @@ describe('productJsonLd', () => {
   it('a product without variants is one Product with one Offer at the page URL', () => {
     const p = productJsonLd({ ...base, hasVariants: false, variants: [v('1', '1899.00', [{ name: 'Title', value: 'Default Title' }])], offerExtras: () => ({ itemCondition: 'https://schema.org/NewCondition' }) });
     expect(p['@type']).toBe('Product');
+    expect(p['@id']).toBe(`${url}#product`);
+    expect(p.url).toBe(url);
     expect(p.sku).toBe('1');
     expect(p.offers).toEqual({ '@type': 'Offer', price: '1899.00', priceCurrency: 'INR', availability: 'https://schema.org/InStock', url, itemCondition: 'https://schema.org/NewCondition' });
   });
@@ -651,6 +709,7 @@ describe('productJsonLd', () => {
       v('12', '549.00', [{ name: 'balloon color', value: 'Red' }, { name: 'Christmas accessories', value: 'Santa cap + gift box' }], { available: false, image: undefined }),
     ] });
     expect(p['@type']).toBe('ProductGroup');
+    expect(p['@id']).toBe(`${url}#product`);
     expect(p.productGroupID).toBe('916');
     expect(p.url).toBe(url);
     expect(p.variesBy).toEqual(['https://schema.org/color']);
@@ -674,7 +733,7 @@ describe('productJsonLd', () => {
   });
 
   it('adds shipping/returns per variant price and keeps the rating on the group', () => {
-    const rating = { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '12' };
+    const rating = { '@type': 'AggregateRating', ratingValue: 4.9, reviewCount: 12 };
     const p = productJsonLd({ ...base, aggregateRating: rating, hasVariants: true, variants: [v('1', '199', [{ name: 'Size', value: 'S' }])], offerExtras: price => offerShippingAndReturns(price) });
     expect(p.aggregateRating).toEqual(rating);
     expect(p.hasVariant[0].offers.shippingDetails.shippingRate.value).toBe('49.00');

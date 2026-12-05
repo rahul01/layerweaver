@@ -510,17 +510,70 @@ function sizeFor(product, { fallback = true } = {}) {
 
 // schema.org OfferShippingDetails + MerchantReturnPolicy for one offer.
 function offerShippingAndReturns(price, { today } = {}) {
+  return {
+    shippingDetails: shippingDetailsNode(price, today),
+    hasMerchantReturnPolicy: { ...MERCHANT_RETURN_POLICY },
+  };
+}
+
+function shippingDetailsNode(price, today) {
   const handling = handlingDays(today);
   const days = ([min, max]) => ({ '@type': 'QuantitativeValue', minValue: min, maxValue: max, unitCode: 'DAY' });
   return {
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: { '@type': 'MonetaryAmount', value: shippingPriceFor(price).toFixed(2), currency: 'INR' },
-      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
-      deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(handling), transitTime: days(TRANSIT_DAYS) },
-    },
-    hasMerchantReturnPolicy: { ...MERCHANT_RETURN_POLICY },
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: shippingPriceFor(price).toFixed(2), currency: 'INR' },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+    deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(handling), transitTime: days(TRANSIT_DAYS) },
   };
+}
+
+// The same shipping and returns, written once per page: a product with many
+// variants repeated both in every Offer (~13 KB on ghost-balloon-lamp). Returns
+// { nodes, extras }: nodes go in the page's @graph (one return policy, and one
+// shipping node per shipping rate the prices need: free and/or paid); extras(price)
+// gives an Offer the @id references to them.
+function sharedShippingAndReturns(prices, { pageUrl, today } = {}) {
+  const returnsId = `${pageUrl}#return-policy`;
+  const shipId = price => `${pageUrl}#shipping-${shippingPriceFor(price) === 0 ? 'free' : 'paid'}`;
+  const byId = new Map();
+  for (const price of prices) {
+    if (!byId.has(shipId(price))) byId.set(shipId(price), { '@id': shipId(price), ...shippingDetailsNode(price, today) });
+  }
+  return {
+    nodes: [{ '@id': returnsId, ...MERCHANT_RETURN_POLICY }, ...byId.values()],
+    extras: price => ({ shippingDetails: { '@id': shipId(price) }, hasMerchantReturnPolicy: { '@id': returnsId } }),
+  };
+}
+
+// "Red / None" reads "Red": an add-on option left off ("None") isn't part of a
+// variant's name, in structured data or in alt text. All "None" gives ''.
+function variantLabel(title) {
+  return String(title ?? '').split(' / ').filter(x => !/^none$/i.test(x.trim())).join(' / ');
+}
+
+// Google product category for the feed, from the category set on the product in
+// Shopify. Shopify's taxonomy grew out of Google's, so most paths match one in
+// Google's list exactly; a deeper Shopify path ("Lamps > Table Lamps") takes the
+// nearest ancestor Google has. taxonomy: Map of "A > B > C" -> id
+// (parseGoogleTaxonomy). category: Shopify's { name, ancestors: [{ name }] },
+// ancestors nearest first. Returns the id, or null (no category, "Uncategorized").
+const TAXONOMY_RENAMES = { 'Fish & Aquatic Supplies': 'Fish Supplies', 'Aquarium Decors': 'Aquarium Decor' };
+function parseGoogleTaxonomy(text) {
+  const map = new Map();
+  for (const line of String(text).split('\n')) {
+    const m = line.match(/^(\d+) - (.+)$/);
+    if (m) map.set(m[2].trim(), Number(m[1]));
+  }
+  return map;
+}
+function googleProductCategory(category, taxonomy) {
+  if (!category?.name) return null;
+  const path = [...(category.ancestors || []).map(a => a.name).reverse(), category.name].map(n => TAXONOMY_RENAMES[n] || n);
+  for (let n = path.length; n > 0; n--) {
+    const id = taxonomy.get(path.slice(0, n).join(' > '));
+    if (id) return id;
+  }
+  return null;
 }
 
 // Plain text of a Shopify description for structured data and the feed.
@@ -587,12 +640,13 @@ function productJsonLd(p) {
   const offers = v => (p.withOffers === false ? {} : { offers: offer(v, p.hasVariants ? `${p.url}?variant=${v.id}` : p.url) });
   if (!p.hasVariants) {
     const v = p.variants[0];
-    return { '@type': 'Product', name: p.name, description: p.description, image: p.images, brand, sku: v.id, ...rating, ...offers(v) };
+    return { '@type': 'Product', '@id': `${p.url}#product`, name: p.name, description: p.description, url: p.url, image: p.images, brand, sku: v.id, ...rating, ...offers(v) };
   }
   const propOf = variesByMap([...new Set(p.variants.flatMap(v => (v.options || []).map(o => o.name)))]);
   const varies = [...new Set(Object.values(propOf))];
   return {
     '@type': 'ProductGroup',
+    '@id': `${p.url}#product`,
     name: p.name,
     description: p.description,
     url: p.url,
@@ -604,8 +658,7 @@ function productJsonLd(p) {
     hasVariant: p.variants.map(v => {
       const props = {};
       for (const o of v.options || []) if (propOf[o.name]) props[propOf[o.name]] = o.value;
-      // "Red / None" reads "Red": an add-on left off isn't part of the name.
-      const label = (v.options || []).length ? v.options.map(o => o.value).filter(x => !/^none$/i.test(x)).join(' / ') : v.title;
+      const label = (v.options || []).length ? variantLabel(v.options.map(o => o.value).join(' / ')) : v.title;
       return {
         '@type': 'Product',
         name: label ? `${p.name} - ${label}` : p.name,
@@ -627,12 +680,12 @@ const xmlEsc = s => String(s ?? '')
 // first variant in stock); groupId and color are optional, for a future
 // per-variant feed. Items:
 // { id, groupId, title, description, link, imageLink, extraImages, price
-// (number, INR), available, color }. Custom 3D prints have no GTIN/MPN, so
+// (number, INR), available, color, productType, googleCategory (id) }. Custom 3D prints have no GTIN/MPN, so
 // identifier_exists is "no" and the brand is LayerWeaver.
 function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', today } = {}) {
   const handling = handlingDays(today);
   const tag = (name, value) => (value === undefined || value === null || value === '' ? '' : `\n      <${name}>${xmlEsc(value)}</${name}>`);
-  const entries = items.map(it => `    <item>${tag('g:id', it.id)}${tag('g:item_group_id', it.groupId)}${tag('g:title', it.title)}${tag('g:description', it.description)}${tag('g:link', it.link)}${tag('g:image_link', it.imageLink)}${(it.extraImages || []).slice(0, 10).map(u => tag('g:additional_image_link', u)).join('')}${tag('g:availability', it.available ? 'in_stock' : 'out_of_stock')}${tag('g:price', `${Number(it.price).toFixed(2)} INR`)}${tag('g:brand', 'LayerWeaver')}${tag('g:condition', 'new')}${tag('g:identifier_exists', 'no')}${tag('g:color', it.color)}
+  const entries = items.map(it => `    <item>${tag('g:id', it.id)}${tag('g:item_group_id', it.groupId)}${tag('g:title', it.title)}${tag('g:description', it.description)}${tag('g:link', it.link)}${tag('g:image_link', it.imageLink)}${(it.extraImages || []).slice(0, 10).map(u => tag('g:additional_image_link', u)).join('')}${tag('g:availability', it.available ? 'in_stock' : 'out_of_stock')}${tag('g:price', `${Number(it.price).toFixed(2)} INR`)}${tag('g:brand', 'LayerWeaver')}${tag('g:condition', 'new')}${tag('g:identifier_exists', 'no')}${tag('g:product_type', it.productType)}${tag('g:google_product_category', it.googleCategory)}${tag('g:color', it.color)}
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>${shippingPriceFor(it.price).toFixed(2)} INR</g:price>
@@ -645,4 +698,4 @@ function buildGoogleFeedXml(items, { siteUrl, title = 'LayerWeaver products', to
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEsc(title)}</title>\n    <link>${xmlEsc(siteUrl)}</link>\n    <description>${xmlEsc(title)}</description>\n${entries}\n  </channel>\n</rss>\n`;
 }
 
-module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
+module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml };
