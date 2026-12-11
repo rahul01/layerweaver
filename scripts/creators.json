@@ -72,6 +72,12 @@
       "name": "Bhavishya",
       "landing": "shop/collections/diwali/",
       "since": "2026-10-10"
+    },
+    {
+      "slug": "rutika",
+      "name": "Rutika",
+      "landing": "shop/products/ghost-balloon-lamp/",
+      "since": "2026-12-11"
     }
   ]
 }
