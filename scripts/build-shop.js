@@ -1667,7 +1667,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
 
                     ${giftCard
                       ? '<p class="giftcard-delivery"><i class="fa-solid fa-envelope"></i> Delivered by email - no shipping. Spend it on anything in the store.</p>'
-                      : isContactOnly(product) || isCustomPrice(product) ? '' : '<div class="orderby" data-orderby hidden></div>'}
+                      : isContactOnly(product) || isCustomPrice(product) ? '' : `<div class="orderby" data-orderby data-dispatch="${escAttr(LWPromise.dispatchLine({ personalised: isPersonalised(product) }))}"${isPersonalised(product) ? ' data-personalised' : ''} hidden></div>`}
 
                     ${PRODUCT_ICON_ROW || isContactOnly(product) || isCustomPrice(product) || giftCard ? '' : promiseRowHtml(isPersonalised(product), parseFloat(product.priceRange.minVariantPrice.amount))}
 

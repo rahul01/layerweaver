@@ -45,8 +45,8 @@ describe('pincode line while the notice is on', () => {
     const on = { active: () => true, arrivesAfterShip };
     const off = { active: () => false, arrivesAfterShip };
     expect(arrivesInForPincode('560001', undefined, on)).toBe('Ships on 12 Nov. Then usually arrives in 4-6 days.');
-    expect(arrivesInForPincode('560001', undefined, off)).toBe('Usually arrives in 5-7 days.');
-    expect(arrivesInForPincode('560001')).toBe('Usually arrives in 5-7 days.');
+    expect(arrivesInForPincode('560001', undefined, off)).toBe('Usually arrives in 5-7 days from your order.');
+    expect(arrivesInForPincode('560001')).toBe('Usually arrives in 5-7 days from your order.');
     expect(arrivesInForPincode('123', undefined, on)).toBeNull();
   });
 });

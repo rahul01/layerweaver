@@ -138,11 +138,15 @@ export function pincodeZone(pin) {
 // as the FAQ and the Shipping Policy.
 // Shown all year, unlike the Diwali order-by line.
 export const ARRIVES_IN = { pune: '3-5', mumbai: '3-5', maharashtra: '3-6', metro: '5-7', india: '6-8' };
-export function arrivesInForPincode(pin, cfg = ARRIVES_IN, holiday = null) {
+// Personalised pieces leave the studio in about a week, so ARRIVES_IN (which assumes the
+// normal 2 days) would be too short: they get the courier days after shipping instead,
+// AFTER_SHIP in /holiday.js (passed in as afterShip; cart.js reads window.LWHoliday.AFTER_SHIP).
+export function arrivesInForPincode(pin, cfg = ARRIVES_IN, holiday = null, { personalised = false, afterShip = null } = {}) {
   const zone = pincodeZone(pin);
   if (!zone) return null;
   if (holiday && holiday.active()) return holiday.arrivesAfterShip(zone); // /holiday.js, while the notice is on
-  return `Usually arrives in ${cfg[zone]} days.`;
+  if (personalised && afterShip?.[zone]) return `Usually arrives ${afterShip[zone]} days after it leaves our studio.`;
+  return `Usually arrives in ${cfg[zone]} days from your order.`;
 }
 
 // Mirrors script.js's passUtmToWhatsApp(). A WhatsApp chat carries nothing

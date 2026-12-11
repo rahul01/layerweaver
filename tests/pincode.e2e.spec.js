@@ -33,20 +33,20 @@ for (const vp of WIDTHS) {
         // Rest of India (Guwahati).
         await fillPincode(page, '[data-orderby]:visible', '781001');
         const res = box.locator('.orderby-result');
-        await expect(res).toHaveText('Usually arrives in 6-8 days.');
+        await expect(res).toHaveText('Usually arrives in 6-8 days from your order.');
         await expect(box.locator('.orderby-label')).toContainText('When will it arrive?');
         await expect(box).not.toContainText(/Diwali|Order by|e-gift/);
         // Maharashtra (Pune).
         await fillPincode(page, '[data-orderby]:visible', '411001');
-        await expect(res).toHaveText('Usually arrives in 3-5 days.');
+        await expect(res).toHaveText('Usually arrives in 3-5 days from your order.');
         // Mumbai, rest of Maharashtra (Nashik), Goa.
         for (const [pin, days] of [['400001', '3-5'], ['422001', '3-6'], ['403001', '6-8']]) {
           await fillPincode(page, '[data-orderby]:visible', pin);
-          await expect(res).toHaveText(`Usually arrives in ${days} days.`);
+          await expect(res).toHaveText(`Usually arrives in ${days} days from your order.`);
         }
         // Metro (Bengaluru).
         await fillPincode(page, '[data-orderby]:visible', '560001');
-        await expect(res).toHaveText('Usually arrives in 5-7 days.');
+        await expect(res).toHaveText('Usually arrives in 5-7 days from your order.');
         if (SHOTS) await box.screenshot({ path: `${SHOTS}/product-${vp.name}.png` });
       });
 
@@ -62,7 +62,7 @@ for (const vp of WIDTHS) {
         await expect(box).toBeVisible();
         await fillPincode(page, '.orderby-cart', '781001');
         const res = box.locator('.orderby-result');
-        await expect(res).toHaveText('Usually arrives in 6-8 days.');
+        await expect(res).toHaveText('Usually arrives in 6-8 days from your order.');
         await expect(box).not.toContainText(/Diwali|Order by|e-gift/);
         if (SHOTS) await page.locator('#cart-drawer').screenshot({ path: `${SHOTS}/cart-${vp.name}.png` });
       });

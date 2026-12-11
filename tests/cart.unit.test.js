@@ -271,15 +271,20 @@ describe('pincodeZone', () => {
 
 describe('arrivesInForPincode', () => {
   it('gives the measured order-to-door range for the pincode\'s zone', () => {
-    expect(arrivesInForPincode('411045')).toBe('Usually arrives in 3-5 days.'); // Pune
-    expect(arrivesInForPincode('400001')).toBe('Usually arrives in 3-5 days.'); // Mumbai
-    expect(arrivesInForPincode('422001')).toBe('Usually arrives in 3-6 days.'); // Nashik, rest of Maharashtra
-    expect(arrivesInForPincode('560102')).toBe('Usually arrives in 5-7 days.'); // Bengaluru
-    expect(arrivesInForPincode('781001')).toBe('Usually arrives in 6-8 days.'); // Guwahati
-    expect(arrivesInForPincode('403001')).toBe('Usually arrives in 6-8 days.'); // Goa is not Maharashtra
+    expect(arrivesInForPincode('411045')).toBe('Usually arrives in 3-5 days from your order.'); // Pune
+    expect(arrivesInForPincode('400001')).toBe('Usually arrives in 3-5 days from your order.'); // Mumbai
+    expect(arrivesInForPincode('422001')).toBe('Usually arrives in 3-6 days from your order.'); // Nashik, rest of Maharashtra
+    expect(arrivesInForPincode('560102')).toBe('Usually arrives in 5-7 days from your order.'); // Bengaluru
+    expect(arrivesInForPincode('781001')).toBe('Usually arrives in 6-8 days from your order.'); // Guwahati
+    expect(arrivesInForPincode('403001')).toBe('Usually arrives in 6-8 days from your order.'); // Goa is not Maharashtra
   });
   it('nothing for a pincode that isn\'t 6 digits', () => {
     expect(arrivesInForPincode('4110')).toBeNull();
+    // Personalised: courier days after the week in the studio (AFTER_SHIP from /holiday.js).
+    const afterShip = { pune: '2-4', mumbai: '3-5', maharashtra: '3-5', metro: '4-6', india: '5-8' };
+    expect(arrivesInForPincode('560102', undefined, null, { personalised: true, afterShip })).toBe('Usually arrives 4-6 days after it leaves our studio.');
+    expect(arrivesInForPincode('411045', undefined, null, { personalised: true, afterShip })).toBe('Usually arrives 2-4 days after it leaves our studio.');
+    expect(arrivesInForPincode('560102', undefined, null, { personalised: false, afterShip })).toBe('Usually arrives in 5-7 days from your order.');
     expect(arrivesInForPincode('')).toBeNull();
   });
 });

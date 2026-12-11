@@ -483,13 +483,16 @@
     return 'india';
   }
 
-  function arrivesInForPincode(pin) {
+  function arrivesInForPincode(pin, personalised = false) {
     const zone = pincodeZone(pin);
     if (!zone) return null;
     // While the holiday notice is on (/holiday.js), when it ships and how long it takes after that.
     const holiday = window.LWHoliday;
     if (holiday && holiday.active()) return holiday.arrivesAfterShip(zone);
-    return `Usually arrives in ${ARRIVES_IN[zone]} days.`;
+    // Personalised pieces leave in about a week: courier days after shipping, not order-to-door.
+    const afterShip = holiday && holiday.AFTER_SHIP;
+    if (personalised && afterShip && afterShip[zone]) return `Usually arrives ${afterShip[zone]} days after it leaves our studio.`;
+    return `Usually arrives in ${ARRIVES_IN[zone]} days from your order.`;
   }
 
   function savedPincode() {
@@ -498,7 +501,8 @@
 
   function showOrderBy(box, pin) {
     const res = box.querySelector('.orderby-result');
-    const eta = arrivesInForPincode(pin);
+    // data-personalised: a personalised product page, or a cart holding a personalised piece.
+    const eta = arrivesInForPincode(pin, 'personalised' in box.dataset);
     if (!pin) { res.textContent = ''; res.className = 'orderby-result'; return; }
     if (!eta) { res.textContent = 'Enter a 6-digit pincode.'; res.className = 'orderby-result orderby-error'; return; }
     res.textContent = eta; res.className = 'orderby-result orderby-eta';
@@ -507,10 +511,14 @@
   function renderOrderBy() {
     const pin = savedPincode();
     const label = '<i class="fa-solid fa-truck-fast"></i> When will it arrive?';
+    const holidayOn = !!(window.LWHoliday && window.LWHoliday.active());
     document.querySelectorAll('[data-orderby]').forEach(box => {
+      // Product pages only (data-dispatch from promise-row.js); off while the holiday notice is on.
+      const dispatch = box.dataset.dispatch && !holidayOn ? `<p class="orderby-dispatch">${esc(box.dataset.dispatch)}</p>` : '';
       box.innerHTML = `
         <form class="orderby-form" novalidate>
           <label class="orderby-label">${label}</label>
+          ${dispatch}
           <div class="orderby-row">
             <input type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Your pincode" aria-label="Your pincode" value="${esc(pin)}">
             <button type="submit">Check</button>
@@ -1014,6 +1022,14 @@
     const cartOrderBy = document.querySelector('.orderby-cart');
     if (cartOrderBy && cartOrderBy.innerHTML) {
       cartOrderBy.hidden = !cart.lines.edges.some(e => e.node.merchandise.requiresShipping !== false);
+      // A personalised piece (a shippable line with buyer-entered properties, the same rule as the
+      // returns note; gift card recipient fields don't count) holds the whole parcel for about a week.
+      const hasPersonalised = cart.lines.edges.some(e => e.node.merchandise.requiresShipping !== false
+        && e.node.attributes?.some(a => a.value && !a.key.startsWith('_')));
+      if (hasPersonalised !== ('personalised' in cartOrderBy.dataset)) {
+        if (hasPersonalised) cartOrderBy.dataset.personalised = ''; else delete cartOrderBy.dataset.personalised;
+        showOrderBy(cartOrderBy, cartOrderBy.querySelector('input')?.value.replace(/\D/g, '') || savedPincode());
+      }
     }
     renderRewardsBar();
   }

@@ -93,7 +93,7 @@ for (const vp of [{ name: 'phone', width: 375, height: 800 }, { name: 'desktop',
       await expect(page.locator('.holiday-note')).toBeHidden();
       await page.locator('[data-orderby] input').first().fill('560001');
       await page.locator('[data-orderby] button').first().click();
-      await expect(page.locator('[data-orderby] .orderby-result').first()).toHaveText('Usually arrives in 5-7 days.');
+      await expect(page.locator('[data-orderby] .orderby-result').first()).toHaveText('Usually arrives in 5-7 days from your order.');
     });
 
     test('gift card page: no ship note (it is emailed)', async ({ page }) => {

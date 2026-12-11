@@ -23,6 +23,10 @@
     personalised: 'Made just for you.',
     policyLink: 'Return policy',
     policyLinkPersonalised: 'See our return policy.',
+    // Dec 7, 2026: 94% of orders Sep 1 - Dec 7 left within 48 hours (Nov holiday left out). Plain
+    // "within 2 days", no percentage and no guarantee: the number moves in busy months.
+    dispatch: 'Printed to order. Leaves our studio within 2 days.',
+    dispatchPersonalised: 'Made just for you. Leaves our studio within a week.',
   };
 
   // Delivery charge for the shippable items' total (gift cards left out).
@@ -70,6 +74,13 @@
     return rows;
   }
 
+  // Dispatch line in the product page's pincode box (personalised pieces take about a week,
+  // FAQ and shipping policy). None for gift cards. cart.js hides it while the holiday notice is on.
+  function dispatchLine({ personalised = false, giftCard = false } = {}) {
+    if (giftCard) return '';
+    return personalised ? COPY.dispatchPersonalised : COPY.dispatch;
+  }
+
   // Cart footer numbers. shippableTotal: shippable items' total, gift cards out.
   // itemsTotal: the cart's own total (gift cards in). needsShipping: any line
   // ships. hasDiscount: a code or automatic discount is on the cart - then we do
@@ -80,5 +91,5 @@
     return { delivery, total: itemsTotal + delivery, label: 'Total with delivery' };
   }
 
-  return { DELIVERY_FEE, FREE_FROM, RETURN_DAYS, POLICY_PATH, COPY, deliveryCost, promiseLines, iconRow, productDetails, cartTotals };
+  return { DELIVERY_FEE, FREE_FROM, RETURN_DAYS, POLICY_PATH, COPY, deliveryCost, promiseLines, iconRow, productDetails, dispatchLine, cartTotals };
 });
