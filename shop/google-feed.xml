@@ -2240,5 +2240,31 @@ Size: 9 cm tall, fits in your palm</g:description>
         <g:max_transit_time>6</g:max_transit_time>
       </g:shipping>
     </item>
+    <item>
+      <g:id>9488478765278</g:id>
+      <g:title>Doom Mask</g:title>
+      <g:description>Put it on and own the room. Riveted armour plates, a heavy scowling brow and a slotted mouth grille, printed full size in one piece. Wear it to a costume party or hang it on the wall.
+Size: about 26 x 18 x 12 cm
+Weight: about 230 g
+Finish: silver grey</g:description>
+      <g:link>https://www.layerweaver.com/shop/products/doom-mask/</g:link>
+      <g:image_link>https://cdn.shopify.com/s/files/1/0784/9404/0286/files/Futuristic_Silver_Armored_Helmet.png?v=1797340924</g:image_link>
+      <g:additional_image_link>https://cdn.shopify.com/s/files/1/0784/9404/0286/files/3D-Printed_Gray_Helmet_Mask.png?v=1797340924</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1499.00 INR</g:price>
+      <g:brand>LayerWeaver</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Masks &amp; Cosplay</g:product_type>
+      <g:google_product_category>5194</g:google_product_category>
+      <g:shipping>
+        <g:country>IN</g:country>
+        <g:price>0.00 INR</g:price>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>2</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>6</g:max_transit_time>
+      </g:shipping>
+    </item>
   </channel>
 </rss>
