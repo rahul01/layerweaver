@@ -295,7 +295,7 @@ describe('withUtmTags', () => {
   const text = h => new URL(h).searchParams.get('text');
   it('adds the original tags to our link already in the message', () => {
     const t = text(withUtmTags(`https://wa.me/917558783018?text=${encodeURIComponent(`Hi! I'm interested in Sardine\n${page}`)}`, ad, page));
-    expect(t).toBe(`Hi! I'm interested in Sardine\n${page}?utm_source=facebook&utm_medium=paid_social&utm_campaign=LW+Diwali+Prospecting&utm_content=P-sardine`);
+    expect(t).toBe(`Hi! I'm interested in Sardine\n${page}?utm_source=facebook&utm_medium=paid_social&utm_campaign=LW%20Diwali%20Prospecting&utm_content=P-sardine`);
     expect(t).not.toMatch(/fbclid/);
   });
   it('adds the current page link when the message has none', () => {

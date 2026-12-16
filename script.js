@@ -59,7 +59,7 @@
     if (!tags.length) return;
     const text = url.searchParams.get('text') || '';
     if (/utm_[a-z]+=/i.test(text)) return;
-    const tag = function (l) { const u = new URL(l); tags.forEach(function (k) { u.searchParams.set(k, attr[k]); }); return u.toString(); };
+    const tag = function (l) { const u = new URL(l); tags.forEach(function (k) { u.searchParams.set(k, attr[k]); }); return u.toString().replace(/\+/g, '%20'); };
     const ours = /https?:\/\/(?:www\.)?layerweaver\.com\/[^\s]*/i;
     const page = location.origin + location.pathname;
     url.searchParams.set('text', ours.test(text) ? text.replace(ours, tag) : (text.trim() || 'Hi!') + '\n' + tag(page));

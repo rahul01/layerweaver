@@ -167,7 +167,8 @@ export function withUtmTags(href, attr, pageUrl) {
   const tag = link => {
     const u = new URL(link);
     for (const [k, v] of tags) u.searchParams.set(k, v);
-    return u.toString();
+    // Spaces as %20, not +: WhatsApp turns a + in a message into a space and cuts the link there.
+    return u.toString().replace(/\+/g, '%20');
   };
   const ours = /https?:\/\/(?:www\.)?layerweaver\.com\/[^\s]*/i;
   const next = ours.test(text)
