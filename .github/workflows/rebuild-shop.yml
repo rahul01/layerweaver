@@ -85,3 +85,13 @@ jobs:
         run: |
           gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq '"Pages build requested: " + .status' \
             || echo "::warning::Couldn't request a Pages build - the push may still publish by itself; check Settings -> Pages."
+
+      # Tell Bing (and the other IndexNow engines) which pages changed, once
+      # Pages has published them. scripts/indexnow.js compares sitemap.xml with
+      # the commit before this build. A failure here doesn't undo the publish.
+      - name: Tell Bing which pages changed (IndexNow)
+        if: steps.push.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/indexnow.js --from HEAD^ --wait-pages "$(git rev-parse HEAD)" --send

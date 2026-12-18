@@ -1,0 +1,54 @@
+# IndexNow for sitemap changes pushed by people (a local `npm run build-shop`):
+# once Pages has published the push, tells Bing (and Yandex, Naver, Seznam)
+# which pages changed. Rebuilds from the dashboard do this in rebuild-shop.yml,
+# because a push made with the workflow's own token doesn't start this one.
+# Run it by hand with "all" to submit every page in the sitemap.
+name: IndexNow
+run-name: IndexNow - ${{ github.event_name == 'workflow_dispatch' && 'every page' || 'changed pages' }}
+
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every page in sitemap.xml, not just the last push's changes
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Tell Bing which pages changed (IndexNow)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = "true" ]; then
+            node scripts/indexnow.js --all --send
+          else
+            node scripts/indexnow.js --from "$BEFORE" --wait-pages "$GITHUB_SHA" --send
+          fi
