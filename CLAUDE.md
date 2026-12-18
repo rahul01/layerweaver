@@ -60,11 +60,17 @@ Two ways to run it:
    - requests a Pages build explicitly (a push made with the workflow's own token may not
      trigger one);
    - runs one at a time (concurrency group `rebuild-shop`), 15-minute timeout.
+   - then tells Bing which pages changed (IndexNow, `scripts/indexnow.js`): it waits for the Pages
+     build, compares `sitemap.xml` with the commit before, and sends new, re-dated and removed URLs.
    Inputs: `reason` (run name and commit message) and `requested_by` (the dashboard username).
 
 What this means when working here:
 
 - **Pull before you push.** The robot's commits land on `main` at any time.
+- **IndexNow** (Bing, Yandex, Naver, Seznam): the key file `44570e55cf71ad16ae460263c1b351cb.txt` at
+  the root must stay (it is public by design). `.github/workflows/indexnow.yml` pings after a
+  person pushes a changed `sitemap.xml`; run it by hand to submit every page. Dry run locally:
+  `node scripts/indexnow.js --from HEAD~1`.
 - **Use the workflow to publish data-only changes** (new product, photos, price, reviews in
   Shopify / Judge.me): no local build or commit needed - press Rebuild site.
 - **Search snippets are edited in Shopify, not code.** A product's or collection's "Search engine
