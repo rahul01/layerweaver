@@ -9,8 +9,9 @@ const fs = require('fs');
 const path = require('path');
 const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
+const { openAiFeedRows, validateRows } = require('./openai-feed');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml } = require('./build-shop-utils');
+const { GOOGLE_FEED_EXCLUDE, heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -40,7 +41,6 @@ const SITE_URL = 'https://www.layerweaver.com';
 // companies' characters (Cubone, The Mask), which Google can flag as
 // counterfeit. The test feed's 5 products go to Merchant Center first (www
 // product pages, checkout on shop.layerweaver.com).
-const GOOGLE_FEED_EXCLUDE = ['chill-guy-lamp', 'cubone-keychain', 'the-mask-wooden-loki-mask'];
 const GOOGLE_FEED_TEST = ['ghost-balloon-lamp', 'sardine-fishbone-jewelry-organizer', 'octopus-table-lamp', 'kumiko-tea-light-lantern', 'ghost-lamp-t-rex-gift-set'];
 const BUILD_VER = Date.now();
 
@@ -2771,6 +2771,14 @@ async function main() {
   fs.writeFileSync(path.join(shopDir, 'google-feed.xml'), buildGoogleFeedXml(feedProducts.map(feedItem), { siteUrl: SITE_URL }));
   fs.writeFileSync(path.join(shopDir, 'google-feed-test.xml'), buildGoogleFeedXml(feedProducts.filter(p => GOOGLE_FEED_TEST.includes(p.handle)).map(feedItem), { siteUrl: SITE_URL, title: 'LayerWeaver products (test)' }));
   console.log(`Generated shop/google-feed.xml (${feedProducts.length} products) and shop/google-feed-test.xml`);
+
+  // OpenAI (ChatGPT) product feed (Dec 19, 2026): one JSONL row per variant, same
+  // exclusions as the Google feed. Hosted at /shop/openai-feed.jsonl.
+  const openAiRows = openAiFeedRows(products);
+  const openAiProblems = validateRows(openAiRows);
+  if (openAiProblems.length) console.warn(`  ⚠️  WARNING: OpenAI feed has ${openAiProblems.length} problem(s), first: ${openAiProblems[0]}`);
+  fs.writeFileSync(path.join(shopDir, 'openai-feed.jsonl'), openAiRows.map(r => JSON.stringify(r)).join('\n') + '\n');
+  console.log(`Generated shop/openai-feed.jsonl (${openAiRows.length} rows)`);
 
   // Remove stale product/collection directories no longer in Shopify
   const productHandles = new Set(products.map(p => p.handle));

@@ -677,6 +677,11 @@ const xmlEsc = s => String(s ?? '')
   .replace(/—/g, '-')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Left out of every product feed (Google, OpenAI): the Chill Guy lamp until its 3D
+// model licence is in place, and items based on other companies' characters
+// (Cubone, The Mask), which can be flagged as counterfeit.
+const GOOGLE_FEED_EXCLUDE = ['chill-guy-lamp', 'cubone-keychain', 'the-mask-wooden-loki-mask'];
+
 // Google Merchant Center product feed (RSS 2.0 with the g: namespace). The
 // build writes one item per product, at the price its page shows first (the
 // first variant in stock); groupId and color are optional, for a future
@@ -720,4 +725,4 @@ function redirectPageHtml(target) {
 `;
 }
 
-module.exports = { heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml };
+module.exports = { GOOGLE_FEED_EXCLUDE, heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml };
