@@ -2777,8 +2777,11 @@ async function main() {
   const openAiRows = openAiFeedRows(products);
   const openAiProblems = validateRows(openAiRows);
   if (openAiProblems.length) console.warn(`  ⚠️  WARNING: OpenAI feed has ${openAiProblems.length} problem(s), first: ${openAiProblems[0]}`);
-  fs.writeFileSync(path.join(shopDir, 'openai-feed.jsonl'), openAiRows.map(r => JSON.stringify(r)).join('\n') + '\n');
-  console.log(`Generated shop/openai-feed.jsonl (${openAiRows.length} rows)`);
+  const openAiJsonl = openAiRows.map(r => JSON.stringify(r)).join('\n') + '\n';
+  fs.writeFileSync(path.join(shopDir, 'openai-feed.jsonl'), openAiJsonl);
+  // The same file gzipped (OpenAI accepts jsonl.gz); gzipSync writes no timestamp, so an unchanged feed is byte-identical.
+  fs.writeFileSync(path.join(shopDir, 'openai-feed.jsonl.gz'), require('zlib').gzipSync(openAiJsonl, { level: 9 }));
+  console.log(`Generated shop/openai-feed.jsonl and .jsonl.gz (${openAiRows.length} rows)`);
 
   // Remove stale product/collection directories no longer in Shopify
   const productHandles = new Set(products.map(p => p.handle));
