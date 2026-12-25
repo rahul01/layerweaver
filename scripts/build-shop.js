@@ -532,6 +532,43 @@ function addOnOption(product) {
   return null;
 }
 
+// Off season (Dec 25, 2026): these add-ons and add-on-only products are not offered on
+// the site. Shopify is untouched (an option change there drafts fixed bundles), so the
+// variants stay buyable in Shopify. Empty both lists when the season returns.
+const OFF_SEASON_ADD_ONS = ['Santa cap + gift box'];
+// Page stays (old links), but no grid card, search, suggestion, feed or sitemap entry.
+const OFF_SEASON_PRODUCTS = ['santa-cap-gift-box-for-ghost-lamp'];
+
+// The product as it was before the add-on: only its "None" variants, without that option.
+function withoutOffSeasonAddOn(product) {
+  const addOn = addOnOption(product);
+  if (!addOn || !OFF_SEASON_ADD_ONS.includes(addOn.value)) return product;
+  const all = product.variants.edges.map(e => e.node);
+  const kept = all.filter(v => optionValue(v, addOn.name) === 'None').map(v => {
+    const selectedOptions = v.selectedOptions.filter(o => o.name !== addOn.name);
+    return { ...v, selectedOptions, title: selectedOptions.map(o => o.value).join(' / ') };
+  });
+  const keptImages = new Set(kept.map(v => v.image?.url));
+  const addOnImages = new Set(all.map(v => v.image?.url).filter(u => u && !keptImages.has(u)));
+  const prices = kept.map(v => v.price).sort((a, b) => parseFloat(a.amount) - parseFloat(b.amount));
+  return {
+    ...product,
+    options: product.options.filter(o => o.name !== addOn.name),
+    variants: { edges: kept.map(node => ({ node })) },
+    images: { edges: product.images.edges.filter(e => !addOnImages.has(e.node.url)) },
+    priceRange: { minVariantPrice: prices[0], maxVariantPrice: prices[prices.length - 1] },
+    // Shopify's description explains the add-on in its own paragraph, headed by the option name.
+    descriptionHtml: (product.descriptionHtml || '').replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*<\/p>\s*/g, p => p.includes(addOn.name) ? '' : p),
+    description: (product.description || '').split('\n').filter(line => !line.startsWith(addOn.name)).join('\n'),
+  };
+}
+
+// Christmas-only products: still sold, but not picked for the home or shop banner collages.
+const OFF_SEASON_BANNER = [
+  ...OFF_SEASON_PRODUCTS, 'wobble-santa', 'wobble-snowman', 'sitting-santa', 'snowman-clicker', 'snowman-with-articulated-legs',
+  'tree-articulated-legs', 'santa-hat-spiral-fidget', 'personalized-christmas-name-ornament', 'custom-photo-christmas-ornament',
+];
+
 // Collection pages whose cards lead with a product's add-on variant (its photo,
 // price and swatches, linking to the product page with the add-on chosen).
 const ADD_ON_COLLECTIONS = ['christmas'];
@@ -1072,9 +1109,8 @@ function productCardHtml(product, productsBase, reviewData = null, eager = false
 // Off-season collections keep their pages (old WhatsApp and ad links still work) and stay in Shopify
 // for Meta, but get no nav chip, dropdown item or "More" entry. Put a handle back in
 // COLLECTION_NAV (and take it out of NAV_OFF_SEASON) when its season returns.
-const NAV_OFF_SEASON = ['halloween', 'diwali'];
+const NAV_OFF_SEASON = ['halloween', 'diwali', 'christmas'];
 const COLLECTION_NAV = [
-  'christmas',
   { label: 'Gifts', handles: ['gifts-for-her', 'made-for-you', 'gamers-and-geek-gifts', 'bundles'] },
   { label: 'Home & Decor', handles: ['lamps-and-lighting', 'lamps-and-decor', 'plants-and-nature', 'aquarium-tech-and-accessories'] },
   { label: 'Toys & Fidgets', handles: ['toys-games-and-desk-buddies', 'articulated-fidgets', 'dino-skeletons'] },
@@ -1250,7 +1286,7 @@ function generateShopIndex(products, collections, reviewsMap = {}) {
   const productCards = singleProducts.map((p, i) => productCardHtml(p, 'products/', reviewsMap[p.handle], i < 4)).join('\n');
 
   // Pick the first product image from each collection for the "All" banner
-  const BANNER_EXCLUDE = ['cone-fidget'];
+  const BANNER_EXCLUDE = ['cone-fidget', ...OFF_SEASON_BANNER];
   const allBannerImages = collections.flatMap(c =>
     c.products
       .filter(p => !BANNER_EXCLUDE.includes(p.handle))
@@ -2061,25 +2097,15 @@ function collagebannerHtml(title, description, images, eyebrow = '') {
 // CTA and carousel are all about its collections. Set it to null after the
 // season to restore the evergreen hero below - nothing to hand-edit.
 // Nov 9 2026: the Diwali/Halloween festive object is in git history before the Nov 9 2026 cleanup.
-// Christmas 2026 (Nov 21): set HERO_FESTIVE back to null after Dec 25, the same day as
-// CHRISTMAS_RIBBON = false + node scripts/apply-christmas-ribbon.js --remove; also add 'christmas'
-// to NAV_OFF_SEASON (and take it out of COLLECTION_NAV), or its slide stays in the evergreen carousel. Then rebuild.
+// Christmas 2026 (removed Dec 25): that festive object is in git history. A future one has
+// theme, heading, collections, callouts and cta, like HERO_EVERGREEN plus `theme` and `collections`.
 // `theme` adds hero-eyebrow--<theme>; callout/cta themes style their cards and button (styles.css).
 // Prices here are typed by hand - tests/hero.unit.test.js checks "from ₹N" against the product page.
-const HERO_FESTIVE = {
-  theme: 'christmas',
-  heading: 'Little gifts for a <span class="brand-text">merry Christmas</span>',
-  collections: ['christmas', 'lamps-and-lighting', 'made-for-you'],
-  callouts: [
-    { theme: 'christmas', icon: '🎄', name: 'Christmas Collection', desc: 'Wobble Santas, snowmen &amp; name ornaments', href: 'shop/collections/christmas/' },
-    { theme: 'christmas', icon: '🎅', name: 'Ghost balloon lamp, from&nbsp;₹399', desc: 'Add a Santa cap and gift box for ₹150', href: 'shop/products/ghost-balloon-lamp/' },
-  ],
-  cta: { label: 'Shop Christmas gifts', href: 'shop/collections/christmas/', theme: 'christmas' },
-};
+const HERO_FESTIVE = null;
 
-// Christmas 2026: the paper strip under the logo on every shop page (hand-written pages: node scripts/apply-christmas-ribbon.js).
-// Set to false after Dec 25 and run the script with --remove.
-const CHRISTMAS_RIBBON = true;
+// The Christmas paper strip under the logo on every shop page (hand-written pages:
+// node scripts/apply-christmas-ribbon.js, --remove to take it out).
+const CHRISTMAS_RIBBON = false;
 
 // The hero outside festivals: shop first (Rahul, Oct 24), services last. Same shape as HERO_FESTIVE;
 // the carousel shows every in-season collection.
@@ -2147,7 +2173,7 @@ ${items}
 }
 
 function heroCarouselSlidesHtml(collections) {
-  const BANNER_EXCLUDE = ['cone-fidget'];
+  const BANNER_EXCLUDE = ['cone-fidget', ...OFF_SEASON_BANNER];
 
   const slides = collections.map((collection, i) => {
     const theme = SEASONAL_THEMES[collection.handle];
@@ -2247,7 +2273,7 @@ function generateCollectionPage(collection, collections, reviewsMap = {}) {
   const productCards = collection.products.map((p, i) => productCardHtml(p, '../../products/', reviewsMap[p.handle], i < 4,
     { preferAddOn: ADD_ON_COLLECTIONS.includes(collection.handle) })).join('\n');
 
-  const BANNER_EXCLUDE = ['cone-fidget'];
+  const BANNER_EXCLUDE = ['cone-fidget', ...OFF_SEASON_BANNER];
   const seasonal = SEASONAL_THEMES[collection.handle];
   const bannerImages = (featuredProducts(collection) || collection.products
     .filter(p => !BANNER_EXCLUDE.includes(p.handle))
@@ -2661,7 +2687,8 @@ async function main() {
   // see PER_CHAR_SURCHARGE_VARIANTS) are published to the headless channel so
   // cart.js can add them by variant GID, but must never appear as a real
   // product: no product page, no listing card, no search/sitemap entry.
-  const products = (await fetchProducts()).filter(p => !p.tags.includes('internal'));
+  const products = (await fetchProducts()).filter(p => !p.tags.includes('internal')).map(withoutOffSeasonAddOn);
+  const listed = products.filter(p => !OFF_SEASON_PRODUCTS.includes(p.handle));
   console.log(`Found ${products.length} product(s)`);
 
   console.log('Fetching collections...');
@@ -2678,10 +2705,10 @@ async function main() {
   fs.mkdirSync(productsDir, { recursive: true });
   fs.mkdirSync(collectionsDir, { recursive: true });
 
-  fs.writeFileSync(path.join(shopDir, 'index.html'), generateShopIndex(products, collections, reviewsMap));
+  fs.writeFileSync(path.join(shopDir, 'index.html'), generateShopIndex(listed, collections, reviewsMap));
   console.log('Generated shop/index.html');
 
-  const searchIndex = products.map(p => ({
+  const searchIndex = listed.map(p => ({
     handle: p.handle,
     title:  p.title,
     price:  isContactOnly(p) ? '' : formatPrice(p.priceRange.minVariantPrice.amount, p.priceRange.minVariantPrice.currencyCode),
@@ -2731,7 +2758,7 @@ async function main() {
   }
 
   // "You may also like" never suggests the gift card.
-  const relatable = products.filter(p => !isGiftCard(p));
+  const relatable = listed.filter(p => !isGiftCard(p));
   const similarityIndex = buildSimilarityIndex(relatable);
   for (const product of products) {
     const productDir = path.join(productsDir, product.handle);
@@ -2767,14 +2794,14 @@ async function main() {
       googleCategory: googleProductCategory(product.category, googleTaxonomy),
     };
   };
-  const feedProducts = products.filter(p => !isGiftCard(p) && !GOOGLE_FEED_EXCLUDE.includes(p.handle) && p.images.edges.length);
+  const feedProducts = listed.filter(p => !isGiftCard(p) && !GOOGLE_FEED_EXCLUDE.includes(p.handle) && p.images.edges.length);
   fs.writeFileSync(path.join(shopDir, 'google-feed.xml'), buildGoogleFeedXml(feedProducts.map(feedItem), { siteUrl: SITE_URL }));
   fs.writeFileSync(path.join(shopDir, 'google-feed-test.xml'), buildGoogleFeedXml(feedProducts.filter(p => GOOGLE_FEED_TEST.includes(p.handle)).map(feedItem), { siteUrl: SITE_URL, title: 'LayerWeaver products (test)' }));
   console.log(`Generated shop/google-feed.xml (${feedProducts.length} products) and shop/google-feed-test.xml`);
 
   // OpenAI (ChatGPT) product feed (Dec 19, 2026): one JSONL row per variant, same
   // exclusions as the Google feed. Hosted at /shop/openai-feed.jsonl.
-  const openAiRows = openAiFeedRows(products);
+  const openAiRows = openAiFeedRows(listed);
   const openAiProblems = validateRows(openAiRows);
   if (openAiProblems.length) console.warn(`  ⚠️  WARNING: OpenAI feed has ${openAiProblems.length} problem(s), first: ${openAiProblems[0]}`);
   const openAiJsonl = openAiRows.map(r => JSON.stringify(r)).join('\n') + '\n';
@@ -2882,7 +2909,7 @@ async function main() {
     loc: `${SITE_URL}/shop/collections/${c.handle}/`,
     lastmod: isoDateOnly(c.updatedAt),
   }));
-  const productUrls = products.map(p => ({
+  const productUrls = listed.map(p => ({
     loc: `${SITE_URL}/shop/products/${p.handle}/`,
     lastmod: isoDateOnly(p.updatedAt),
   }));

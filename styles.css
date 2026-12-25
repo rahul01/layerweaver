@@ -357,9 +357,9 @@ header .container {
 }
 
 /* Christmas 2026 logo ribbon (the Diwali one's pattern): a torn paper strip under the
-   wordmark on every page, links to the Christmas collection. Remove after Dec 25:
+   wordmark on every page, links to the Christmas collection. Off since Dec 25 (to take out:
    node scripts/apply-christmas-ribbon.js --remove and CHRISTMAS_RIBBON = false in build-shop.js
-   (grep logo-christmas-ribbon). */
+   grep logo-christmas-ribbon). */
 .logo-christmas-ribbon {
     position: absolute;
     top: 100%;
