@@ -959,12 +959,14 @@
       const v     = line.merchandise;
       const price = fmt(v.price.amount, v.price.currencyCode);
       const img   = v.image ? `<img src="${esc(thumbUrl(v.image.url))}" width="72" height="72" alt="${esc(v.image.altText || v.product.title)}">` : '';
-      const swatchHex = (window.LW_SWATCHES?.[v.product.handle]?.[v.title]);
+      // "Red / None" is the ghost lamp without its add-on: show just "Red".
+      const variantTitle = v.title.replace(/ \/ None$/, '');
+      const swatchHex = (window.LW_SWATCHES?.[v.product.handle]?.[variantTitle]);
       const swatchDot = swatchHex
         ? `<span class="line-variant-swatch" style="background:${swatchHex}${swatchHex === '#ffffff' ? ';border-color:#ddd' : ''}"></span>`
         : '';
-      const variantLabel = v.title !== 'Default Title'
-        ? `<span class="line-variant">${swatchDot}${esc(v.title)}</span>`
+      const variantLabel = variantTitle !== 'Default Title'
+        ? `<span class="line-variant">${swatchDot}${esc(variantTitle)}</span>`
         : '';
       const customAttrs = line.attributes?.filter(a => a.value && !a.key.startsWith('_'))
         .map(a => `<span class="line-attr"><em>${esc(a.key)}:</em> ${esc(a.value)}</span>`).join('') || '';

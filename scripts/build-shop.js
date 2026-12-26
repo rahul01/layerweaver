@@ -11,7 +11,7 @@ const LWPromise = require('../shop/promise-row.js');
 const LWHoliday = require('../holiday.js');
 const { openAiFeedRows, validateRows } = require('./openai-feed');
 const { holidayBarHtml } = require('./apply-holiday-notice.js');
-const { GOOGLE_FEED_EXCLUDE, heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml } = require('./build-shop-utils');
+const { GOOGLE_FEED_EXCLUDE, heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, rankTestimonials, isPersonalised, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, buildGoogleFeedXml, ageWarningFor, parseSize, sizeFor, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml, rankProducts, isUnderPrice } = require('./build-shop-utils');
 
 // Load .env (if present) without adding a dotenv dependency.
 const envPath = path.join(__dirname, '..', '.env');
@@ -255,6 +255,18 @@ async function fetchProducts() {
   } while (cursor);
 
   return products;
+}
+
+// Handles by all-time sales, best first (the homepage's best sellers).
+async function fetchBestSellingHandles() {
+  const res = await fetch(`https://${SHOPIFY_DOMAIN}/api/2025-01/graphql.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': STOREFRONT_TOKEN },
+    body: JSON.stringify({ query: '{ products(first: 250, sortKey: BEST_SELLING) { nodes { handle } } }' }),
+  });
+  const data = await res.json();
+  if (data.errors) throw new Error(JSON.stringify(data.errors));
+  return data.data.products.nodes.map(n => n.handle);
 }
 
 function getNumericId(gid) {
@@ -2172,6 +2184,78 @@ ${items}
                 </div>`;
 }
 
+// ── Homepage best sellers and categories (index.html) ─────────────────────────
+
+const HOME_BESTSELLERS = 8; // phones show the first 6 (styles.css)
+// Tiles under "Shop by category", in order. The price tile is its own page, built
+// from current prices (no Shopify collection).
+const HOME_CATEGORIES = [
+  'lamps-and-lighting', 'keychains-pocket-charms', 'page-pals', 'articulated-fidgets',
+  'toys-games-and-desk-buddies', 'gifts-for-her', 'made-for-you',
+];
+const UNDER_PRICE = 500;
+const UNDER_PRICE_HANDLE = `gifts-under-${UNDER_PRICE}`;
+
+// Shown on the homepage: in stock, with a fixed price, and not a season's item.
+function isHomeProduct(p) {
+  return p.variants.edges.some(e => e.node.availableForSale) && p.images.edges.length > 0
+    && !isGiftCard(p) && !isContactOnly(p) && !isCustomPrice(p) && !OFF_SEASON_BANNER.includes(p.handle);
+}
+
+function homeBestsellersHtml(bestsellers, reviewsMap) {
+  if (!bestsellers.length) return '';
+  return `
+    <section id="bestsellers" class="home-bestsellers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Best sellers</h2>
+            </div>
+            <div class="shop-grid">
+${bestsellers.map(p => productCardHtml(p, 'shop/products/', reviewsMap[p.handle])).join('\n')}
+            </div>
+            <p class="home-see-all"><a href="shop/" class="btn-primary">See all products</a></p>
+        </div>
+    </section>`;
+}
+
+// tiles: [{ title, href, products }], products best first. Each tile is a 2x2
+// collage, preferring products no earlier tile showed.
+function homeCategoriesHtml(tiles) {
+  const used = new Set();
+  const items = tiles.filter(t => t.products.length).map(t => {
+    // The cells are square and crop the photo, so wide or tall photos go last.
+    const isSquare = p => { const i = p.images.edges[0].node; return Math.abs(i.width / i.height - 1) < 0.15; };
+    const ordered = [...t.products.filter(isSquare), ...t.products.filter(p => !isSquare(p))];
+    const picks = [...ordered.filter(p => !used.has(p.handle)), ...ordered.filter(p => used.has(p.handle))].slice(0, 4);
+    picks.forEach(p => used.add(p.handle));
+    // A category with under four products fills the grid with their other photos.
+    const photos = picks.map(p => p.images.edges[0].node.url);
+    picks.forEach(p => photos.push(...p.images.edges.slice(1).map(e => e.node.url)));
+    const count = photos.length >= 4 ? 4 : 1;
+    const from = Math.min(...t.products.map(p => parseFloat(p.priceRange.minVariantPrice.amount)));
+    const cells = photos.slice(0, count).map(url => `
+                        <img src="${resizedImageUrl(url, 400)}" srcset="${resizedImageUrl(url, 150)} 150w, ${resizedImageUrl(url, 300)} 300w, ${resizedImageUrl(url, 400)} 400w" sizes="(max-width: 768px) 23vw, 135px" alt="" width="400" height="400" loading="lazy">`).join('');
+    return `                <a href="${t.href}" class="home-category">
+                    <span class="home-category-collage${count === 1 ? ' is-single' : ''}">${cells}
+                    </span>
+                    <span class="home-category-name">${escAttr(t.title)}</span>
+                    <span class="home-category-from">From ${formatPrice(from, t.products[0].priceRange.minVariantPrice.currencyCode)}</span>
+                </a>`;
+  });
+  if (!items.length) return '';
+  return `
+    <section id="categories" class="home-categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop by category</h2>
+            </div>
+            <div class="home-category-grid">
+${items.join('\n')}
+            </div>
+        </div>
+    </section>`;
+}
+
 function heroCarouselSlidesHtml(collections) {
   const BANNER_EXCLUDE = ['cone-fidget', ...OFF_SEASON_BANNER];
 
@@ -2694,6 +2778,7 @@ async function main() {
   console.log('Fetching collections...');
   const collections = await fetchCollections();
   console.log(`Found ${collections.length} collection(s)`);
+  const ranked = await fetchBestSellingHandles();
   // A smart collection may pick up the gift card; it only lives on its own page.
   for (const c of collections) c.products = c.products.filter(p => !isGiftCard(p));
 
@@ -2825,11 +2910,29 @@ async function main() {
     console.log(`Wrote redirect shop/products/${from}/ -> ${to}`);
   }
   const collectionHandles = new Set(collections.map(c => c.handle));
+  collectionHandles.add(UNDER_PRICE_HANDLE); // our own page, written below
   for (const entry of fs.readdirSync(collectionsDir)) {
     if (!collectionHandles.has(entry)) {
       fs.rmSync(path.join(collectionsDir, entry), { recursive: true, force: true });
       console.log(`Removed stale shop/collections/${entry}`);
     }
+  }
+
+  const homeProducts = rankProducts(ranked, listed, isHomeProduct);
+  const underPrice = homeProducts.filter(p => isUnderPrice(p, UNDER_PRICE));
+  const underCollection = {
+    handle: UNDER_PRICE_HANDLE,
+    title: `Gifts under ₹${UNDER_PRICE}`,
+    description: `3D printed gifts under ₹${UNDER_PRICE}: keychains, desk toys, decor and more, printed to order in Pune.`,
+    descriptionHtml: '',
+    updatedAt: underPrice.map(p => p.updatedAt).sort().pop(),
+    products: underPrice,
+  };
+  if (underPrice.length) {
+    const dir = path.join(collectionsDir, UNDER_PRICE_HANDLE);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), generateCollectionPage(underCollection, collections, reviewsMap));
+    console.log(`Generated shop/collections/${UNDER_PRICE_HANDLE}/index.html (${underPrice.length} products)`);
   }
 
   // Update homepage hero carousel with collage slides
@@ -2861,6 +2964,27 @@ async function main() {
     /<!-- HERO-CAROUSEL-DOTS-START -->[\s\S]*?<!-- HERO-CAROUSEL-DOTS-END -->/,
     `<!-- HERO-CAROUSEL-DOTS-START -->${dots}\n<!-- HERO-CAROUSEL-DOTS-END -->`
   );
+
+  // Best sellers, category tiles, and the shop's cart and card files.
+  const bestsellers = homeProducts.slice(0, HOME_BESTSELLERS);
+  const tiles = HOME_CATEGORIES.map(handle => collections.find(c => c.handle === handle)).filter(Boolean).map(c => {
+    const inCollection = new Set(c.products.map(p => p.handle));
+    return { title: c.title, href: `shop/collections/${c.handle}/`, products: homeProducts.filter(p => inCollection.has(p.handle)) };
+  });
+  if (underPrice.length) tiles.push({ title: underCollection.title, href: `shop/collections/${UNDER_PRICE_HANDLE}/`, products: underPrice });
+  const homeBlock = (name, html) => {
+    indexHtml = indexHtml.replace(new RegExp(`<!-- ${name}-START -->[\\s\\S]*?<!-- ${name}-END -->`), () => `<!-- ${name}-START -->${html}\n<!-- ${name}-END -->`);
+  };
+  homeBlock('HOME-SHOP-CSS', `\n    <link rel="stylesheet" href="shop/shop.css?v=${BUILD_VER}">`);
+  homeBlock('HOME-BESTSELLERS', homeBestsellersHtml(bestsellers, reviewsMap));
+  homeBlock('HOME-CATEGORIES', homeCategoriesHtml(tiles));
+  homeBlock('HOME-SHOP-SCRIPTS', `
+    ${swatchDataScript(bestsellers)}
+    <script src="shop/auth.js?v=${BUILD_VER}"></script>
+    <script src="/holiday.js?v=${BUILD_VER}"></script>
+    <script src="shop/promise-row.js?v=${BUILD_VER}"></script>
+    <script src="shop/cart.js?v=${BUILD_VER}"></script>
+    <script src="shop/wishlist.js?v=${BUILD_VER}"></script>`);
 
   // Update homepage feedback section with live Judge.me store reviews
   if (storeReviews.length) {
@@ -2913,6 +3037,7 @@ async function main() {
     loc: `${SITE_URL}/shop/products/${p.handle}/`,
     lastmod: isoDateOnly(p.updatedAt),
   }));
+  if (underPrice.length) collectionUrls.push({ loc: `${SITE_URL}/shop/collections/${UNDER_PRICE_HANDLE}/`, lastmod: isoDateOnly(underCollection.updatedAt) });
   const allUrls = [...STATIC_URLS, ...collectionUrls, ...productUrls];
   const sitemapXml = buildSitemapXml(allUrls);
   fs.writeFileSync(path.join(__dirname, '..', 'sitemap.xml'), sitemapXml);

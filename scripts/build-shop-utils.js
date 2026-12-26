@@ -725,4 +725,17 @@ function redirectPageHtml(target) {
 `;
 }
 
-module.exports = { GOOGLE_FEED_EXCLUDE, heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml };
+// Homepage best sellers and price tiles: eligible products in best-selling order
+// (ranked = handles from Shopify, best first). Unranked products follow, in given order.
+function rankProducts(ranked, products, isEligible) {
+  const at = new Map(ranked.map((h, i) => [h, i]));
+  return products.filter(isEligible)
+    .sort((a, b) => (at.has(a.handle) ? at.get(a.handle) : ranked.length) - (at.has(b.handle) ? at.get(b.handle) : ranked.length));
+}
+
+// Every variant costs less than the limit, so "under ₹500" holds whichever one is picked.
+function isUnderPrice(product, limit) {
+  return parseFloat(product.priceRange.maxVariantPrice.amount) < limit;
+}
+
+module.exports = { rankProducts, isUnderPrice, GOOGLE_FEED_EXCLUDE, heroSlideImageLoading, listingPageGraph, jsonLdScriptContent, descriptionText, productJsonLd, resizedImageUrl, srcsetFor, croppedImageUrl, imgDimAttrs, coverSizes, escAttr, metaDescription, pageTitle, seoPageTitle, seoMetaDescription, isoDateOnly, buildSitemapXml, gitLastModified, sitemapCollections, productCardHref, buildSimilarityIndex, computeRelatedProducts, testimonialScore, rankTestimonials, shippingPriceFor, isPersonalised, offerShippingAndReturns, sharedShippingAndReturns, variantLabel, parseGoogleTaxonomy, googleProductCategory, MERCHANT_RETURN_POLICY, buildGoogleFeedXml, ageWarningFor, AGE_WARNING_HANDLES, handlingDays, parseSize, sizeFor, photoId, curatedCustomerPhotos, customerPhotosHtml, redirectPageHtml };

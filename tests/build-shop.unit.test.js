@@ -822,3 +822,19 @@ describe('redirectPageHtml', () => {
   });
 });
 
+
+describe('homepage best sellers and price page', () => {
+  const p = (handle, max) => ({ handle, priceRange: { maxVariantPrice: { amount: String(max) } } });
+  const { rankProducts, isUnderPrice } = require('../scripts/build-shop-utils');
+
+  it('orders eligible products by sales, unranked ones last', () => {
+    const out = rankProducts(['c', 'x', 'a'], [p('a'), p('b'), p('c'), p('x')], q => q.handle !== 'x');
+    expect(out.map(q => q.handle)).toEqual(['c', 'a', 'b']);
+  });
+
+  it('under ₹500 means every variant is below it', () => {
+    expect(isUnderPrice(p('a', '499.0'), 500)).toBe(true);
+    expect(isUnderPrice(p('b', '500.0'), 500)).toBe(false);
+    expect(isUnderPrice(p('c', '799.0'), 500)).toBe(false);
+  });
+});

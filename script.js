@@ -398,5 +398,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 : 'other';
             gtag('event', 'hero_click', { link_url: href, link_text: `${part}: ${label}` });
         }
+
+        // Homepage best sellers and category tiles.
+        const home = el.closest('.home-bestsellers, .home-categories');
+        if (home) gtag('event', 'home_click', { link_url: href, link_text: `${home.id}: ${label}` });
     });
 });

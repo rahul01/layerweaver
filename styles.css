@@ -3094,3 +3094,55 @@ footer {
 .announcement-bar a > i { font-size: 1.15em; flex-shrink: 0; }
 .announcement-bar .announcement-dup { display: none; }
 @media (max-width: 900px) { .announcement-bar .announcement-dup { display: inline-flex; } }
+
+/* Homepage: best sellers and category tiles (scripts/build-shop.js writes them).
+   Cards are the shop's own (shop/shop.css). */
+.home-bestsellers,
+.home-categories { padding: 48px 0; scroll-margin-top: 80px; }
+.home-bestsellers .section-header,
+.home-categories .section-header { margin-bottom: 28px; }
+.home-see-all { text-align: center; margin-top: 28px; }
+.home-bestsellers { background: var(--gray); }
+.home-category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.home-category { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; color: inherit; background: var(--light); border: 1px solid #eee; border-radius: 16px; overflow: hidden; padding-bottom: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.home-category:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(160, 131, 213, 0.35); }
+.home-category-collage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; width: 100%; aspect-ratio: 1; overflow: hidden; }
+.home-category-collage.is-single { grid-template-columns: minmax(0, 1fr); }
+.home-category-collage img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 1; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.home-category:hover .home-category-collage img { transform: scale(1.05); }
+.home-category-name { margin: auto 0; padding: 14px 12px 10px; font-family: var(--font-primary); font-weight: 700; line-height: 1.3; }
+.home-category-from { font-size: 0.85rem; font-weight: 600; color: var(--light); background: var(--primary-text); border-radius: 50px; padding: 4px 14px; }
+
+@media (min-width: 1100px) {
+    .home-bestsellers .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+}
+
+@media (max-width: 768px) {
+    .home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
+@media (max-width: 640px) {
+    .home-bestsellers,
+    .home-categories { padding: 32px 0; }
+    .home-bestsellers .shop-product-card:nth-child(n + 7) { display: none; }
+}
+
+/* Homepage header: cart.js and wishlist.js add their icons to this nav, in a row
+   with the links (desktop) or the menu button (phones, which stays last). */
+body.home header nav { display: flex; align-items: center; gap: 4px; }
+body.home header nav .nav-links { margin-right: 12px; }
+body.home header nav .hamburger { order: 1; margin-left: 8px; }
+
+@media (max-width: 480px) {
+    body.home header .logo { max-width: 34px; }
+    body.home header .container { padding: 0 12px; }
+    body.home header .logo-text { font-size: 1.15rem; }
+    body.home header nav .hamburger { margin-left: 4px; }
+    body.home header nav { gap: 0; }
+    body.home header nav button { padding-left: 6px; padding-right: 6px; }
+}
+
+/* Phones: the category cards below cover these links, so best sellers shows sooner. */
+@media (max-width: 640px) {
+    body.home .hero-services { display: none; }
+}
