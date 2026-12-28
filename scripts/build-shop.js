@@ -621,6 +621,13 @@ function isCustomPrice(product) {
   return product.tags.includes('custom_price');
 }
 
+// Personalised products whose name is drawn with a solid heart but no other emoji:
+// the page says so and the cart refuses the rest (customTextProblem() in cart.js).
+// The value is the hint under the text box.
+const HEARTS_ONLY_TEXT = {
+  'hoodie-pen-pot-with-personalisation': 'Printed in capitals, in black (white on the black hoodie). Hearts work, other emojis do not.',
+};
+
 // Per-character personalization pricing: a product tagged 'personalized' +
 // 'per_char' + 'char_N' charges its Shopify price for the first character,
 // then ₹N per additional character. Since the Storefront API cart can't
@@ -1657,7 +1664,8 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
                         <input type="text" id="custom-text" maxlength="20" placeholder="Enter the text to be printed">
                         <p class="field-hint">${charRate
                           ? `${formatPrice(firstAvailable.price.amount, firstAvailable.price.currencyCode)} for the first character, +${formatPrice(charRate, firstAvailable.price.currencyCode)} per character after that.`
-                          : 'This text will appear on your item exactly as entered.'}</p>
+                          : HEARTS_ONLY_TEXT[product.handle] ?? 'This text will appear on your item exactly as entered.'}</p>${HEARTS_ONLY_TEXT[product.handle] ? `
+                        <p class="field-problem" id="custom-text-error" role="alert" hidden></p>` : ''}
                     </div>` : ''}
 
                     ${giftCard ? `
@@ -1689,7 +1697,7 @@ function generateProductPage(product, collection, reviewData = null, reviewsMap 
                         <button id="add-to-cart-btn"
                                 class="btn-primary add-to-cart-btn"
                                 data-variant-gid="${firstAvailable.id}"
-                                ${product.tags.includes('personalized') ? 'data-personalized="true"' : ''}
+                                ${product.tags.includes('personalized') ? 'data-personalized="true"' : ''}${HEARTS_ONLY_TEXT[product.handle] ? ' data-hearts-only="true"' : ''}
                                 ${giftCard ? 'data-gift-card="true"' : ''}
                                 ${variants.every(v => !v.availableForSale) ? 'data-sold-out="true"' : ''}
                                 ${charRate ? `data-per-char-rate="${charRate}" data-surcharge-gid="${surchargeGid}" data-base-price="${firstAvailable.price.amount}" data-for-product="${escAttr(toTitleCase(product.title))}"` : ''}>

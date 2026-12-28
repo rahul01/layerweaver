@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { fmt, esc, cartQtyMap, shippingProgress, attributionCartAttributes, metaCookies, nextAttribution, addedLines, pincodeZone, arrivesInForPincode, withUtmTags, giftCardRecipientAttributes, thumbUrl } from '../shop/cart-utils.js';
+import { readFileSync } from 'fs';
+import { fmt, esc, cartQtyMap, shippingProgress, attributionCartAttributes, metaCookies, nextAttribution, addedLines, pincodeZone, arrivesInForPincode, withUtmTags, giftCardRecipientAttributes, thumbUrl, customTextProblem } from '../shop/cart-utils.js';
 
 function makeLine(variantId, price, qty, handle = 'product', title = 'Product', attrs = []) {
   return {
@@ -375,5 +376,20 @@ describe('thumbUrl', () => {
     expect(thumbUrl('https://example.com/x.png')).toBe('https://example.com/x.png');
     expect(thumbUrl('')).toBe('');
     expect(thumbUrl(undefined)).toBeUndefined();
+  });
+});
+
+// ── customTextProblem ───────────────────────────────────────────────────────
+
+describe('customTextProblem', () => {
+  it('allows names, punctuation and hearts of any colour', () => {
+    for (const t of ['Mahima', 'Ayush The G', 'R&D #1 (c) \u00A9', 'Saai\u2764\uFE0F', 'Saai\u2665', '\u{1F499}A\u{1FA77}']) expect(customTextProblem(t)).toBe('');
+  });
+  it('refuses other emojis', () => {
+    for (const e of ['\u{1F600}', '\u2B50', '\u{1F1EE}\u{1F1F3}', '1\uFE0F\u20E3', '\u2764\uFE0F\u200D\u{1F525}']) expect(customTextProblem(`Saai${e}`)).toContain('hearts');
+  });
+  it('is the same function in cart.js', () => {
+    const body = f => readFileSync(new URL(`../shop/${f}`, import.meta.url), 'utf8').match(/function customTextProblem[\s\S]*?: '';\n\s*\}/)[0].replace(/^\s+/gm, '');
+    expect(body('cart.js')).toBe(body('cart-utils.js'));
   });
 });

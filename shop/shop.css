@@ -1228,6 +1228,12 @@
     margin: 0;
 }
 
+.personalization-field .field-problem {
+    font-size: 0.9rem;
+    color: #b23a3a;
+    margin: 0;
+}
+
 /* Cart line attributes (e.g. Custom Text) */
 .line-attr {
     display: block;

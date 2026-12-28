@@ -178,6 +178,18 @@ export function withUtmTags(href, attr, pageUrl) {
   return url.toString();
 }
 
+// Mirrored in shop/cart.js. For products printed with a name where only hearts
+// can be drawn (HEARTS_ONLY_TEXT in scripts/build-shop.js): the message to show
+// for any other emoji, or ''. Same list as splitHearts() in the dashboard's
+// routes/lib/template-text-3mf.js, which draws the name.
+export function customTextProblem(text) {
+  const heart = /[\u2764\u2665\u{1F499}-\u{1F49C}\u{1F5A4}\u{1F90D}\u{1F90E}\u{1F9E1}\u{1FA75}-\u{1FA77}]/u;
+  const emoji = /(?![\u00A9\u00AE\u2122])[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3]/u;
+  return [...String(text)].some(c => emoji.test(c) && !heart.test(c))
+    ? "We can print hearts, but not other emojis. Please remove them to continue."
+    : '';
+}
+
 // Mirrors shop/cart.js's giftCardRecipientAttributes(). The gift card page's
 // optional "send it to someone" fields, as the cart line properties Shopify
 // reads to email a gift card to a recipient (the same ones its own themes'

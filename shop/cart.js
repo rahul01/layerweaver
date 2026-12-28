@@ -1279,6 +1279,15 @@
     return { attributes };
   }
 
+  // Mirrors customTextProblem() in shop/cart-utils.js (unit-tested there).
+  function customTextProblem(text) {
+    const heart = /[\u2764\u2665\u{1F499}-\u{1F49C}\u{1F5A4}\u{1F90D}\u{1F90E}\u{1F9E1}\u{1FA75}-\u{1FA77}]/u;
+    const emoji = /(?![\u00A9\u00AE\u2122])[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3]/u;
+    return [...String(text)].some(c => emoji.test(c) && !heart.test(c))
+      ? "We can print hearts, but not other emojis. Please remove them to continue."
+      : '';
+  }
+
   async function handleAddToCart(variantGid, qty = 1) {
     const btn = document.getElementById('add-to-cart-btn');
 
@@ -1292,6 +1301,21 @@
         input?.classList.add('field-error');
         input?.addEventListener('input', () => input.classList.remove('field-error'), { once: true });
         return;
+      }
+      if (btn.dataset.heartsOnly) {
+        const problem = customTextProblem(text);
+        const errEl = document.getElementById('custom-text-error');
+        if (errEl) { errEl.textContent = problem; errEl.hidden = !problem; }
+        if (problem) {
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          input.focus({ preventScroll: true });
+          input.classList.add('field-error');
+          input.addEventListener('input', () => {
+            input.classList.remove('field-error');
+            if (errEl) errEl.hidden = true;
+          }, { once: true });
+          return;
+        }
       }
       attributes.push({ key: 'Custom Text', value: text });
     }
